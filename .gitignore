@@ -44,5 +44,3 @@ next-env.d.ts
 # local lead storage
 /.data
 
-.vercel
-.env*
