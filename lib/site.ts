@@ -19,10 +19,10 @@ export function placeholderPhoto(key: string, w = 400) {
 export const site = {
   name: "Natsugo",
   url: "https://natsugo.vercel.app", // switch to the custom domain once connected
-  // Placeholder contact details except phone/WhatsApp: replace the rest before launch.
-  whatsappNumber: "917056109429",
-  phoneDisplay: "+91 70561 09429",
-  email: "khuwaish.g@viralinbound.com",
+  // Updated phone, WhatsApp, and email; confirm custom domain, city/address, and social links before launch.
+  whatsappNumber: "918968430834",
+  phoneDisplay: "+91 89684 30834",
+  email: "hello@kevinsingh.com",
   city: "Bengaluru",
   hours: "Mon–Sat, 10:00 AM – 7:00 PM IST",
   // Add each profile URL when the account exists; icons only show for filled entries.
