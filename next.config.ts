@@ -7,12 +7,12 @@ const blob = "https://*.public.blob.vercel-storage.com";
 const supabase = "https://*.supabase.co";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://images.unsplash.com ${blob} ${supabase}`,
+  `img-src 'self' data: blob: https://images.unsplash.com ${blob} ${supabase} https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.co.in`,
   `media-src 'self' blob: ${blob} ${supabase}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${supabase} wss://*.supabase.co https://cdn.jsdelivr.net https://blob.vercel-storage.com https://*.blob.vercel-storage.com${isDev ? " ws: http://localhost:*" : ""}`,
+  `connect-src 'self' ${supabase} wss://*.supabase.co https://cdn.jsdelivr.net https://blob.vercel-storage.com https://*.blob.vercel-storage.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com${isDev ? " ws: http://localhost:*" : ""}`,
   "frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://drive.google.com",
   "frame-ancestors 'none'",
   "object-src 'none'",

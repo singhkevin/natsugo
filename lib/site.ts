@@ -18,7 +18,7 @@ export function placeholderPhoto(key: string, w = 400) {
 
 export const site = {
   name: "Natsugo",
-  url: "https://natsugo.vercel.app", // switch to the custom domain once connected
+  url: "https://www.natsugo.com",
   // Updated phone, WhatsApp, and email; confirm custom domain, city/address, and social links before launch.
   whatsappNumber: "918968430834",
   phoneDisplay: "+91 89684 30834",

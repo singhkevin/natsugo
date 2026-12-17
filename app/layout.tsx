@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Kaisei_Tokumin, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
@@ -75,6 +76,9 @@ export const metadata: Metadata = {
     images: [ogImage.url],
   },
   robots: { index: true, follow: true },
+  verification: {
+    google: "kIZJNXWJfl_Z_V7PzIHUCWfctQKe-idbBYFdtCUhysQ",
+  },
 };
 
 // Public pages are static and re-read Supabase at most once a minute (admin edits refresh instantly).
@@ -110,6 +114,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppButton />
         <MobileStickyBar />
         <ActivityTicker />
+        <Script id="google-tag-init" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
+        </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NLNJBPHQ"
+          strategy="beforeInteractive"
+        />
         <JsonLd data={{ "@context": "https://schema.org", "@type": "EducationalOrganization", name: site.name, url: site.url, areaServed: "IN", address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "IN" } }} />
         <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url }} />
       </body>
