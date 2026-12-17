@@ -12,6 +12,7 @@ export interface CourseDetail {
   eyebrow: string;
   title: string;
   metaTitle: string;
+  absoluteTitle?: boolean;
   metaDescription: string;
   keywords?: string[];
   image: string;
@@ -188,10 +189,19 @@ export const courseDetails: CourseDetail[] = [
     navLabel: "Business Japanese",
     eyebrow: "For Professionals",
     title: "Business Japanese for Professionals",
-    metaTitle: "Business Japanese | Professional Japanese Course",
+    metaTitle: "Business Japanese for Professionals | Learn with Natsugo",
+    absoluteTitle: true,
     metaDescription:
-      "Learn Business Japanese with Natsugo. Master keigo, business emails, meetings, calls and workplace etiquette through live online classes for professionals.",
-    keywords: ["Business Japanese", "Business Japanese Course", "Business Japanese Course Online", "Japanese for Professionals", "Japanese for Workplace", "Business Japanese Classes Online", "Japanese Keigo Course"],
+      "Learn Business Japanese for professionals with Natsugo. Master workplace communication, keigo, emails, meetings and Japanese business etiquette.",
+    keywords: [
+      "Business Japanese for Professional",
+      "Business Japanese Course for Professionals",
+      "Business Japanese Online",
+      "Japanese for Professionals",
+      "Japanese for Workplace",
+      "Business Japanese Classes Online",
+      "Japanese Keigo for Professionals",
+    ],
     image: images.office,
     intro:
       "For professionals who work with Japanese teams or clients. Learn the language and etiquette of the Japanese workplace. From keigo to emails to meetings.",

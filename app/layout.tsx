@@ -39,7 +39,7 @@ const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: "Natsugo:
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Japanese Language Course Online | Learn Japanese Easily",
+    default: "Japanese Language Course Online | Learn Japanese Easily | Natsugo",
     template: "%s | Natsugo",
   },
   description:

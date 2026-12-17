@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ course: s
   const c = getCourse(course);
   if (!c) return {};
   return {
-    title: c.metaTitle,
+    title: c.absoluteTitle ? { absolute: c.metaTitle } : c.metaTitle,
     description: c.metaDescription,
     keywords: c.keywords,
     alternates: { canonical: `/${c.slug}` },
