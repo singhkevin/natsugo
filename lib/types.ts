@@ -11,17 +11,6 @@ export interface Teacher {
   bio?: string;
 }
 
-export interface Course {
-  id: string;
-  slug: string;
-  title: string;
-  level: JLPTLevel | "Beginner";
-  summary: string;
-  outcomes: string[];
-  durationHours: number;
-  format: "Live Online" | "Offline" | "Hybrid";
-}
-
 export interface Batch {
   id: string;
   courseSlug: string;
@@ -72,10 +61,3 @@ export interface ResourceItem {
   href: string;
 }
 
-export interface GoalCardData {
-  id: string;
-  title: string;
-  description: string;
-  href: string;
-  icon: string;
-}

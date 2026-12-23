@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { courseDetails } from "@/lib/courses";
+import { courseDetails, isRecordedLevel, recordedLevels } from "@/lib/courses";
 import { blogPosts } from "@/lib/data";
 import { resourceTopics } from "@/lib/resourceTopics";
 import { site } from "@/lib/site";
@@ -10,9 +10,7 @@ import { kanjiLevelOrder } from "@/lib/kanjiLevels";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "",
-    "/batches",
     "/level-test",
-    "/free-japanese-demo-class",
     "/resources",
     "/blog",
     "/about-us",
@@ -31,8 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/jlpt-quiz",
     "/jlpt-exam-info",
     "/online-classroom",
-    ...quizLevels.map((l) => `/online-classroom/${l.toLowerCase()}`),
-    ...lessonSeeds.filter((l) => l.isFree).map((l) => `/online-classroom/${l.level.toLowerCase()}/${l.id}`),
+    ...recordedLevels.map((l) => `/online-classroom/${l.toLowerCase()}`),
+    ...lessonSeeds.filter((l) => l.isFree && isRecordedLevel(l.level)).map((l) => `/online-classroom/${l.level.toLowerCase()}/${l.id}`),
     ...quizLevels.flatMap((l) => levelQuizSets.map((d) => `/jlpt-quiz/${l.toLowerCase()}/${d.id}`)),
   ];
   return paths.map((p) => ({ url: `${site.url}${p}`, lastModified: new Date() }));

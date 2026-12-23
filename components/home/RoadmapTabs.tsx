@@ -26,6 +26,8 @@ export function RoadmapTabs({ levels }: { levels: RoadmapLevel[] }) {
   const raf = useRef(0);
   const cur = levels[sel];
   const n = levels.length;
+  // Only N5 and N4 have a course; higher levels link to their free kanji list instead.
+  const hasCourse = cur.level === "N5" || cur.level === "N4";
 
   // Scrolling through the tall wrapper walks the path from N5 to N1 while the panel stays pinned.
   // The crest and the line ease towards the scroll position, so they glide instead of jumping,
@@ -157,10 +159,10 @@ export function RoadmapTabs({ levels }: { levels: RoadmapLevel[] }) {
             </dl>
             <div className="mt-1 flex flex-row gap-2 lg:flex-col">
               <Link
-                href={`/jlpt-${cur.level.toLowerCase()}`}
+                href={hasCourse ? `/jlpt-${cur.level.toLowerCase()}` : `/resources/kanji/${cur.level.toLowerCase()}`}
                 className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-md bg-indigo-700 hover:bg-[#0a6fd1] px-4 font-bold text-white"
               >
-                {cur.level} course <ArrowRight size={16} />
+                {cur.level} {hasCourse ? "course" : "kanji"} <ArrowRight size={16} />
               </Link>
               <Link
                 href={`/jlpt-quiz?level=${cur.level.toLowerCase()}#topics`}

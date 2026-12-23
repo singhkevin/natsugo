@@ -17,15 +17,15 @@ export function FinalCTA() {
                 Ready to start your Japanese journey?
               </h2>
               <p className="mt-3 max-w-xl text-white/75 sm:text-lg">
-                Find your level in five minutes, then join a live batch that fits your schedule.
+                Find your level in five minutes, then start the recorded N5 or N4 course today.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <Link href="/level-test" className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-md bg-[#0c88ff] hover:bg-[#0a6fd1] px-6 font-bold text-white">
                 Take Free Level Test <ArrowRight size={18} />
               </Link>
-              <Link href="/batches" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-md border-2 border-white/30 px-6 font-bold text-white transition-colors hover:border-white">
-                View Upcoming Batches
+              <Link href="/learn-japanese-language-course" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-md border-2 border-white/30 px-6 font-bold text-white transition-colors hover:border-white">
+                See N5 & N4 Courses
               </Link>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 text-sm font-bold text-white/80 hover:text-white">
                 <MessageCircle size={16} /> Or talk to us on WhatsApp

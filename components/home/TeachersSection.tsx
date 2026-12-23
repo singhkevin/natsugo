@@ -34,9 +34,6 @@ export async function TeachersSection() {
                 <Button href="/teachers" variant="outline" size="sm">
                   View Profile
                 </Button>
-                <Button href="/batches" variant="ghost" size="sm">
-                  View Classes
-                </Button>
               </div>
             </div>
           ))}

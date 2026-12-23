@@ -148,12 +148,12 @@ export default async function ResourceTopicPage({ params }: { params: Promise<{ 
 
           <div className="mt-12 rounded-lg bg-sun-100 p-6 sm:p-8 sm:flex sm:items-center sm:justify-between gap-6">
             <div>
-              <h2 className="text-xl font-bold text-indigo-950">Want a teacher to guide you?</h2>
-              <p className="mt-1 text-charcoal-700">Find your level and join a live batch.</p>
+              <h2 className="text-xl font-bold text-indigo-950">Want a step-by-step course?</h2>
+              <p className="mt-1 text-charcoal-700">Find your level and start our recorded N5 or N4 course.</p>
             </div>
             <div className="mt-4 sm:mt-0 flex flex-col sm:flex-row gap-3 shrink-0">
               <Button href="/level-test">Take Level Test</Button>
-              <Button href="/batches" variant="outline">View Batches</Button>
+              <Button href="/learn-japanese-language-course" variant="outline">View Courses</Button>
             </div>
           </div>
 

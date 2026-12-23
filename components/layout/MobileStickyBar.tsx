@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, CalendarDays, House, MessageCircle, Sparkles } from "lucide-react";
+import { BookOpen, House, MessageCircle, MonitorPlay, Sparkles } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
 
 const tabs = [
   { href: "/", label: "Home", icon: House, primary: false },
   { href: "/learn-japanese-language-course", label: "Courses", icon: BookOpen, primary: false },
   { href: "/level-test", label: "Test", icon: Sparkles, primary: true },
-  { href: "/batches", label: "Batches", icon: CalendarDays, primary: false },
+  { href: "/online-classroom", label: "Lessons", icon: MonitorPlay, primary: false },
 ];
 
 export function MobileStickyBar() {

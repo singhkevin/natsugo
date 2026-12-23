@@ -23,7 +23,7 @@ export default function Page() {
           { title: "Know your target role", body: "IT roles in English-speaking teams may need little Japanese; customer-facing, manufacturing or care roles often need much more." },
           { title: "Build a solid base (N5–N4)", body: "Everyday Japanese helps in interviews and daily life, and is the foundation for everything after." },
           { title: "Aim for workplace Japanese (N3–N2)", body: "Many employers look for N3 or N2 for roles where Japanese is used at work." },
-          { title: "Practise speaking and keigo", body: "The JLPT has no speaking section, so interviews test skills the exam doesn't. Our Speaking Lab and Business Japanese courses cover this." },
+          { title: "Practise speaking and keigo", body: "The JLPT has no speaking section, so interviews test skills the exam doesn't. Plan regular conversation practice as well." },
           { title: "Check official requirements", body: "Visa categories and eligibility are set by the Government of Japan. Confirm details with official sources." },
         ],
         levelGuide: [
@@ -39,8 +39,8 @@ export default function Page() {
         ],
         faqs: [
           { question: "Does JLPT N4 or N3 guarantee a job in Japan?", answer: "No. Language level is one factor. Employers also consider skills, experience and interviews, and visa eligibility is decided by the Japanese government." },
-          { question: "Do you help with job placement or visas?", answer: "No. We focus on language training. We can help you prepare for Japanese interviews through our speaking courses." },
-          { question: "Which course should I start with?", answer: "Take the free level test. Most learners start with JLPT N5 and continue to N4 and N3." },
+          { question: "Do you help with job placement or visas?", answer: "No. We focus on language training." },
+          { question: "Which course should I start with?", answer: "Take the free level test. Most learners start with our recorded JLPT N5 course and continue to N4." },
         ],
       }}
     />

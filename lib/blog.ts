@@ -34,13 +34,13 @@ const drafts: Record<string, Draft> = {
       { heading: "Pick up particles one at a time", paragraphs: ["Particles are short words that mark the role of each part of a sentence. は marks the topic, を the object, に the time or destination, and で the place where something happens. Learn each one with two or three example sentences and you will recognise the pattern quickly."] },
       { heading: "Add kanji gradually", paragraphs: ["Kanji look intimidating, but JLPT N5 needs only around 100 of them. Learn each kanji as part of a word, 日 in 日本 (Japan) and 日曜日 (Sunday), so you learn reading, meaning and use together.", "Five new kanji a day, reviewed the next day and again a week later, will cover N5 in about a month."] },
       { heading: "Make a simple daily routine", paragraphs: ["Consistency beats intensity. Thirty minutes every day is far more effective than three hours once a week, because memory is built through repeated review."], list: ["10 minutes: review yesterday's words with flashcards", "10 minutes: one grammar point with example sentences", "5 minutes: listen to a short audio clip and repeat it aloud", "5 minutes: write three sentences about your day"] },
-      { heading: "Get feedback early", paragraphs: ["Apps are good for vocabulary, but speaking and grammar improve fastest with someone who can correct you. A live class gives you a reason to speak, a teacher who hears your mistakes, and classmates at the same level.", "A level test is a quick way to find where to start, so you don't repeat what you already know or skip something important."] },
+      { heading: "Get feedback early", paragraphs: ["Apps are good for vocabulary, but speaking and grammar improve fastest with someone who can correct you. A study partner, tutor or language exchange gives you a reason to speak and someone who hears your mistakes.", "A level test is a quick way to find where to start, so you don't repeat what you already know or skip something important."] },
     ],
     faqs: [
       { q: "Should I learn romaji first?", a: "Use romaji only for the first few days to get the sounds. Move to hiragana quickly. Relying on romaji slows your reading later." },
       { q: "Can I learn Japanese without a teacher?", a: "You can learn to read and build vocabulary alone, but most learners need a teacher for speaking practice and to catch grammar mistakes." },
     ],
-    next: { test: { label: "Take the beginner test", href: "/free-test/beginner/words" }, course: { label: "Japanese for Beginners", href: "/japanese-for-beginners" }, line: "Check what you already know in five minutes, then start from the right place." },
+    next: { test: { label: "Take the beginner test", href: "/free-test/beginner/words" }, course: { label: "Recorded N5 course", href: "/jlpt-n5" }, line: "Check what you already know in five minutes, then start from the right place." },
   },
   "how-long-does-it-take-to-learn-japanese": {
     image: images.books,
@@ -59,10 +59,10 @@ const drafts: Record<string, Draft> = {
       { heading: "Expect plateaus", paragraphs: ["Most learners hit a plateau around N4, when the easy wins run out and grammar gets more nuanced, and again around N2, when vocabulary needs grow quickly. Changing how you practise, more reading, more speaking, new topics, usually breaks the plateau."] },
     ],
     faqs: [
-      { q: "Can I reach N5 in three months?", a: "Yes, with about an hour of focused study a day. A structured course with weekly classes makes this much easier to keep up." },
+      { q: "Can I reach N5 in three months?", a: "Yes, with about an hour of focused study a day. A structured course with a fixed weekly study plan makes this much easier to keep up." },
       { q: "Is N3 enough to work in Japan?", a: "Some roles accept N3, especially technical ones, but many employers prefer N2. Check the requirements for the specific job or visa programme." },
     ],
-    next: { test: { label: "Take the free level test", href: "/level-test" }, course: { label: "JLPT Preparation", href: "/jlpt-japanese-preparation-course" }, line: "Find your level now and see how far you are from your target." },
+    next: { test: { label: "Take the free level test", href: "/level-test" }, course: { label: "Recorded N5 & N4 courses", href: "/learn-japanese-language-course" }, line: "Find your level now and see how far you are from your target." },
   },
   "is-japanese-difficult-to-learn": {
     image: images.kyoto,
@@ -105,7 +105,7 @@ const drafts: Record<string, Draft> = {
       { q: "Do I have to take N5 before N4?", a: "No. You can register for any level directly. Choose the level that matches your current ability." },
       { q: "Does the JLPT certificate expire?", a: "No, it does not expire, although some employers prefer a recent result." },
     ],
-    next: { test: { label: "Take a JLPT practice quiz", href: "/jlpt-quiz" }, course: { label: "JLPT Preparation", href: "/jlpt-japanese-preparation-course" }, line: "Practise with exam-style questions for every level, N5 to N1." },
+    next: { test: { label: "Take a JLPT practice quiz", href: "/jlpt-quiz" }, course: { label: "Recorded N5 & N4 courses", href: "/learn-japanese-language-course" }, line: "Practise with exam-style questions for every level, N5 to N1." },
   },
   "jlpt-n5-preparation-guide": {
     image: images.writing,
@@ -149,7 +149,7 @@ const drafts: Record<string, Draft> = {
       { q: "Should I learn plain forms or polite forms first?", a: "Start with polite forms (です and ます) so you can speak to anyone, then add plain forms around the N4 level." },
       { q: "How many grammar points are on N5?", a: "Around 80–100 patterns. Many are small variations of the core forms in this article." },
     ],
-    next: { test: { label: "Take the grammar test", href: "/free-test/grammar/basic" }, course: { label: "Japanese Grammar course", href: "/japanese-grammar-course" }, line: "Ten grammar questions on the patterns in this article." },
+    next: { test: { label: "Take the grammar test", href: "/free-test/grammar/basic" }, course: { label: "Recorded N5 & N4 courses", href: "/learn-japanese-language-course" }, line: "Ten grammar questions on the patterns in this article." },
   },
   "japanese-particles-explained": {
     image: images.online,
@@ -173,7 +173,7 @@ const drafts: Record<string, Draft> = {
       { q: "Why is は pronounced “wa”?", a: "It is a historical spelling. When は is used as a particle it is read “wa”; everywhere else it is “ha”." },
       { q: "Can I leave particles out?", a: "In casual speech people often drop は and を, but keep them in writing and polite speech until you are confident." },
     ],
-    next: { test: { label: "Take the grammar test", href: "/free-test/grammar/basic" }, course: { label: "Japanese Grammar course", href: "/japanese-grammar-course" }, line: "Practise particles in real sentences, with explanations." },
+    next: { test: { label: "Take the grammar test", href: "/free-test/grammar/basic" }, course: { label: "Recorded N5 & N4 courses", href: "/learn-japanese-language-course" }, line: "Practise particles in real sentences, with explanations." },
   },
   "japanese-greetings": {
     image: images.sakura,
@@ -196,7 +196,7 @@ const drafts: Record<string, Draft> = {
       { q: "Is こんにちは used in the morning?", a: "Not usually. Until around 10 or 11 a.m. people say おはようございます; after that, こんにちは." },
       { q: "Do Japanese people say さようなら to friends?", a: "Rarely. It sounds a bit final. Friends say じゃあね, またね or またあした." },
     ],
-    next: { test: { label: "Take the greetings test", href: "/free-test/beginner/greetings" }, course: { label: "Japanese Speaking course", href: "/speak-japanese" }, line: "Ten quick questions on the greetings in this article." },
+    next: { test: { label: "Take the greetings test", href: "/free-test/beginner/greetings" }, course: { label: "Recorded N5 & N4 courses", href: "/learn-japanese-language-course" }, line: "Ten quick questions on the greetings in this article." },
   },
   "japanese-vocabulary-for-beginners": {
     image: images.writing,
@@ -219,7 +219,7 @@ const drafts: Record<string, Draft> = {
       { q: "How many words should I learn a day?", a: "Ten new words a day, with daily review, adds up to N5 vocabulary in about three months." },
       { q: "Should I learn kanji with vocabulary?", a: "Yes for simple, common kanji like 水 and 学校. For harder ones, learn the word in kana first and add the kanji later." },
     ],
-    next: { test: { label: "Take the vocabulary test", href: "/free-test/vocabulary/basic" }, course: { label: "Japanese Vocabulary course", href: "/japanese-vocabulary-course" }, line: "Check how many everyday words you already know." },
+    next: { test: { label: "Take the vocabulary test", href: "/free-test/vocabulary/basic" }, course: { label: "Recorded N5 & N4 courses", href: "/learn-japanese-language-course" }, line: "Check how many everyday words you already know." },
   },
   "japanese-language-career-opportunities": {
     image: images.office,

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarDays, FileText, IndianRupee, MapPin, MessageCircle } from "lucide-react";
 import { getExamInfo } from "@/lib/repo";
 import { quizLevels } from "@/lib/quizBank";
+import { isRecordedLevel } from "@/lib/courses";
 import { levelInfo } from "@/lib/curriculum";
 import { images, whatsappLink } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
@@ -171,7 +172,7 @@ export default async function ExamInfoPage() {
                 <p className="mt-1 text-sm text-charcoal-500 font-jp">{levelInfo[lvl].jp}</p>
                 <div className="mt-4 flex flex-col gap-2">
                   <Link href={`/jlpt-quiz/${lvl.toLowerCase()}/full`} className="text-sm font-semibold text-indigo-800 underline underline-offset-4">Practice quiz →</Link>
-                  <Link href={`/online-classroom/${lvl.toLowerCase()}`} className="text-sm font-semibold text-indigo-800 underline underline-offset-4">Lessons & notes →</Link>
+                  {isRecordedLevel(lvl) ? <Link href={`/online-classroom/${lvl.toLowerCase()}`} className="text-sm font-semibold text-indigo-800 underline underline-offset-4">Lessons & notes →</Link> : null}
                   <a href={info.officialLink} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-charcoal-600 underline underline-offset-4">Official sample format ↗</a>
                 </div>
               </div>

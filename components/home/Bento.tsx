@@ -18,10 +18,10 @@ export function Bento() {
         <div className="bento-tile aurora relative overflow-hidden rounded-3xl p-7 sm:p-9 text-white md:col-span-2 lg:col-span-5 flex flex-col justify-center">
           <span aria-hidden className="jp-outline pointer-events-none select-none absolute right-5 top-5 text-6xl sm:text-7xl">道</span>
           <h2 className="relative text-3xl sm:text-4xl font-semibold tracking-tight text-balance">
-            Japanese classes built around <span className="text-gradient-anim">where you want to go</span>
+            Japanese lessons built around <span className="text-gradient-anim">where you want to go</span>
           </h2>
           <p className="relative mt-4 text-base text-white/80 leading-relaxed sm:text-lg">
-            Whether you&apos;re preparing for the JLPT, joining a Japanese client project, planning to study in Japan or just love the language, we start by finding your level, then give you a clear path, live teachers and regular practice to get there.
+            Whether you&apos;re preparing for the JLPT, joining a Japanese client project, planning to study in Japan or just love the language, we start by finding your level, then give you a clear path through recorded lessons and regular practice to get there.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export function Bento() {
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
             <Button href="/level-test" size="lg">Take Free Level Test</Button>
-            <Button href="/free-japanese-demo-class" variant="outline" size="lg">Or book a demo</Button>
+            <Button href="/online-classroom" variant="outline" size="lg">Or try a lesson</Button>
           </div>
         </div>
 

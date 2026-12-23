@@ -102,7 +102,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </Link>
           </div>
           <p className="mt-5 text-sm text-white/60">
-            Prefer to talk first? <Link href="/free-japanese-demo-class" className="font-semibold text-white underline underline-offset-4">Book a free demo class</Link>.
+            Have a question first? <Link href="/contact" className="font-semibold text-white underline underline-offset-4">Ask us</Link>.
           </p>
         </div>
       </div>
