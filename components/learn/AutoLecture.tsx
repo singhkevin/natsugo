@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Gauge, GraduationCap, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from "lucide-react";
 import { notesToSlides } from "@/lib/slides";
+import { useHydrated } from "@/lib/useBrowserStore";
 import { tune } from "@/lib/voices";
 
 const RATES = [0.85, 1, 1.25];
@@ -16,7 +17,8 @@ export function AutoLecture({ title, notes }: { title: string; notes: string }) 
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const stopRef = useRef(false);
-  const ready = typeof window !== "undefined" && "speechSynthesis" in window;
+  const hydrated = useHydrated();
+  const ready = hydrated && "speechSynthesis" in window;
 
   useEffect(() => {
     return () => {

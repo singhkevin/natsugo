@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/batches",
     "/level-test",
+    "/ai-teacher",
     "/free-japanese-demo-class",
     "/resources",
     "/blog",

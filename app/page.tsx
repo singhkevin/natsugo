@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
+import { AiTeacherSection } from "@/components/home/AiTeacherSection";
 import { StartHere } from "@/components/home/StartHere";
 import { CoursesShowcase } from "@/components/home/CoursesShowcase";
 import { HowClassesWork } from "@/components/home/HowClassesWork";
@@ -22,6 +23,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
+      <AiTeacherSection />
       <StartHere />
       <CoursesShowcase />
       <HowClassesWork />

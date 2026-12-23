@@ -78,6 +78,7 @@ export const navGroups: NavGroup[] = [
 ];
 
 export const simpleLinks: NavLink[] = [
+  { label: "AI Teacher", href: "/ai-teacher" },
   { label: "Batches", href: "/batches" },
 ];
 

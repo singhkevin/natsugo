@@ -8,6 +8,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { VideoPlayer } from "@/components/learn/VideoPlayer";
 import { AutoLecture } from "@/components/learn/AutoLecture";
+import { TeacherChat } from "@/components/teacher/TeacherChat";
 import { Notes } from "@/components/learn/Notes";
 import { PrintButton } from "@/components/learn/PrintButton";
 
@@ -77,6 +78,12 @@ export default async function LessonPage({ params }: P) {
               <div className="mt-4 card-modern p-5 sm:p-8">
                 {asset?.notes ? <Notes text={asset.notes} /> : <p className="text-charcoal-500">Notes for this lesson will be added by your teacher.</p>}
               </div>
+              {level === "N5" || level === "N4" ? (
+                <div className="mt-8 print:hidden">
+                  <h2 className="text-xl font-bold text-indigo-950">Ask the AI teacher about this lesson</h2>
+                  <div className="mt-4"><TeacherChat key={lesson.id} lesson={{ id: lesson.id, level }} /></div>
+                </div>
+              ) : null}
               <div className="mt-6 rounded-lg bg-sun-100 p-5 sm:flex sm:items-center sm:justify-between gap-4 print:hidden">
                 <p className="text-charcoal-800"><strong>Every lesson is free.</strong> Want a teacher to guide you? Join a live {level} batch.</p>
                 <div className="mt-3 sm:mt-0 shrink-0"><Button href={`/batches?level=${level}`}>See {level} batches</Button></div>
