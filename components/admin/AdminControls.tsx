@@ -97,7 +97,7 @@ export function ActionForm({
     <form action={formAction} className={`grid gap-3 ${className}`}>
       {children}
       <div className="flex items-center gap-3">
-        <button disabled={pending} className="rounded-md bg-sun-400 px-5 min-h-[44px] font-bold text-white hover:bg-sun-500 disabled:opacity-60">
+        <button disabled={pending} className="rounded-md bg-sun-400 px-5 min-h-[44px] font-bold text-white hover:bg-press-hover disabled:opacity-60">
           {pending ? "Saving…" : submitLabel}
         </button>
         <Notice result={result} />
@@ -110,7 +110,7 @@ export const fieldCls = "w-full min-h-[40px] rounded border border-charcoal-300/
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="grid gap-1 text-xs font-bold uppercase tracking-wide text-charcoal-500">
+    <label className="grid gap-1 text-xs font-bold text-charcoal-500">
       {label}
       {children}
     </label>

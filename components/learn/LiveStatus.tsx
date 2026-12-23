@@ -60,7 +60,7 @@ export function LiveAction({
 
   if (s === "ended")
     return recordingUrl ? (
-      <a href={recordingUrl} target="_blank" rel="noopener noreferrer" className={`${cls} bg-indigo-900 text-white hover:bg-indigo-800`}>
+      <a href={recordingUrl} target="_blank" rel="noopener noreferrer" className={`${cls} bg-indigo-900 text-white hover:bg-press-hover`}>
         <PlayCircle size={16} /> Watch recording
       </a>
     ) : (
@@ -68,7 +68,7 @@ export function LiveAction({
     );
   if ((s === "live" || s === "soon") && joinUrl)
     return (
-      <a href={joinUrl} target="_blank" rel="noopener noreferrer" className={`${cls} ${s === "live" ? "bg-red-600 hover:bg-red-500" : "bg-sun-400 hover:bg-sun-500"} text-white`}>
+      <a href={joinUrl} target="_blank" rel="noopener noreferrer" className={`${cls} ${s === "live" ? "bg-red-600 hover:bg-red-500" : "bg-sun-400 hover:bg-press-hover"} text-white`}>
         <Radio size={16} /> Join on {platform} <ExternalLink size={13} />
       </a>
     );

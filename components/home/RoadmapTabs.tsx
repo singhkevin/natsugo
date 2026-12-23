@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronDown, Clock, Languages } from "lucide-react";
 
@@ -15,8 +16,6 @@ export interface RoadmapLevel {
 }
 
 // N5 to N1 as a clickable path; the chosen level's details show underneath.
-const NUMERALS = ["五", "四", "三", "二", "一"];
-
 export function RoadmapTabs({ levels }: { levels: RoadmapLevel[] }) {
   const [sel, setSel] = useState(0);
   const [pct, setPct] = useState(0);
@@ -85,21 +84,11 @@ export function RoadmapTabs({ levels }: { levels: RoadmapLevel[] }) {
   return (
     <div ref={wrap} className="relative mt-6" style={{ height: `calc(100vh + ${n * 55}vh)` }}>
     <div className="sticky isolate top-16 flex min-h-[calc(100dvh-8.5rem)] flex-col justify-center pt-4 lg:top-24 lg:min-h-[calc(100dvh-7rem)]">
-      <span aria-hidden key={`num-${cur.level}`} className="pop-in pointer-events-none absolute bottom-0 right-0 -z-10 select-none font-mincho text-[9rem] font-bold leading-none text-sun-400/15 sm:text-[13rem] lg:text-[15rem]">
-        {NUMERALS[sel]}
-      </span>
-      <div className="relative mx-auto w-full max-w-3xl px-2">
-        <div aria-hidden className="absolute inset-x-[10%] top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-charcoal-100">
-          <div className="gradient-strip h-full rounded-full" style={{ width: `${pct}%` }} />
-          {/* A sakura crest (kamon) rides the line and turns as you scroll. */}
-          <span aria-hidden className="road-sakura absolute top-1/2 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-surface ring-2 ring-indigo-700" style={{ left: `${pct}%` }}>
-            <svg viewBox="-12 -12 24 24" className="h-6 w-6" style={{ transform: `rotate(${pct * 3.6}deg)` }}>
-              {[0, 72, 144, 216, 288].map((a) => (
-                <path key={a} transform={`rotate(${a})`} d="M0 -1.5 C -4.6 -4 -5 -9 -2.2 -10.6 L 0 -9 L 2.2 -10.6 C 5 -9 4.6 -4 0 -1.5 Z" className="fill-indigo-700" />
-              ))}
-              <circle r="1.9" className="fill-surface" />
-            </svg>
-          </span>
+      <div className="relative mx-auto mt-14 w-full max-w-4xl px-2 sm:mt-16">
+        <div aria-hidden className="absolute inset-x-[10%] top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-charcoal-300">
+          <div className="bg-indigo-700 h-full rounded-full" style={{ width: `${pct}%` }} />
+          {/* The daruma rides the line with one eye painted, and gets its second eye at N1. */}
+          <Image src={sel === n - 1 ? "/brand/daruma-done.webp" : "/brand/daruma-one.webp"} alt="" width={160} height={160} className="road-crest absolute bottom-[1.1rem] h-16 w-16 max-w-none -translate-x-1/2 sm:bottom-[1.6rem] sm:h-20 sm:w-20" style={{ left: `${pct}%` }} />
         </div>
         <div role="tablist" aria-label="JLPT levels" className="relative z-10 grid grid-cols-5">
           {levels.map((l, i) => (
@@ -110,12 +99,12 @@ export function RoadmapTabs({ levels }: { levels: RoadmapLevel[] }) {
                 aria-selected={i === sel}
                 aria-controls="roadmap-panel"
                 onClick={() => jump(i)}
-                className={`grid h-9 w-9 place-items-center rounded-full border-2 text-[11px] font-semibold transition-all sm:h-14 sm:w-14 sm:text-sm ${
+                className={`grid h-11 w-11 place-items-center rounded-[50%_50%_9px_9px] pt-1 font-display text-base transition-colors sm:h-16 sm:w-16 sm:rounded-[50%_50%_12px_12px] sm:text-xl ${
                   i === sel
-                    ? "scale-110 border-transparent bg-indigo-700 text-white shadow-sm"
+                    ? "bg-indigo-700 text-white"
                     : i < sel
-                      ? "border-sun-400 bg-sun-100 text-sun-500"
-                      : "border-charcoal-100 bg-surface text-charcoal-500 hover:border-sun-400"
+                      ? "bg-indigo-950 text-white"
+                      : "bg-sand text-indigo-950 hover:bg-sun-100"
                 }`}
               >
                 {l.level}
@@ -125,15 +114,14 @@ export function RoadmapTabs({ levels }: { levels: RoadmapLevel[] }) {
         </div>
       </div>
 
-      <div id="roadmap-panel" role="tabpanel" key={cur.level} className="pop-in mx-auto mt-6 w-full max-w-4xl rounded-3xl border border-charcoal-100 bg-surface p-5 shadow-xl shadow-indigo-950/5 sm:mt-8 sm:p-8">
+      <div id="roadmap-panel" role="tabpanel" key={cur.level} className="pop-in mx-auto mt-5 w-full max-w-4xl rounded-3xl bg-surface p-5 pt-7 sm:mt-7 sm:p-9">
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
           <div>
-            <span className="inline-flex rounded-full bg-sun-100 px-3 py-1 text-xs font-bold text-sun-500">JLPT {cur.level}</span>
-            <h3 className="mt-3 text-xl font-bold text-indigo-950 sm:text-2xl">{cur.tagline}</h3>
-            <p className="mt-2 text-sm text-charcoal-700 sm:text-base">{cur.focus}</p>
+            <h3 className="font-display text-2xl text-indigo-950 sm:text-3xl">{cur.level}: {cur.tagline}</h3>
+            <p className="mt-3 text-charcoal-700 sm:text-lg">{cur.focus}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {cur.areas.map((a) => (
-                <span key={a} className="rounded-full border border-charcoal-100 px-3 py-1 text-sm text-charcoal-700">
+                <span key={a} className="rounded-[10px_10px_5px_5px] bg-bg-alt px-3 py-1 text-charcoal-700">
                   {a}
                 </span>
               ))}
@@ -158,13 +146,13 @@ export function RoadmapTabs({ levels }: { levels: RoadmapLevel[] }) {
             <div className="mt-1 flex flex-row gap-2 lg:flex-col">
               <Link
                 href={`/jlpt-${cur.level.toLowerCase()}`}
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-md bg-indigo-700 hover:bg-[#0a6fd1] px-4 font-bold text-white"
+                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-md bg-indigo-700 hover:bg-press-hover px-4 font-bold text-white"
               >
                 {cur.level} course <ArrowRight size={16} />
               </Link>
               <Link
                 href={`/jlpt-quiz?level=${cur.level.toLowerCase()}#topics`}
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-md border-2 border-charcoal-300 px-4 font-bold text-indigo-950 hover:border-sun-400 hover:text-sun-500"
+                className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-md border border-charcoal-300 px-4 font-bold text-indigo-950 hover:bg-sun-100"
               >
                 Free quiz
               </Link>
@@ -174,14 +162,13 @@ export function RoadmapTabs({ levels }: { levels: RoadmapLevel[] }) {
       </div>
       <div className="mt-5 flex items-center justify-center gap-3 text-sm font-semibold text-charcoal-500">
         <span>Level {sel + 1} of {n}</span>
-        <span aria-hidden className="h-1 w-1 rounded-full bg-charcoal-300" />
         {sel < n - 1 ? (
           <button type="button" onClick={() => jump(sel + 1)} className="group inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sun-500 transition-colors hover:bg-sun-100">
-            Scroll for {levels[sel + 1].level} <ChevronDown size={16} className="animate-bounce group-hover:animate-none" />
+            Scroll for {levels[sel + 1].level} <ChevronDown size={16} />
           </button>
         ) : (
           <button type="button" onClick={() => jump(0)} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sun-500 transition-colors hover:bg-sun-100">
-            You reached N1 · 完了 · back to N5
+            You reached N1. Back to N5
           </button>
         )}
       </div>

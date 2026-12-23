@@ -44,11 +44,10 @@ export function BatchesSection({ batches }: { batches: Batch[] }) {
   }, [active, batches]);
 
   return (
-    <section className="bg-bg-alt py-14 sm:py-20">
+    <section className="bg-bg-alt py-16 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <SectionHeading
-            eyebrow="Upcoming Batches"
             title="Find a Batch That Fits Your Schedule"
           />
           <Button href="/batches" variant="outline" size="sm">
@@ -56,7 +55,7 @@ export function BatchesSection({ batches }: { batches: Batch[] }) {
           </Button>
         </div>
 
-        <div className="mt-8 rounded-lg bg-surface border border-charcoal-100 p-4 sm:p-5">
+        <div className="mt-10">
           <FilterBar
             filters={filters}
             active={active}
@@ -66,7 +65,7 @@ export function BatchesSection({ batches }: { batches: Batch[] }) {
           />
         </div>
 
-        <div className="swipe-row mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="swipe-row mt-8 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
           {filtered.length ? (
             filtered.slice(0, 4).map((batch) => <BatchCard key={batch.id} batch={batch} />)
           ) : (

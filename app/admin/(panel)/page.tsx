@@ -48,7 +48,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
 
       <div className="mt-4 overflow-x-auto card-modern">
         <table className="w-full min-w-[860px] text-left text-sm">
-          <thead className="bg-bg-alt text-xs uppercase tracking-wide text-charcoal-500">
+          <thead className="bg-bg-alt text-xs text-charcoal-500">
             <tr>
               <th className="px-4 py-3">When</th>
               <th className="px-4 py-3">Type</th>

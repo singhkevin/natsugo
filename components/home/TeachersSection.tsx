@@ -8,18 +8,18 @@ import { placeholderPhoto } from "@/lib/site";
 export async function TeachersSection() {
   const teachers = await getTeachers();
   return (
-    <section className="bg-bg-alt py-14 sm:py-20">
+    <section className="bg-bg py-16 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Our Teachers" title="Meet Your Japanese Teachers" />
-        <div className="swipe-row mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <SectionHeading title="Meet Your Japanese Teachers" />
+        <div className="swipe-row mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
           {teachers.map((teacher) => (
             <div
               key={teacher.id}
-              className="card-modern teacher-card group overflow-hidden p-6"
+              className="flex flex-col"
             >
-              <div className="relative -mx-6 -mt-6 aspect-[4/3]"><Image src={teacher.photo ?? placeholderPhoto(teacher.id, 700)} alt={teacher.name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 82vw" className="object-cover transition-transform duration-700 group-hover:scale-110" /></div>
-              <h3 className="mt-5 font-bold text-indigo-950">{teacher.name}</h3>
-              <p className="text-sm text-charcoal-500">{teacher.role}</p>
+              <div className="relative aspect-[4/5] overflow-hidden arch-photo bg-sun-100"><Image src={teacher.photo ?? placeholderPhoto(teacher.id, 700)} alt={teacher.name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 82vw" className="object-cover" /></div>
+              <h3 className="mt-5 font-display text-2xl text-indigo-950">{teacher.name}</h3>
+              <p className="text-charcoal-600">{teacher.role}</p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {teacher.levels.map((lvl) => (
                   <Badge key={lvl} tone="neutral">
@@ -27,7 +27,7 @@ export async function TeachersSection() {
                   </Badge>
                 ))}
               </div>
-              <p className="mt-3 text-sm text-charcoal-700">
+              <p className="mt-3 text-charcoal-700">
                 {teacher.specialization}
               </p>
               <div className="mt-5 flex gap-2">

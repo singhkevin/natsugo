@@ -39,7 +39,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-charcoal-100/70 shadow-[0_4px_20px_-12px_rgba(12,136,255,0.35)]">
+    <header className="sticky top-0 z-50 border-b border-charcoal-100 bg-bg">
       <nav
         aria-label="Main navigation"
         className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
@@ -62,7 +62,7 @@ export function Navbar() {
                   }}
                 >
                   <button
-                    className={`relative flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${active || openGroup === group.label ? "text-sun-500" : "text-charcoal-700 hover:text-sun-500"}`}
+                    className={`relative flex items-center gap-1 rounded-lg px-3 py-2 text-base font-semibold whitespace-nowrap transition-colors ${active || openGroup === group.label ? "text-indigo-950" : "text-charcoal-700 hover:text-indigo-950"}`}
                     aria-expanded={openGroup === group.label}
                     onClick={(e) =>
                       // detail === 0 means keyboard activation: toggle. Pointer clicks only open (hover may have opened it already).
@@ -71,16 +71,16 @@ export function Navbar() {
                   >
                     {group.label}
                     <ChevronDown size={15} className={`transition-transform ${openGroup === group.label ? "rotate-180" : ""}`} />
-                    {active ? <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-sun-400 to-hanko" /> : null}
+                    {active ? <span aria-hidden className="absolute inset-x-3 bottom-0.5 h-0.5 bg-indigo-700" /> : null}
                   </button>
                   {openGroup === group.label ? (
                     <div className="absolute left-0 top-full w-64 pt-2">
-                      <div className="card-modern p-2 shadow-xl shadow-black/10">
+                      <div className="card-modern p-2 shadow-[0_18px_40px_rgb(70_52_16/0.18)]">
                         {group.items.map((item) => (
                           <Link
                             key={item.label}
                             href={item.href}
-                            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-charcoal-700 transition-colors hover:bg-bg-alt hover:text-sun-500"
+                            className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-charcoal-700 hover:bg-sun-100 hover:text-indigo-950"
                           >
                             {item.label}
                           </Link>
@@ -98,10 +98,10 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative inline-block whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${active ? "text-sun-500" : "text-charcoal-700 hover:text-sun-500"}`}
+                    className={`relative inline-block whitespace-nowrap rounded-lg px-3 py-2 text-base font-semibold transition-colors ${active ? "text-indigo-950" : "text-charcoal-700 hover:text-indigo-950"}`}
                   >
                     {link.label}
-                    {active ? <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-sun-400 to-hanko" /> : null}
+                    {active ? <span aria-hidden className="absolute inset-x-3 bottom-0.5 h-0.5 bg-indigo-700" /> : null}
                   </Link>
                 </li>
               );
@@ -138,11 +138,11 @@ export function Navbar() {
       {mobileOpen
         ? createPortal(
             <div className="fixed inset-0 z-[90] xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-              <button type="button" aria-label="Close menu" className="drawer-backdrop absolute inset-0 bg-black/55 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-              <div className="drawer-panel absolute right-0 top-0 flex h-dvh w-[min(88vw,380px)] flex-col bg-surface shadow-2xl shadow-black/40">
+              <button type="button" aria-label="Close menu" className="drawer-backdrop absolute inset-0 bg-black/55 " onClick={() => setMobileOpen(false)} />
+              <div className="drawer-panel absolute right-0 top-0 flex h-dvh w-[min(88vw,380px)] flex-col bg-surface ">
                 <div className="flex items-center justify-between border-b border-charcoal-100 px-5 py-4">
-                  <span className="font-mincho text-lg font-bold text-indigo-950">
-                    メニュー <span className="font-sans text-sm font-semibold text-charcoal-500">· Menu</span>
+                  <span className="font-display text-2xl text-indigo-950">
+                    Menu
                   </span>
                   <button
                     type="button"

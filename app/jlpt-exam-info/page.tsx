@@ -43,12 +43,11 @@ export default async function ExamInfoPage() {
     <>
       <PageHero
         title="JLPT exam info: dates, registration, fees & centres"
-        eyebrow="JLPT · 日本語能力試験"
         intro="Everything about sitting the JLPT in India, gathered in one place and refreshed automatically from the official JLPT website. Always double-check against the official website before making travel plans."
         image={images.lecture}
         crumbs={[{ label: "JLPT Exam Info", href: "/jlpt-exam-info" }]}
       >
-        <Button href={info.officialLink} variant="outline-light" size="lg">Official JLPT website ↗</Button>
+        <Button href={info.officialLink} variant="outline" size="lg">Official JLPT website ↗</Button>
       </PageHero>
 
       <section className="py-16 sm:py-24">
@@ -56,22 +55,22 @@ export default async function ExamInfoPage() {
           <div className="lg:col-span-2 space-y-6">
           <div className="card-modern overflow-hidden">
             <div className="flex items-center gap-2 border-b border-charcoal-100 bg-indigo-950 px-5 py-3 text-white">
-              <CalendarDays size={18} className="text-sun-300" />
+              <CalendarDays size={18} className="text-white" />
               <h2 className="font-display font-bold">Upcoming sessions</h2>
             </div>
             <div className="divide-y divide-charcoal-100">
               {info.sessions.map((s) => (
                 <div key={s.name} className="grid sm:grid-cols-3 gap-3 p-5">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-sun-500">Session</p>
+                    <p className="text-xs font-bold text-sun-500">Session</p>
                     <p className="font-display font-bold text-indigo-950">{s.name}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-charcoal-500">Exam date</p>
+                    <p className="text-xs font-bold text-charcoal-500">Exam date</p>
                     <p className="text-charcoal-800">{s.examDate}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-charcoal-500">Registration</p>
+                    <p className="text-xs font-bold text-charcoal-500">Registration</p>
                     <p className="text-charcoal-800">{s.registrationWindow}</p>
                     <p className="mt-1 text-xs text-charcoal-500">Results: {s.resultsDate}</p>
                     {s.centres ? <p className="mt-1 text-xs font-semibold text-indigo-700">{s.centres}</p> : null}
@@ -86,7 +85,7 @@ export default async function ExamInfoPage() {
             <div className="card-modern p-5 sm:p-6">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-sun-500">Study plan for {next.name}</p>
+                  <p className="text-xs font-bold text-sun-500">Study plan for {next.name}</p>
                   <h2 className="mt-1 font-display text-xl font-bold text-indigo-950">Work back from exam day</h2>
                 </div>
                 <p className="rounded-lg bg-sun-100 px-4 py-2 text-center">
@@ -109,7 +108,7 @@ export default async function ExamInfoPage() {
                 ))}
               </ol>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/level-test" className="inline-flex min-h-[44px] items-center rounded-md bg-indigo-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0a6fd1]">Find your level</Link>
+                <Link href="/level-test" className="inline-flex min-h-[44px] items-center rounded-md bg-indigo-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-press-hover">Find your level</Link>
                 <Link href="/jlpt-quiz" className="inline-flex min-h-[44px] items-center rounded-md border border-charcoal-100 px-5 text-sm font-semibold text-indigo-950 transition-colors hover:border-indigo-700">Practice quizzes</Link>
               </div>
             </div>
@@ -118,11 +117,11 @@ export default async function ExamInfoPage() {
 
           <div className="space-y-4">
             <div className="card-modern p-5">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-charcoal-500"><IndianRupee size={14} /> Exam fee</p>
+              <p className="flex items-center gap-2 text-xs font-bold text-charcoal-500"><IndianRupee size={14} /> Exam fee</p>
               <p className="mt-1 font-semibold text-charcoal-900">{info.fee}</p>
             </div>
             <div className="card-modern p-5">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-charcoal-500"><MapPin size={14} /> Test centres in India</p>
+              <p className="flex items-center gap-2 text-xs font-bold text-charcoal-500"><MapPin size={14} /> Test centres in India</p>
               {info.centreDetails.length ? (
                 <ul className="mt-2 divide-y divide-charcoal-100">
                   {info.centreDetails.map((c) => (
@@ -160,7 +159,7 @@ export default async function ExamInfoPage() {
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-indigo-950"><FileText size={26} className="text-sun-400" /> Sample & practice questions by level</h2>
+          <h2 className="flex items-center gap-2 h-section"><FileText size={26} className="text-sun-400" /> Sample & practice questions by level</h2>
           <p className="mt-2 max-w-2xl text-charcoal-700">
             The JLPT organisers don&apos;t publish full past exam papers, but the official site has sample question formats. Practise with our free quiz sets (a full test and five topic quizzes per level) and our study notes for each unit.
           </p>

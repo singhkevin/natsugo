@@ -121,7 +121,7 @@ export function CommandPalette() {
 
   return (
     <div className="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Search the site">
-      <button type="button" aria-label="Close search" className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
+      <button type="button" aria-label="Close search" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
       <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-charcoal-100 bg-surface shadow-2xl shadow-black/50 pop-in">
         <div className="flex items-center gap-3 border-b border-charcoal-100 px-4">
           <Search size={18} className="text-charcoal-500" />

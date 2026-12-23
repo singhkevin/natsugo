@@ -13,7 +13,7 @@ interface Kanji {
   r: string;
 }
 
-// A wooden kanji card. Tap it to hear the reading (or open the writing board when writing practice
+// A kanji card. Tap it to hear the reading (or open the writing board when writing practice
 // is on); the card you picked stays highlighted in indigo.
 function KanjiCard({ k, m, r, onPractise }: Kanji & { onPractise: () => void }) {
   const [practice] = usePracticeMode();
@@ -29,7 +29,7 @@ function KanjiCard({ k, m, r, onPractise }: Kanji & { onPractise: () => void }) 
       }}
       aria-pressed={selected}
       aria-label={`${k}: ${m}. ${practice ? "Practise writing" : "Listen"}`}
-      className={`wood-block group flex h-44 w-full flex-col items-center justify-center p-3 text-center sm:h-48 sm:p-4 ${selected ? "is-active" : ""}`}
+      className={`kana-tile group flex h-44 w-full flex-col items-center justify-center p-3 text-center sm:h-48 sm:p-4 ${selected ? "is-active" : ""}`}
     >
       <span className="block font-jp text-5xl">{k}</span>
       <span title={m} className={`mt-2 line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-tight sm:text-base ${selected ? "text-white" : "text-charcoal-900"}`}>{m}</span>

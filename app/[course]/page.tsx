@@ -68,19 +68,19 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
 
   return (
     <>
-      <PageHero title={c.title} eyebrow={c.eyebrow} intro={c.intro} image={c.image} crumbs={crumbs}>
+      <PageHero title={c.title} intro={c.intro} image={c.image} crumbs={crumbs}>
         {quiz ? (
           <Button href={quiz.sets[0].href} size="lg">{`Take Free ${quiz.name} Test`}</Button>
         ) : (
           <Button href="/free-japanese-demo-class" size="lg">Book a Free Demo</Button>
         )}
-        <Button href="#batches" variant="outline-light" size="lg">See Upcoming Batches</Button>
+        <Button href="#batches" variant="outline" size="lg">See Upcoming Batches</Button>
       </PageHero>
 
       {c.level ? (
         <div className="bg-indigo-950 text-white">
           <p className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 text-sm flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-bold text-sun-300">Online classroom:</span>
+            <span className="font-bold text-white">Online classroom:</span>
             <span className="text-white/80">{c.level} video lessons, study notes, live classes and recordings.</span>
             <Link href={`/online-classroom/${c.level.toLowerCase()}`} className="font-bold underline underline-offset-4">Open {c.level} classroom →</Link>
           </p>
@@ -88,7 +88,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
       ) : null}
 
       {/* Quick facts strip */}
-      <section className="bg-sun-100 border-b border-sun-300/60">
+      <section className="bg-sun-100 ">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 grid sm:grid-cols-3 gap-4 text-sm">
           <p className="flex items-center gap-2.5 text-charcoal-800"><Clock size={18} className="text-indigo-800 shrink-0" /><span><strong>Duration:</strong> {c.duration}</span></p>
           <p className="flex items-center gap-2.5 text-charcoal-800"><MonitorPlay size={18} className="text-indigo-800 shrink-0" /><span><strong>Format:</strong> {c.format}</span></p>
@@ -99,28 +99,28 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.4fr_1fr] gap-12">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-indigo-950">Who is this course for?</h2>
+            <h2 className="h-section">Who is this course for?</h2>
             <ul className="mt-5 space-y-3">
               {c.whoFor.map((w) => (
                 <li key={w} className="flex gap-3 text-charcoal-700"><Check size={20} className="text-success shrink-0 mt-0.5" />{w}</li>
               ))}
             </ul>
 
-            <h2 className="mt-12 text-2xl sm:text-3xl font-bold text-indigo-950">What you&apos;ll be able to do</h2>
+            <h2 className="mt-12 h-section">What you&apos;ll be able to do</h2>
             <ul className="mt-5 grid sm:grid-cols-2 gap-3">
               {c.outcomes.map((o) => (
-                <li key={o} className="border-l-4 border-sun-400 bg-surface px-4 py-3 text-charcoal-800">{o}</li>
+                <li key={o} className="rounded-xl bg-surface px-5 py-4 text-charcoal-800">{o}</li>
               ))}
             </ul>
 
-            <h2 className="mt-12 text-2xl sm:text-3xl font-bold text-indigo-950">Curriculum</h2>
+            <h2 className="mt-12 h-section">Curriculum</h2>
             <ol className="mt-5 space-y-4">
               {c.curriculum.map((m, i) => (
                 <li key={m.title} className="flex gap-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-900 text-sm font-bold text-white">{i + 1}</span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[50%_50%_8px_8px] bg-indigo-900 pt-0.5 font-bold text-white">{i + 1}</span>
                   <div className="pb-4 border-b border-charcoal-100 flex-1">
                     <h3 className="font-bold text-indigo-950">{m.title}</h3>
-                    <p className="mt-1 text-charcoal-500 font-jp">{m.points.join(" · ")}</p>
+                    <p className="mt-1 text-charcoal-600 font-jp">{m.points.join(", ")}</p>
                   </div>
                 </li>
               ))}
@@ -128,7 +128,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           </div>
 
           <aside className="lg:sticky lg:top-28 self-start space-y-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sun-100">
               <Image src={`${c.image}?w=900&q=70&auto=format&fit=crop`} alt={`${c.navLabel} class`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
             </div>
             <div className="card-modern p-6">
@@ -159,7 +159,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-indigo-950">Upcoming batches</h2>
+              <h2 className="h-section">Upcoming batches</h2>
               <ViewerCount room={`course-${c.slug}`} className="mt-1 text-sun-500" />
             </div>
             <Link href="/batches" className="inline-block py-2 font-semibold text-indigo-700 underline underline-offset-4">All batches →</Link>
@@ -178,7 +178,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
 
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-indigo-950">Frequently asked questions</h2>
+          <h2 className="h-section">Frequently asked questions</h2>
           <div className="mt-8"><FAQAccordion items={c.faqs} /></div>
 
           {related.length ? (

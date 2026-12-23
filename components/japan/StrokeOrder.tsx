@@ -64,7 +64,7 @@ export function StrokeOrder({ ch, speed = 1, replay = 0, className = "", onStrok
   if (strokes && !strokes.length) {
     return (
       <svg viewBox={`0 0 ${STROKE_BOX} ${STROKE_BOX}`} className={className} role="img" aria-label={ch}>
-        <text x="50%" y="54%" textAnchor="middle" dominantBaseline="middle" fontSize="88" className="brush-kanji font-mincho" fill="currentColor">{ch}</text>
+        <text x="50%" y="54%" textAnchor="middle" dominantBaseline="middle" fontSize="88" className="brush-kanji font-jp" fill="currentColor">{ch}</text>
       </svg>
     );
   }

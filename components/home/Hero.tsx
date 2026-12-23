@@ -1,70 +1,34 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { DarumaPaint } from "@/components/home/DarumaPaint";
 import { HeroStudio } from "@/components/home/HeroStudio";
-import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 
-const goals = [
-  { label: "Pass the JLPT", href: "/jlpt-japanese-preparation-course" },
-  { label: "Speak Japanese", href: "/speak-japanese" },
-  { label: "Work in Japan", href: "/work-in-japan" },
-  { label: "Study in Japan", href: "/study-in-japan" },
-];
-
-
-const proof = ["Live online classes", "N5 to N1 in one path", "Free quizzes & resources"];
-
-// Home hero in the Natsugo brand: navy type, blue accents, a clean "your JLPT path" panel on the right.
+// Home hero: headline and daruma on cream, with the translator rising out of the fold as the thing to try first.
 export function Hero() {
   return (
-    <>
-      <section className="relative isolate overflow-hidden bg-bg">
-        <HeroBackdrop />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 md:grid-cols-[minmax(0,1fr)_19rem] md:gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16 lg:px-8 lg:pt-20 lg:pb-24">
-          <div className="max-w-2xl">
-
-            <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-indigo-950 sm:text-5xl lg:text-6xl">
-              <span className="gate-line"><span>Learn Japanese</span></span>
-              <span className="gate-line [--d:180ms]"><span className="text-gradient-anim">the structured way.</span></span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base font-medium text-charcoal-800 sm:text-lg gate-in [--d:360ms]">
+    <section className="overflow-hidden bg-[radial-gradient(60%_520px_at_74%_300px,var(--glow),transparent)]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center pt-10 md:min-h-[620px] md:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] md:pt-4">
+          <div className="relative z-10 md:pb-14">
+            <h1 className="text-[clamp(2.9rem,5.9vw,5.4rem)] leading-[0.97] text-indigo-950">Learn Japanese the structured way.</h1>
+            <p className="mt-6 max-w-[33rem] text-lg text-charcoal-700 sm:text-xl">
               Live classes with real teachers, a clear path from N5 to N1, and practice you can measure. Join from anywhere in India.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap gate-in [--d:480ms]">
-              <Button href="/level-test" size="lg">
-                Take Free Level Test <ArrowRight size={18} />
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Button href="/level-test" size="lg" className="w-full sm:w-auto">
+                Take Free Level Test <ArrowRight size={20} strokeWidth={2.5} />
               </Button>
-              <Button href="/free-japanese-demo-class" variant="outline" size="lg">
-                Book a Free Demo
-              </Button>
+              <Link href="/free-japanese-demo-class" className="link-strong inline-block py-2 text-lg text-indigo-950">Book a free demo</Link>
             </div>
-            <ul className="mt-7 flex flex-col gap-2 text-sm font-semibold text-charcoal-700 sm:flex-row sm:flex-wrap sm:gap-x-6 gate-in [--d:560ms]">
-              {proof.map((p) => (
-                <li key={p} className="flex items-center gap-2">
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-success/15 text-success"><Check size={13} strokeWidth={3} /></span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-2 gate-in [--d:640ms]">
-              <span className="mr-1 text-sm font-semibold text-charcoal-500">I want to</span>
-              {goals.map((g) => (
-                <Link
-                  key={g.href}
-                  href={g.href}
-                  className="rounded-full border border-charcoal-100 bg-surface px-4 py-2 text-sm font-semibold text-indigo-950 transition-colors hover:border-indigo-700 hover:text-indigo-700"
-                >
-                  {g.label}
-                </Link>
-              ))}
-            </div>
+            <p className="mt-6 max-w-[27rem] text-charcoal-600">
+              In Japan you paint one eye of a daruma when you set a goal, and the other when you reach it.
+            </p>
           </div>
-
-          <div className="gate-in [--d:480ms] md:self-end md:translate-y-6">
-            <HeroStudio />
-          </div>
+          <DarumaPaint className="mx-auto mt-2 w-full max-w-[420px] md:-mt-10 md:-mr-[6%] md:-mb-6 md:ml-0 md:w-[112%] md:max-w-none" />
         </div>
-      </section>
-    </>
+        <HeroStudio />
+      </div>
+    </section>
   );
 }

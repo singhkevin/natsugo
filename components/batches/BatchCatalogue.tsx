@@ -45,7 +45,7 @@ export function BatchCatalogue({ batches, initialLevel }: { batches: Batch[]; in
     <div className="space-y-6">
       {(Object.keys(groups) as Key[]).map((k) => (
         <fieldset key={k}>
-          <legend className="text-xs font-bold uppercase tracking-wider text-charcoal-500">{labels[k]}</legend>
+          <legend className="text-xs font-bold text-charcoal-500">{labels[k]}</legend>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {groups[k].map((v) => {
               const on = sel[k].includes(v);

@@ -204,11 +204,11 @@ function PracticeBoard({ item, onClose, nav }: { item: PracticeItem; onClose: ()
   const v = typeof score === "number" ? verdict(score) : null;
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={`Practise ${item.ch}`} className="fixed inset-0 z-[80] flex items-end justify-center bg-indigo-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
-      <div className="pop-in max-h-[100dvh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-surface p-5 shadow-2xl sm:rounded-3xl sm:p-7" onClick={(e) => e.stopPropagation()}>
+    <div role="dialog" aria-modal="true" aria-label={`Practise ${item.ch}`} className="fixed inset-0 z-[80] flex items-end justify-center bg-indigo-950/60 p-0 sm:items-center sm:p-4" onClick={onClose}>
+      <div className="pop-in max-h-[100dvh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-surface p-5 sm:rounded-3xl sm:p-7" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-charcoal-500">Learn to write</p>
+            <p className="text-xs font-bold text-charcoal-500">Learn to write</p>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-3 text-indigo-950">
               <span className="font-jp text-3xl font-bold">{item.ch}</span>
               {item.reading ? <span className="font-jp text-lg">{item.reading}</span> : null}
@@ -224,9 +224,9 @@ function PracticeBoard({ item, onClose, nav }: { item: PracticeItem; onClose: ()
               <span>1. Watch the stroke order</span>
               <span className="text-xs font-semibold text-charcoal-500">{step[1] ? `Stroke ${step[0]} of ${step[1]}` : "Loading…"}</span>
             </p>
-            <button type="button" onClick={() => speakJapanese(item.reading || item.ch)} aria-label={`Hear ${item.ch}`} className="relative block aspect-square w-full rounded-2xl border-2 border-dashed border-hanko/30 bg-bg-alt text-indigo-950">
-              <span aria-hidden className="absolute inset-x-0 top-1/2 border-t border-dashed border-hanko/20" />
-              <span aria-hidden className="absolute inset-y-0 left-1/2 border-l border-dashed border-hanko/20" />
+            <button type="button" onClick={() => speakJapanese(item.reading || item.ch)} aria-label={`Hear ${item.ch}`} className="relative block aspect-square w-full rounded-2xl border-2 border-dashed border-charcoal-300 bg-bg-alt text-indigo-950">
+              <span aria-hidden className="absolute inset-x-0 top-1/2 border-t border-dashed border-charcoal-300" />
+              <span aria-hidden className="absolute inset-y-0 left-1/2 border-l border-dashed border-charcoal-300" />
               <StrokeOrder ch={item.ch} speed={speed} replay={replay} onStroke={(n, t) => setStep([n, t])} className="relative h-full w-full p-4" />
             </button>
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -253,7 +253,7 @@ function PracticeBoard({ item, onClose, nav }: { item: PracticeItem; onClose: ()
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl border-2 border-charcoal-100 bg-white">
               <span aria-hidden className="absolute inset-x-0 top-1/2 border-t border-dashed border-charcoal-100" />
               <span aria-hidden className="absolute inset-y-0 left-1/2 border-l border-dashed border-charcoal-100" />
-              {guide ? <span aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center font-jp text-[11rem] leading-none text-[#0b1b3a]/[0.07] sm:text-[12rem]">{item.ch}</span> : null}
+              {guide ? <span aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center font-jp text-[11rem] leading-none text-[#101c4d]/[0.07] sm:text-[12rem]">{item.ch}</span> : null}
               <canvas
                 ref={canvas}
                 width={SIZE}
@@ -263,7 +263,7 @@ function PracticeBoard({ item, onClose, nav }: { item: PracticeItem; onClose: ()
                 onPointerUp={up}
                 onPointerCancel={up}
                 aria-label="Drawing board"
-                className={`${tool === "pen" ? "pencil-cursor" : "eraser-cursor"} relative h-full w-full touch-none text-[#0b1b3a]`}
+                className={`${tool === "pen" ? "pencil-cursor" : "eraser-cursor"} relative h-full w-full touch-none text-[#101c4d]`}
               />
               {!inks.length ? <span className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-xs text-charcoal-500">Draw here with your finger, mouse or pen</span> : null}
             </div>
@@ -287,7 +287,7 @@ function PracticeBoard({ item, onClose, nav }: { item: PracticeItem; onClose: ()
                   <p className={`font-jp text-lg font-bold ${v.tone}`}>{v.jp}</p>
                   <p className="text-2xl font-semibold text-indigo-950">{score}%</p>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface"><div className="gradient-strip h-full rounded-full" style={{ width: `${score}%` }} /></div>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface"><div className="bg-indigo-700 h-full rounded-full" style={{ width: `${score}%` }} /></div>
                 <p className="mt-2 text-sm text-charcoal-700">{v.en} You drew {lines.length} stroke{lines.length === 1 ? "" : "s"}{step[1] ? `; ${item.ch} has ${step[1]}` : ""}.</p>
               </div>
             ) : null}
@@ -297,7 +297,7 @@ function PracticeBoard({ item, onClose, nav }: { item: PracticeItem; onClose: ()
           <div className="mt-5 flex items-center justify-between gap-3 border-t border-charcoal-100 pt-4">
             <button type="button" onClick={nav.onPrev} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-charcoal-100 px-4 text-sm font-bold text-indigo-950 transition-colors hover:border-indigo-700"><ChevronLeft size={16} /> Previous</button>
             <span className="text-sm font-semibold text-charcoal-500">{nav.index + 1} of {nav.total}</span>
-            <button type="button" onClick={nav.onNext} className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-5 text-sm font-bold text-white transition-colors ${typeof score === "number" ? "bg-[#0a6fd1] hover:bg-indigo-900" : "bg-indigo-900 hover:bg-indigo-700"}`}>Next <ChevronRight size={16} /></button>
+            <button type="button" onClick={nav.onNext} className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-5 text-sm font-bold text-white transition-colors ${typeof score === "number" ? "bg-indigo-700 hover:bg-indigo-900" : "bg-indigo-900 hover:bg-indigo-700"}`}>Next <ChevronRight size={16} /></button>
           </div>
         ) : null}
         <p className="mt-5 text-[11px] text-charcoal-500">Stroke order data: KanjiVG (CC BY-SA 3.0). Accuracy is an automatic estimate of shape and stroke count.</p>

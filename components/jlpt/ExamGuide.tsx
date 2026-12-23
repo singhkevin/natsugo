@@ -20,8 +20,7 @@ export function ExamGuide({ officialLink, next, official, tracker }: { officialL
     <>
       <section className="bg-bg-alt py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="font-jp text-sm font-bold text-hanko">申し込みガイド · Complete guide</p>
-          <h2 className="mt-1 text-3xl font-bold text-indigo-950 sm:text-4xl">How to register for the JLPT in India, step by step</h2>
+          <h2 className="text-3xl text-indigo-950 sm:text-5xl">How to register for the JLPT in India, step by step</h2>
           <p className="mt-3 max-w-3xl text-lg text-charcoal-700">
             From choosing a level to walking out of the exam hall. {next ? `The next session is ${next.name}, on ${next.examDate}.` : ""} The rules on sections, times, pass marks, results and phones come from the official JLPT website. Fees, forms and reporting times are set by each host centre, and we say so wherever that matters.
           </p>
@@ -32,7 +31,7 @@ export function ExamGuide({ officialLink, next, official, tracker }: { officialL
           </nav>
 
           <div id="levels" className="mt-14 scroll-mt-24">
-            <h3 className="text-2xl font-bold text-indigo-950">1. Choose your level and know the pass marks</h3>
+            <h3 className="font-display text-2xl text-indigo-950">1. Choose your level and know the pass marks</h3>
             <p className="mt-2 max-w-3xl text-charcoal-700">Every level is a separate paper with its own sections and timings. You pass by reaching the overall pass mark and the minimum in every section, so one weak section can fail you even with a high total.</p>
             <div className="mt-5 overflow-x-auto rounded-xl border border-charcoal-100 bg-surface">
               <table className="w-full min-w-[680px] text-left text-sm">
@@ -60,13 +59,13 @@ export function ExamGuide({ officialLink, next, official, tracker }: { officialL
             </div>
             <p className="mt-2 text-xs text-charcoal-500">Test time only. Instructions, sign-in and breaks are extra, so plan to be at the venue for most of the day. Source: official JLPT website.</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/level-test" className="inline-flex min-h-[44px] items-center rounded-md bg-indigo-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0a6fd1]">Find your level</Link>
+              <Link href="/level-test" className="inline-flex min-h-[44px] items-center rounded-md bg-indigo-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-press-hover">Find your level</Link>
               <Link href="/jlpt-quiz" className="inline-flex min-h-[44px] items-center rounded-md border border-charcoal-100 bg-surface px-5 text-sm font-semibold text-indigo-950 transition-colors hover:border-indigo-700">Practice a full test</Link>
             </div>
           </div>
 
           <div id="steps" className="mt-16 scroll-mt-24">
-            <h3 className="text-2xl font-bold text-indigo-950">2. Register, in nine steps</h3>
+            <h3 className="font-display text-2xl text-indigo-950">2. Register, in nine steps</h3>
             <ol className="mt-6 space-y-5">
               {registrationSteps.map((s, i) => (
                 <li key={s.title} className="grid gap-4 rounded-2xl border border-charcoal-100 bg-surface p-5 sm:grid-cols-[3.5rem_1fr] sm:p-6">
@@ -95,7 +94,7 @@ export function ExamGuide({ officialLink, next, official, tracker }: { officialL
           </div>
 
           <div id="exam-day" className="mt-16 scroll-mt-24">
-            <h3 className="text-2xl font-bold text-indigo-950">3. Exam day, from the week before to the walk home</h3>
+            <h3 className="font-display text-2xl text-indigo-950">3. Exam day, from the week before to the walk home</h3>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {examDayPlan.map((p) => (
                 <div key={p.when} className="rounded-2xl border border-charcoal-100 bg-surface p-5">
@@ -111,7 +110,7 @@ export function ExamGuide({ officialLink, next, official, tracker }: { officialL
           </div>
 
           <div id="bring" className="mt-16 scroll-mt-24">
-            <h3 className="text-2xl font-bold text-indigo-950">4. What to bring, and what to leave at home</h3>
+            <h3 className="font-display text-2xl text-indigo-950">4. What to bring, and what to leave at home</h3>
             <div className="mt-6 grid gap-5 lg:grid-cols-2">
               <div className="rounded-2xl border border-success/30 bg-surface p-5 sm:p-6">
                 <p className="flex items-center gap-2 font-display text-lg font-bold text-indigo-950"><span className="grid h-7 w-7 place-items-center rounded-full bg-success text-white"><Check size={16} strokeWidth={3} /></span> Bring</p>
@@ -143,12 +142,12 @@ export function ExamGuide({ officialLink, next, official, tracker }: { officialL
           </div>
 
           <div id="after" className="mt-16 scroll-mt-24">
-            <h3 className="text-2xl font-bold text-indigo-950">5. After the exam: results, pass or fail, retakes</h3>
+            <h3 className="font-display text-2xl text-indigo-950">5. After the exam: results, pass or fail, retakes</h3>
             {tracker.length ? (
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {tracker.map((t) => (
                   <div key={t.session} className={`rounded-2xl border p-5 ${t.state === "due" || t.state === "overdue" ? "border-hanko/40 bg-hanko/5" : "border-indigo-700/25 bg-surface"}`}>
-                    <p className="text-xs font-bold uppercase tracking-wider text-sun-500">{t.state === "upcoming" ? "Next exam" : "Latest exam"} · {t.examDate}</p>
+                    <p className="text-xs font-bold text-sun-500">{t.state === "upcoming" ? "Next exam" : "Latest exam"} · {t.examDate}</p>
                     <p className="mt-1 font-display text-lg font-bold text-indigo-950">{t.headline}</p>
                     <p className="mt-1 text-sm text-charcoal-700">{t.detail}</p>
                   </div>
@@ -171,7 +170,7 @@ export function ExamGuide({ officialLink, next, official, tracker }: { officialL
           </div>
 
           <div id="faq" className="mt-16 scroll-mt-24">
-            <h3 className="text-2xl font-bold text-indigo-950">Questions people ask</h3>
+            <h3 className="font-display text-2xl text-indigo-950">Questions people ask</h3>
             <div className="mt-6">
               <FAQAccordion items={guideFaqs.map((f) => ({ question: f.q, answer: f.a }))} />
             </div>

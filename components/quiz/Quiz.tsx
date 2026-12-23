@@ -111,7 +111,7 @@ export function Quiz({ questions: source, mode, set }: { questions: Question[]; 
         </ul>
         <button
           onClick={() => setStarted(true)}
-          className="mt-7 inline-flex items-center gap-2 rounded-md bg-sun-400 hover:bg-sun-500 px-6 min-h-[52px] font-bold text-white"
+          className="mt-7 inline-flex items-center gap-2 rounded-md bg-sun-400 hover:bg-press-hover px-6 min-h-[52px] font-bold text-white"
         >
           Start the test <ArrowRight size={18} />
         </button>
@@ -122,8 +122,8 @@ export function Quiz({ questions: source, mode, set }: { questions: Question[]; 
   if (finished) {
     return (
       <div className="rounded-xl border border-charcoal-100 bg-surface p-6 sm:p-10" role="status">
-        <p className="text-sm font-bold uppercase tracking-wider text-sun-500">Your result</p>
-        <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-indigo-950">
+        <p className="text-sm font-bold text-sun-500">Your result</p>
+        <h2 className="mt-2 h-section">
           {result.score} / {questions.length} correct
         </h2>
         {set ? (
@@ -180,7 +180,7 @@ export function Quiz({ questions: source, mode, set }: { questions: Question[]; 
 
         <div className="mt-7 flex flex-col sm:flex-row gap-3">
           {mode === "level-test" ? (
-            <Link href={`/${result.rec.slug}`} className="inline-flex items-center justify-center rounded-md bg-sun-400 hover:bg-sun-500 px-6 min-h-[48px] font-bold text-white">
+            <Link href={`/${result.rec.slug}`} className="inline-flex items-center justify-center rounded-md bg-sun-400 hover:bg-press-hover px-6 min-h-[48px] font-bold text-white">
               View {result.rec.level} course
             </Link>
           ) : null}
@@ -188,7 +188,7 @@ export function Quiz({ questions: source, mode, set }: { questions: Question[]; 
             Book a free demo
           </Link>
           {set?.next ? (
-            <Link href={set.next.href} className="inline-flex items-center justify-center rounded-md bg-sun-400 hover:bg-sun-500 px-6 min-h-[48px] font-bold text-white">
+            <Link href={set.next.href} className="inline-flex items-center justify-center rounded-md bg-sun-400 hover:bg-press-hover px-6 min-h-[48px] font-bold text-white">
               {set.next.label} →
             </Link>
           ) : null}
@@ -221,7 +221,7 @@ export function Quiz({ questions: source, mode, set }: { questions: Question[]; 
         <button
           type="button"
           onClick={() => speakJapanese(q.audio!)}
-          className="mt-4 inline-flex items-center gap-2 rounded-md bg-indigo-900 px-4 min-h-[44px] font-semibold text-white hover:bg-indigo-800"
+          className="mt-4 inline-flex items-center gap-2 rounded-md bg-indigo-900 px-4 min-h-[44px] font-semibold text-white hover:bg-press-hover"
         >
           <Volume2 size={18} /> Play audio
         </button>
@@ -284,7 +284,7 @@ export function Quiz({ questions: source, mode, set }: { questions: Question[]; 
           <button
             type="button"
             onClick={() => setIndex((i) => i + 1)}
-            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-900 px-5 min-h-[44px] font-bold text-white hover:bg-indigo-800"
+            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-900 px-5 min-h-[44px] font-bold text-white hover:bg-press-hover"
           >
             {chosen === null ? "Skip" : "Next"} <ArrowRight size={16} />
           </button>
@@ -295,7 +295,7 @@ export function Quiz({ questions: source, mode, set }: { questions: Question[]; 
               setFinished(true);
               fireConfetti({ count: 140 });
             }}
-            className="inline-flex items-center gap-1.5 rounded-md bg-sun-400 px-5 min-h-[44px] font-bold text-white hover:bg-sun-500"
+            className="inline-flex items-center gap-1.5 rounded-md bg-sun-400 px-5 min-h-[44px] font-bold text-white hover:bg-press-hover"
           >
             See my result
           </button>

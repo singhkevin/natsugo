@@ -51,7 +51,7 @@ export default async function AdminSettings() {
             <div className="grid gap-4">
               {sessions.map((s, i) => (
                 <fieldset key={i} className="rounded-md border border-charcoal-100 p-3">
-                  <legend className="px-1 text-xs font-bold uppercase tracking-wide text-charcoal-500">Session {i + 1}</legend>
+                  <legend className="px-1 text-xs font-bold text-charcoal-500">Session {i + 1}</legend>
                   <div className="grid sm:grid-cols-2 gap-3">
                     <Field label="Session name (e.g. July 2026)"><input name={`session_${i}_name`} defaultValue={s.name} className={fieldCls} /></Field>
                     <Field label="Exam date"><input name={`session_${i}_examDate`} defaultValue={s.examDate} className={fieldCls} /></Field>

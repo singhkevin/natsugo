@@ -60,13 +60,12 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
     <>
       <PageHero
         title={`JLPT ${level}: ${info.tagline}`}
-        eyebrow={`Online classroom · ${info.jp}`}
         intro={info.overview}
         image={heroImg[level]}
         crumbs={[{ label: "Online Classroom", href: "/online-classroom" }, { label: `JLPT ${level}`, href: `/online-classroom/${level.toLowerCase()}` }]}
       >
         {firstLesson ? <Button href={`/online-classroom/${level.toLowerCase()}/${firstLesson.id}`} size="lg">Start learning free</Button> : null}
-        <Button href={`/jlpt-${level.toLowerCase()}`} variant="outline-light" size="lg">About the {level} course</Button>
+        <Button href={`/jlpt-${level.toLowerCase()}`} variant="outline" size="lg">About the {level} course</Button>
       </PageHero>
 
       {/* Key facts */}
@@ -80,7 +79,7 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
             ["Study time", info.studyHours],
           ].map(([k, v]) => (
             <div key={k} className="px-4 py-4">
-              <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-500">{k}</dt>
+              <dt className="text-xs font-bold text-charcoal-500">{k}</dt>
               <dd className="mt-0.5 font-display font-bold text-indigo-950">{v}</dd>
             </div>
           ))}
@@ -91,14 +90,14 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.5fr_1fr] gap-10">
           {/* Syllabus */}
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-indigo-950">Syllabus</h2>
+            <h2 className="h-section">Syllabus</h2>
             <p className="mt-1 text-charcoal-700">Every lesson is free, video, study notes, audio lecture and handout. No sign-in needed.</p>
             <div className="mt-6 space-y-4">
               {units.map((u) => (
                 <details key={u.n} open={u.n === 1} className="group card-modern overflow-hidden">
                   <summary className="flex cursor-pointer items-center justify-between gap-3 px-5 py-4 min-h-[56px]">
                     <span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-sun-500">Unit {u.n}</span>
+                      <span className="text-xs font-bold text-sun-500">Unit {u.n}</span>
                       <span className="block font-display font-bold text-indigo-950">{u.title}</span>
                     </span>
                     <span className="shrink-0 text-sm text-charcoal-500">{u.lessons.length} lessons</span>
@@ -161,7 +160,7 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-sun-300"><Radio size={14} className="inline -mt-0.5" /> Live online classes</p>
+              <p className="text-sm font-bold text-white"><Radio size={14} className="inline -mt-0.5" /> Live online classes</p>
               <h2 className="mt-1 text-2xl sm:text-3xl font-bold">Upcoming {level} live classes</h2>
             </div>
           </div>
@@ -187,7 +186,7 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
             </ul>
           ) : (
             <p className="mt-6 rounded-lg bg-white/10 p-5 text-white/80">
-              The live class timetable is published when the next {level} batch starts. <Link href={`/batches?level=${level}`} className="underline text-sun-300">See upcoming batches</Link>.
+              The live class timetable is published when the next {level} batch starts. <Link href={`/batches?level=${level}`} className="underline text-white">See upcoming batches</Link>.
             </p>
           )}
         </div>
@@ -255,7 +254,7 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
       <section className="bg-bg-alt py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-2xl sm:text-3xl font-bold text-indigo-950">Join a {level} batch</h2>
+            <h2 className="h-section">Join a {level} batch</h2>
             <span className="inline-flex items-center gap-1.5 text-sm text-charcoal-700"><Clock size={15} /> Live teacher-led classes, 100% online</span>
           </div>
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

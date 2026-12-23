@@ -48,8 +48,8 @@ export default async function LessonPage({ params }: P) {
 
         <div className="mt-5 grid lg:grid-cols-[1fr_320px] gap-8 items-start">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-sun-500">JLPT {level} · Unit {lesson.unit}: {lesson.unit_title}</p>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold text-indigo-950 font-jp">{lesson.title}</h1>
+            <p className="text-xs font-bold text-sun-500">JLPT {level} · Unit {lesson.unit}: {lesson.unit_title}</p>
+            <h1 className="mt-1 h-section font-jp">{lesson.title}</h1>
             <p className="mt-2 text-charcoal-700">{lesson.summary} · {lesson.duration_min} min</p>
 
             <div className="mt-6">
@@ -88,7 +88,7 @@ export default async function LessonPage({ params }: P) {
                 <Link href={`${base}/${prev.id}`} className="inline-flex items-center gap-1.5 rounded-md border border-charcoal-100 bg-surface px-4 min-h-[44px] text-sm font-semibold text-charcoal-800 hover:border-indigo-800"><ArrowLeft size={15} /> Previous</Link>
               ) : <span />}
               {next ? (
-                <Link href={`${base}/${next.id}`} className="inline-flex items-center gap-1.5 rounded-md bg-sun-400 px-4 min-h-[44px] text-sm font-bold text-white hover:bg-sun-500">Next lesson <ArrowRight size={15} /></Link>
+                <Link href={`${base}/${next.id}`} className="inline-flex items-center gap-1.5 rounded-md bg-sun-400 px-4 min-h-[44px] text-sm font-bold text-white hover:bg-press-hover">Next lesson <ArrowRight size={15} /></Link>
               ) : (
                 <Link href={`/jlpt-quiz/${level.toLowerCase()}/full`} className="inline-flex items-center gap-1.5 rounded-md bg-sun-400 px-4 min-h-[44px] text-sm font-bold text-white">Take the {level} quiz <ArrowRight size={15} /></Link>
               )}

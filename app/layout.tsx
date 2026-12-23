@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Kaisei_Tokumin, Zen_Maru_Gothic } from "next/font/google";
+import { Albert_Sans, Paytone_One, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { FunEffects } from "@/components/ui/FunEffects";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
@@ -15,22 +13,14 @@ import { site } from "@/lib/site";
 import { getAnnouncement } from "@/lib/repo";
 import { ActivityTicker } from "@/components/live/ActivityTicker";
 
-// Type from Japanese foundries so Latin and Japanese text share one voice:
-// Kaisei Tokumin for headings (a brush-influenced mincho), Zen Maru Gothic for body and UI (soft, rounded).
-const zenGothic = Zen_Maru_Gothic({
-  variable: "--font-zen-gothic",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-const zenMincho = Kaisei_Tokumin({
-  variable: "--font-zen-mincho",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
-});
+// Same pairing as All Mail: Paytone One for headings, Albert Sans for everything else.
+// Zen Maru Gothic (round, like Paytone) covers the Japanese.
+const paytone = Paytone_One({ variable: "--font-paytone", subsets: ["latin"], weight: "400" });
+const albert = Albert_Sans({ variable: "--font-albert", subsets: ["latin", "latin-ext"] });
+const zenMaru = Zen_Maru_Gothic({ variable: "--font-zen-maru", subsets: ["latin"], weight: ["500", "700"] });
 
 export const viewport: Viewport = {
-  themeColor: "#282828",
+  themeColor: "#f7f1e3",
   width: "device-width",
   initialScale: 1,
 };
@@ -89,13 +79,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${zenGothic.variable} ${zenMincho.variable} h-full antialiased`}
+      className={`${albert.variable} ${paytone.variable} ${zenMaru.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("np-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}` }} />
       </head>
-      <body className="washi min-h-full flex flex-col bg-bg text-charcoal-900">
+      <body className="min-h-full flex flex-col bg-bg text-charcoal-900">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-indigo-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-md"
@@ -108,8 +98,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <ScrollReveal />
-        <FunEffects />
         <CommandPalette />
         <WhatsAppButton />
         <MobileStickyBar />

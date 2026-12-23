@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function SuccessStoriesPage() {
   return (
     <>
-      <PageHero title="Student success stories" eyebrow="Success Stories" intro="We only publish verified reviews from real students. Stories will appear here as our learners complete their levels." image={images.groupStudy} crumbs={[{ label: "Success Stories", href: "/success-stories" }]} />
+      <PageHero title="Student success stories" intro="We only publish verified reviews from real students. Stories will appear here as our learners complete their levels." image={images.groupStudy} crumbs={[{ label: "Success Stories", href: "/success-stories" }]} />
       <Testimonials />
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">

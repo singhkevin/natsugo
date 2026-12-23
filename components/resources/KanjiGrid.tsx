@@ -51,7 +51,7 @@ export function KanjiGrid({ kanji, known }: { kanji: string[]; known: Map<string
             type="button"
             onClick={() => handleTap(k)}
             aria-pressed={active === k}
-            className={`wood-block flex aspect-square w-full flex-col items-center justify-center gap-1 overflow-hidden px-2 py-2 ${active === k ? "is-active" : ""}`}
+            className={`kana-tile flex aspect-square w-full flex-col items-center justify-center gap-1 overflow-hidden px-2 py-2 ${active === k ? "is-active" : ""}`}
           >
             <span className="font-jp text-3xl leading-none sm:text-4xl">{k}</span>
             {known.has(k) ? <span title={known.get(k)!.m} className={`line-clamp-2 text-center text-[11px] font-semibold leading-tight sm:text-xs ${active === k ? "text-white" : "text-charcoal-900"}`}>{known.get(k)!.m}</span> : null}

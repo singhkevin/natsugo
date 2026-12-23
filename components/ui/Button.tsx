@@ -1,36 +1,25 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant =
-  | "primary"
-  | "dark"
-  | "secondary"
-  | "outline"
-  | "outline-light"
-  | "ghost"
-  | "whatsapp";
+type Variant = "primary" | "dark" | "outline" | "ghost" | "whatsapp";
 type Size = "sm" | "md" | "lg";
 
-// Solid brand fill; hover darkens it and lifts it a touch.
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-indigo-700 text-white shadow-sm hover:bg-[#0a6fd1] hover:-translate-y-0.5 hover:shadow-md active:translate-y-0",
-  dark: "bg-indigo-950 text-white hover:bg-indigo-800",
-  secondary: "bg-surface text-indigo-950 border border-charcoal-100 hover:bg-sun-100",
-  outline: "bg-transparent text-indigo-950 border-2 border-charcoal-300 hover:border-sun-400 hover:text-sun-500",
-  "outline-light": "bg-transparent text-white border-2 border-white/70 hover:bg-white hover:text-indigo-950",
-  ghost: "bg-transparent text-charcoal-700 hover:bg-charcoal-100",
+  primary: "bg-indigo-700 text-white hover:bg-press-hover",
+  dark: "bg-indigo-950 text-white hover:bg-night-2",
+  outline: "border border-charcoal-300 bg-surface text-indigo-950 hover:border-indigo-700 hover:bg-sun-100",
+  ghost: "text-charcoal-700 hover:bg-bg-alt",
   whatsapp: "bg-[#15803d] text-white hover:brightness-95",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "text-sm px-4 py-2 min-h-[40px]",
-  md: "text-sm sm:text-base px-5 py-3 min-h-[44px]",
-  lg: "text-base sm:text-lg px-7 py-3.5 min-h-[52px]",
+  sm: "rounded-md px-4 py-2 min-h-[42px] text-[15px]",
+  md: "rounded-lg px-6 py-3 min-h-[50px] text-base",
+  lg: "rounded-[26px_26px_10px_10px] px-7 py-3.5 min-h-[58px] text-lg",
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-all duration-200 ease-out whitespace-nowrap disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 font-bold whitespace-nowrap transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none";
 
 interface CommonProps {
   variant?: Variant;
