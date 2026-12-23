@@ -4,20 +4,20 @@ import { images } from "@/lib/site";
 
 const rows = [
   {
-    title: "Live classes, 100% online",
-    body: "Every batch is taught live by a teacher on Zoom or Google Meet, no pre-recorded videos. Join from anywhere in India. Weekday evening and weekend options suit students and working professionals.",
-    link: { href: "/batches", label: "See batch timings" },
-    media: <Image src={`${images.online}?w=1100&q=70&auto=format&fit=crop`} alt="Student in a live online Japanese class" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />,
+    title: "Recorded lessons, on your time",
+    body: "No batches, no fixed timings. Open a lesson whenever you have time, pause it, replay it, and keep the study notes beside you.",
+    link: { href: "/online-classroom", label: "Open the classroom" },
+    media: <Image src={`${images.online}?w=1100&q=70&auto=format&fit=crop`} alt="Student learning Japanese online" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />,
   },
   {
-    title: "Speak from the first class",
-    body: "The JLPT doesn't test speaking, but real life does. Every class includes conversation, roleplay and pronunciation practice, and our Speaking Lab adds focused sessions for interviews and the workplace.",
-    link: { href: "/speak-japanese", label: "Explore the Speaking Lab" },
-    media: <Image src={`${images.onlinePair}?w=1100&q=70&auto=format&fit=crop`} alt="Two learners practising conversation" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />,
+    title: "One clear path, N5 then N4",
+    body: "Start with hiragana and your first sentences in N5, then build everyday Japanese in N4. Lessons are grouped into short units, so you always know what comes next.",
+    link: { href: "/learn-japanese-language-course", label: "See both courses" },
+    media: <Image src={`${images.onlinePair}?w=1100&q=70&auto=format&fit=crop`} alt="Two learners studying together" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />,
   },
   {
     title: "Progress you can see",
-    body: "Quizzes, section tests and JLPT mock tests show exactly where you're strong and what to work on next, so you're never guessing whether you're ready.",
+    body: "Topic quizzes and full practice tests show exactly where you're strong and what to work on next, so you're never guessing whether you're ready.",
     link: { href: "/jlpt-quiz", label: "Try a free JLPT quiz" },
     media: <Image src={`${images.writing}?w=1100&q=70&auto=format&fit=crop`} alt="Learner writing Japanese practice notes" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />,
   },

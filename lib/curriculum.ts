@@ -31,7 +31,6 @@ const commonMaterials = (lvl: QuizLevel): LevelInfo["materials"] => [
   { title: `${lvl} quiz sets`, desc: "A full test plus five topic quizzes, 10 questions each with explanations", href: `/jlpt-quiz/${lvl.toLowerCase()}/full`, kind: "free" },
   { title: "Flashcards", desc: "Spaced-repetition practice with a daily streak", href: "/resources/flashcards", kind: "free" },
   { title: "Lesson handouts (PDF)", desc: "Printable notes and worksheets for every lesson", href: `/online-classroom/${lvl.toLowerCase()}`, kind: "free" },
-  { title: "Class recordings", desc: "Watch any live class again, as many times as you like", href: `/online-classroom/${lvl.toLowerCase()}`, kind: "free" },
 ];
 
 export const levelInfo: Record<QuizLevel, LevelInfo> = {
@@ -44,7 +43,7 @@ export const levelInfo: Record<QuizLevel, LevelInfo> = {
     canDo: ["Read and write hiragana and katakana", "Introduce yourself and talk about your day", "Understand slow, simple everyday conversations", "Read short sentences with basic kanji"],
     vocab: "~800 words",
     kanji: "~100 kanji",
-    studyHours: "Indicative 60 class hours + self-study",
+    studyHours: "Indicative 60 lesson hours + self-study",
     exam: [
       { section: "Language Knowledge (Vocabulary)", minutes: 20 },
       { section: "Language Knowledge (Grammar) · Reading", minutes: 40 },
@@ -67,7 +66,7 @@ export const levelInfo: Record<QuizLevel, LevelInfo> = {
     canDo: ["Hold everyday conversations at a slightly slow pace", "Use て-form, potential, volitional and conditional forms", "Read passages on familiar daily topics", "Understand simple instructions and notices"],
     vocab: "~1,500 words",
     kanji: "~300 kanji",
-    studyHours: "Indicative 70 class hours + self-study",
+    studyHours: "Indicative 70 lesson hours + self-study",
     exam: [
       { section: "Language Knowledge (Vocabulary)", minutes: 25 },
       { section: "Language Knowledge (Grammar) · Reading", minutes: 55 },
@@ -89,7 +88,7 @@ export const levelInfo: Record<QuizLevel, LevelInfo> = {
     canDo: ["Follow conversations at near-natural speed", "Read newspaper headlines and simple articles", "Explain opinions and reasons in detail", "Use casual and polite speech appropriately"],
     vocab: "~3,750 words",
     kanji: "~650 kanji",
-    studyHours: "Indicative 90 class hours + self-study",
+    studyHours: "Indicative 90 lesson hours + self-study",
     exam: [
       { section: "Language Knowledge (Vocabulary)", minutes: 30 },
       { section: "Language Knowledge (Grammar) · Reading", minutes: 70 },
@@ -107,13 +106,13 @@ export const levelInfo: Record<QuizLevel, LevelInfo> = {
     canDo: ["Read articles, reports and commentary on general topics", "Follow news and conversations at natural speed", "Participate in meetings and business conversations", "Write clear emails and short reports"],
     vocab: "~6,000 words",
     kanji: "~1,000 kanji",
-    studyHours: "Indicative 120 class hours + self-study",
+    studyHours: "Indicative 120 lesson hours + self-study",
     exam: [
       { section: "Language Knowledge (Vocabulary · Grammar) · Reading", minutes: 105 },
       { section: "Listening", minutes: 50 },
     ],
     passMark: "90 / 180 overall, with minimum section scores",
-    materials: [{ title: "Business Japanese course", desc: "Keigo, emails and meetings", href: "/business-japanese", kind: "free" }, ...commonMaterials("N2")],
+    materials: [...commonMaterials("N2")],
   },
   N1: {
     level: "N1",
@@ -124,7 +123,7 @@ export const levelInfo: Record<QuizLevel, LevelInfo> = {
     canDo: ["Read complex editorials and academic writing", "Understand lectures, news and debates in depth", "Grasp nuance, implication and logical structure", "Use formal and written Japanese accurately"],
     vocab: "~10,000 words",
     kanji: "~2,000 kanji",
-    studyHours: "Indicative 150+ class hours + self-study",
+    studyHours: "Indicative 150+ lesson hours + self-study",
     exam: [
       { section: "Language Knowledge (Vocabulary · Grammar) · Reading", minutes: 110 },
       { section: "Listening", minutes: 55 },
@@ -276,7 +275,7 @@ ${hasJp ? `**${title}**` : title}: part of *${unitTitle}* in the JLPT ${level} s
 4. Test yourself with the ${level} practice quiz for this unit.
 
 ## Practice
-Write two of your own example sentences using today's point, then check them with your teacher in the next live class or the Speaking Lab.`;
+Write two of your own example sentences using today's point, then read them aloud and compare them with the examples in this lesson.`;
 }
 
 export const lessonSeeds: LessonSeed[] = (Object.keys(syllabus) as QuizLevel[]).flatMap((level) =>

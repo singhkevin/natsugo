@@ -5,14 +5,14 @@ import { HeroStudio } from "@/components/home/HeroStudio";
 import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 
 const goals = [
-  { label: "Pass the JLPT", href: "/jlpt-japanese-preparation-course" },
-  { label: "Speak Japanese", href: "/speak-japanese" },
+  { label: "Start from zero (N5)", href: "/jlpt-n5" },
+  { label: "Reach N4", href: "/jlpt-n4" },
   { label: "Work in Japan", href: "/work-in-japan" },
   { label: "Study in Japan", href: "/study-in-japan" },
 ];
 
 
-const proof = ["Live online classes", "N5 to N1 in one path", "Free quizzes & resources"];
+const proof = ["Recorded N5 & N4 courses", "Study at your own pace", "Free quizzes & resources"];
 
 // Home hero in the Natsugo brand: navy type, blue accents, a clean "your JLPT path" panel on the right.
 export function Hero() {
@@ -28,14 +28,14 @@ export function Hero() {
               <span className="gate-line [--d:180ms]"><span className="text-gradient-anim">the structured way.</span></span>
             </h1>
             <p className="mt-6 max-w-xl text-base font-medium text-charcoal-800 sm:text-lg gate-in [--d:360ms]">
-              Live classes with real teachers, a clear path from N5 to N1, and practice you can measure. Join from anywhere in India.
+              Recorded JLPT N5 and N4 courses, study notes for every lesson, and practice you can measure. Start any time, from anywhere in India.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap gate-in [--d:480ms]">
               <Button href="/level-test" size="lg">
                 Take Free Level Test <ArrowRight size={18} />
               </Button>
-              <Button href="/free-japanese-demo-class" variant="outline" size="lg">
-                Book a Free Demo
+              <Button href="/learn-japanese-language-course" variant="outline" size="lg">
+                See the Courses
               </Button>
             </div>
             <ul className="mt-7 flex flex-col gap-2 text-sm font-semibold text-charcoal-700 sm:flex-row sm:flex-wrap sm:gap-x-6 gate-in [--d:560ms]">

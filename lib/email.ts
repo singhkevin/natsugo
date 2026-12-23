@@ -18,7 +18,7 @@ function layout(title: string, body: string) {
 ${body}
 </td></tr>
 <tr><td style="padding:18px 28px;background:${brand.grey};color:#bbb;font-size:12px">
-${esc(site.name)} · Live Online Japanese Classes<br>
+${esc(site.name)} · Recorded Japanese Courses<br>
 <a href="${site.url}" style="color:#8cc6ff">${site.url.replace("https://", "")}</a> · ${esc(site.phoneDisplay)}
 </td></tr></table></td></tr></table></body></html>`;
 }
@@ -125,9 +125,9 @@ export function sendClassroomWelcome(to: string, name: string, levels: string[])
 <p style="font-size:15px;line-height:1.6;margin:0 0 12px">Hi ${esc(name.split(" ")[0])}, ようこそ！ Your Natsugo online classroom is ready${levels.length ? ` for <strong>${levels.map((l) => `JLPT ${esc(l)}`).join(", ")}</strong>` : ""}.</p>
 <p style="font-size:15px;line-height:1.6;margin:0 0 12px">In your classroom you'll find:</p>
 <ul style="font-size:15px;line-height:1.8;margin:0 0 18px;padding-left:20px">
-<li>Links to join your <strong>live classes</strong></li>
-<li><strong>Recordings</strong> of every class</li>
-<li>Video lessons, study notes and handouts</li>
+<li><strong>Recorded lessons</strong> to watch any time</li>
+<li>Study notes and handouts</li>
+<li>Quizzes and a full practice test</li>
 </ul>
 <p style="margin:0 0 16px">${btn(`${site.url}/online-classroom`, "Open the classroom")}</p>
 <p style="font-size:13px;color:#6b6b6b;margin:0">Everything is free and open: no sign-in needed.</p>`;

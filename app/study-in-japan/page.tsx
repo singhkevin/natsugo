@@ -36,7 +36,7 @@ export default function Page() {
           { label: "Embassy of Japan in India", href: "https://www.in.emb-japan.go.jp/" },
         ],
         faqs: [
-          { question: "Do you arrange admissions to Japanese universities?", answer: "No. We are a language institute and do not provide admission services. We help you reach the Japanese level you need." },
+          { question: "Do you arrange admissions to Japanese universities?", answer: "No. We are a language institute and do not provide admission services. We help you build the base with recorded N5 and N4 courses." },
           { question: "Is the JLPT enough for university admission?", answer: "It depends on the institution. Some also require the EJU or their own tests. Always check the official admission guidelines." },
           { question: "How long will it take to reach N2?", answer: "For most learners, several years of consistent study. Starting early makes a big difference." },
         ],
