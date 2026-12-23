@@ -21,13 +21,13 @@ export default async function EnrolPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <PageHero title={isWaitlist ? "Join the waitlist" : "Reserve your seat"} eyebrow={isWaitlist ? "Batch full" : "Enrolment"} intro={isWaitlist ? "This batch is full. Join the waitlist and we'll contact you first if a seat opens or when the next batch is scheduled." : undefined} image={images.groupStudy} crumbs={[{ label: "Batches", href: "/batches" }, { label: "Enrol", href: "/enrol" }]} />
+      <PageHero title={isWaitlist ? "Join the waitlist" : "Reserve your seat"} intro={isWaitlist ? "This batch is full. Join the waitlist and we'll contact you first if a seat opens or when the next batch is scheduled." : undefined} image={images.groupStudy} crumbs={[{ label: "Batches", href: "/batches" }, { label: "Enrol", href: "/enrol" }]} />
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.3fr] gap-10">
           <div>
             {batch ? (
               <div className="rounded-lg border-2 border-sun-400 bg-surface p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-sun-500">Selected batch</p>
+                <p className="text-xs font-bold text-sun-500">Selected batch</p>
                 <ViewerCount room={`batch-${batch.id}`} className="mt-2 text-sun-500" />
                 <h2 className="mt-1 text-xl font-bold text-indigo-950">{batch.courseTitle}</h2>
                 <dl className="mt-4 space-y-2 text-sm">

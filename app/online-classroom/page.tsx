@@ -26,13 +26,12 @@ export default function LearnPage() {
     <>
       <PageHero
         title="Your Japanese classroom, online"
-        eyebrow="Online classroom · オンライン教室"
         intro="Live classes with real teachers, recordings of every session, and a structured library of video lessons and study materials, from your first hiragana to JLPT N1."
         image={images.online}
         crumbs={[{ label: "Online Classroom", href: "/online-classroom" }]}
       >
         <Button href="/online-classroom/n5/n5-u1-l1" size="lg">Start learning free</Button>
-        <Button href="/level-test" variant="outline-light" size="lg">Find your level</Button>
+        <Button href="/level-test" variant="outline" size="lg">Find your level</Button>
       </PageHero>
 
       <section className="border-b border-charcoal-100 bg-surface">
@@ -51,7 +50,7 @@ export default function LearnPage() {
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-indigo-950">Choose your level</h2>
+          <h2 className="h-section">Choose your level</h2>
           <p className="mt-1 text-charcoal-700">Not sure? <Link href="/level-test" className="font-semibold text-indigo-800 underline">Take the free level test</Link>.</p>
           <div className="mt-8 grid gap-4">
             {quizLevels.map((lvl, i) => {

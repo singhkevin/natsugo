@@ -42,7 +42,7 @@ function Content({ slug }: { slug: string }) {
     case "kanji":
       return (
         <>
-          <h2 className="text-2xl font-semibold text-indigo-950 tracking-tight">Choose your JLPT level</h2>
+          <h2 className="text-2xl font-semibold text-indigo-950">Choose your JLPT level</h2>
           <p className="mt-2 text-charcoal-700 max-w-2xl">
             The full kanji list for every level, ordered by frequency of use, {kanjiLevelOrder.map((l) => kanjiByLevel[l].length).reduce((a, b) => a + b, 0)} kanji in total.
           </p>
@@ -56,7 +56,7 @@ function Content({ slug }: { slug: string }) {
             ))}
           </div>
 
-          <h2 className="mt-14 text-2xl font-semibold text-indigo-950 tracking-tight">Start here: 30 N5 kanji</h2>
+          <h2 className="mt-14 text-2xl font-semibold text-indigo-950">Start here: 30 N5 kanji</h2>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <p className="text-charcoal-700">Press the speaker on a card to hear it. Switch on writing practice, then tap a card to draw it.</p>
             <PracticeToggle />
@@ -66,7 +66,7 @@ function Content({ slug }: { slug: string }) {
       );
     case "grammar":
       return (
-        <div className="paper-scroll divide-y divide-charcoal-100">
+        <div className="card-modern p-5 sm:p-8 divide-y divide-charcoal-100">
           {grammarPoints.map((g) => (
             <div key={g.pattern} className="py-4 first:pt-0 last:pb-0 sm:flex sm:items-center sm:gap-6">
               <div className="sm:w-56 shrink-0">
@@ -90,7 +90,7 @@ function Content({ slug }: { slug: string }) {
           {vocabulary.map((v) => (
             <div key={v.topic}>
               <h2 className="mb-3 text-lg font-bold text-indigo-950">{v.topic}</h2>
-              <div className="wood-tray">
+              <div>
                 <div className="grid grid-cols-2 gap-3.5">
                   {v.words.map((w) => (
                     <WoodTile key={w.jp} jp={w.jp} en={w.en} />
@@ -103,7 +103,7 @@ function Content({ slug }: { slug: string }) {
       );
     case "phrases":
       return (
-        <div className="wood-tray">
+        <div>
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {phrases.map((p) => (
               <WoodTile key={p.jp} jp={p.jp} sub={p.romaji} en={p.en} />
@@ -140,7 +140,7 @@ export default async function ResourceTopicPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <PageHero title={t.title} eyebrow={t.jp} intro={t.desc} image={t.image} crumbs={[{ label: "Resources", href: "/resources" }, { label: t.short, href: `/resources/${t.slug}` }]} />
+      <PageHero title={t.title} intro={t.desc} image={t.image} crumbs={[{ label: "Resources", href: "/resources" }, { label: t.short, href: `/resources/${t.slug}` }]} />
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Content slug={t.slug} />

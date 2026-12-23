@@ -1,195 +1,227 @@
 @import "tailwindcss";
 
-:root[data-theme="dark"] {
-  /* Midnight Tokyo (default): deep navy surfaces, glowing blue and cyan, hanko red */
-  color-scheme: dark;
-  --heading: #f2f6ff;
-  --color-bg: #050b1c;
-  --color-bg-alt: #091430;
-  --color-surface: #0d1a3a;
-
-  --color-indigo-950: #0b1b3a;
-  --color-indigo-900: #081430;
-  --color-indigo-800: #3d9bff;
-  --color-indigo-700: #0c88ff;
-  --color-indigo-600: #3da0ff;
-  --color-indigo-500: #62b3ff;
-
-  --color-red-600: #ff5c62;
-  --color-red-500: #ff6b6b;
-  --color-sakura-100: #2a1530;
-  --color-sakura-200: #5a2a48;
-  --color-charcoal-900: #eaf1ff;
-  --color-charcoal-700: #c5d1ea;
-  --color-charcoal-500: #93a3c6;
-  --color-charcoal-300: #56678f;
-  --color-charcoal-100: #1f3160;
-  --color-success: #2fd18f;
-
-  --color-sun-100: #0f2b57;
-  --color-sun-300: #7cc4ff;
-  --color-sun-400: #1e90ff;
-  --color-sun-500: #5cb6ff;
-  --color-cyan-400: #22d3ee;
-
-  --color-hanko: #ff4d63;
-  --color-hanko-100: #3a1420;
-
-  --font-sans: var(--font-zen-gothic), "Hiragino Sans", "Yu Gothic", sans-serif;
-  --font-display: var(--font-zen-mincho), "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
-  --font-jp: var(--font-zen-gothic), "Hiragino Sans", "Yu Gothic", sans-serif;
-}
-
+/* Natsugo UI, following the All Mail brand rules (singhkevin/allmail, HANDOVER.md "Brand rules in the UI"):
+   - Cream paper, night blue ink, one blue for anything you press.
+   - Red (--color-red-600 / --color-hanko) only means "live now", "almost full" or "wrong". Never decoration.
+   - Headings are Paytone One, everything else Albert Sans, Japanese is Zen Maru Gothic.
+   - Shapes are round on top and flatter below. The corner tokens below carry that, so use rounded-md and up.
+   - The one picture we own is the 3D daruma (public/brand/daruma-*). Never draw it flat.
+   The colour names are historical: indigo = ink and press blue, charcoal = text and lines, sun = press blue. */
 :root {
   color-scheme: light;
-  --heading: #0b1b3a;
-  /* Natsugo palette, light mode */
-  /* Natsugo palette — vibrant take on the logo blue: electric blue → cyan, deep navy, hanko red */
-  --color-bg: #ffffff;
-  --color-bg-alt: #f3f6fb;
+  --heading: #101c4d;
+  --color-bg: #f7f1e3;
+  --color-bg-alt: #f1e8d3;
   --color-surface: #ffffff;
+  --color-night: #101c4d;
+  --color-night-2: #1b2a66;
+  --color-night-text: #c3cbea;
+  --glow: #fffdf6;
 
-  /* Deep navy for dark sections and headings */
-  --color-indigo-950: #0b1b3a;
-  --color-indigo-900: #081430;
-  /* Brand blue #0C88FF and its shades */
-  --color-indigo-800: #0870d8;
-  --color-indigo-700: #0c88ff;
-  --color-indigo-600: #3da0ff;
-  --color-indigo-500: #62b3ff;
+  --color-indigo-950: #101c4d;
+  --color-indigo-900: #101c4d;
+  --color-indigo-800: #0b4fc4;
+  --color-indigo-700: #0f62ee;
+  --color-indigo-600: #0f62ee;
+  --color-indigo-500: #5c94f8;
+  --color-press-hover: #0b4fc4;
 
-  --color-red-600: #d93b3b;
-  --color-red-500: #e5534b;
-  --color-sakura-100: #ffe8ee;
-  --color-sakura-200: #ffc2d1;
-  --color-charcoal-900: #14213d;
-  --color-charcoal-700: #3a4660;
-  --color-charcoal-500: #62708a;
-  --color-charcoal-300: #a3aec2;
-  --color-charcoal-100: #dce6f5;
-  --color-success: #12a36b;
+  --color-charcoal-900: #101c4d;
+  --color-charcoal-800: #242f5e;
+  --color-charcoal-700: #39426b;
+  --color-charcoal-600: #4a5278;
+  --color-charcoal-500: #565d85;
+  --color-charcoal-300: #cbbf9f;
+  --color-charcoal-100: #e6dcc5;
 
-  /* Primary action = brand blue, with a cyan partner for gradients */
-  --color-sun-100: #e3f1ff;
-  --color-sun-300: #7cc4ff;
-  --color-sun-400: #0c88ff;
-  --color-sun-500: #0870d8;
-  --color-cyan-400: #22d3ee;
+  --color-sun-100: #dfe8ff;
+  --color-sun-300: #a9c3fb;
+  --color-sun-400: #0f62ee;
+  --color-sun-500: #0b4fc4;
+  --color-sand: #f3e9d2;
 
-  /* Hanko-seal red accent */
-  --color-hanko: #e0344b;
-  --color-hanko-100: #ffe6ea;
-
-  --font-sans: var(--font-zen-gothic), "Hiragino Sans", "Yu Gothic", sans-serif;
-  --font-display: var(--font-zen-mincho), "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
-  --font-jp: var(--font-zen-gothic), "Hiragino Sans", "Yu Gothic", sans-serif;
+  --color-success: #176b49;
+  --color-red-600: #c8290f;
+  --color-red-500: #e8391f;
+  --color-hanko: #c8290f;
 }
+
+/* Dark mode: the same brand at night. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --heading: #fbf8f0;
+  --color-bg: #0b1436;
+  --color-bg-alt: #101c4d;
+  --color-surface: #16235a;
+  --color-night: #1b2a66;
+  --color-night-2: #263779;
+  --glow: #14205a;
+
+  --color-indigo-950: #22326f;
+  --color-indigo-900: #2b3d85;
+  --color-indigo-800: #a9c3fb;
+  --color-indigo-700: #1f6cf2;
+  --color-indigo-600: #1f6cf2;
+
+  --color-charcoal-900: #f3eee0;
+  --color-charcoal-800: #e2e2ea;
+  --color-charcoal-700: #c9d0ec;
+  --color-charcoal-600: #b9c1e2;
+  --color-charcoal-500: #a5aed4;
+  --color-charcoal-300: #4c5c9f;
+  --color-charcoal-100: #2c3b7c;
+
+  --color-sun-100: #1f3079;
+  --color-sun-300: #a9c3fb;
+  --color-sun-400: #1f6cf2;
+  --color-sun-500: #a9c3fb;
+  --color-sand: #1a2862;
+
+  --color-success: #6fd6a6;
+  --color-red-600: #ff8d78;
+  --color-red-500: #ff6a50;
+  --color-hanko: #ff8d78;
+}
+/* The ink and blue names double as fills, so as text they need the light version at night. */
+:root[data-theme="dark"] :is(.text-indigo-950, .text-indigo-900) { color: var(--heading); }
+:root[data-theme="dark"] :is(.text-indigo-700, .text-indigo-600, .text-sun-400) { color: #a9c3fb; }
 
 @theme inline {
   --color-bg: var(--color-bg);
   --color-bg-alt: var(--color-bg-alt);
   --color-surface: var(--color-surface);
+  --color-night: var(--color-night);
+  --color-night-2: var(--color-night-2);
+  --color-night-text: var(--color-night-text);
   --color-indigo-950: var(--color-indigo-950);
   --color-indigo-900: var(--color-indigo-900);
   --color-indigo-800: var(--color-indigo-800);
   --color-indigo-700: var(--color-indigo-700);
   --color-indigo-600: var(--color-indigo-600);
   --color-indigo-500: var(--color-indigo-500);
-  --color-red-600: var(--color-red-600);
-  --color-red-500: var(--color-red-500);
-  --color-sakura-100: var(--color-sakura-100);
-  --color-sakura-200: var(--color-sakura-200);
+  --color-press-hover: var(--color-press-hover);
   --color-charcoal-900: var(--color-charcoal-900);
+  --color-charcoal-800: var(--color-charcoal-800);
   --color-charcoal-700: var(--color-charcoal-700);
+  --color-charcoal-600: var(--color-charcoal-600);
   --color-charcoal-500: var(--color-charcoal-500);
   --color-charcoal-300: var(--color-charcoal-300);
   --color-charcoal-100: var(--color-charcoal-100);
-  --color-success: var(--color-success);
   --color-sun-100: var(--color-sun-100);
   --color-sun-300: var(--color-sun-300);
   --color-sun-400: var(--color-sun-400);
   --color-sun-500: var(--color-sun-500);
-  --color-cyan-400: var(--color-cyan-400);
+  --color-sand: var(--color-sand);
+  --color-success: var(--color-success);
+  --color-red-600: var(--color-red-600);
+  --color-red-500: var(--color-red-500);
   --color-hanko: var(--color-hanko);
-  --color-hanko-100: var(--color-hanko-100);
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
-  --font-jp: var(--font-jp);
+  --font-sans: var(--font-albert), var(--font-zen-maru), "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --font-display: var(--font-paytone), var(--font-zen-maru), "Hiragino Maru Gothic ProN", sans-serif;
+  --font-jp: var(--font-albert), var(--font-zen-maru), "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+
+  /* Round on top, flatter below */
+  --radius-md: 16px 16px 7px 7px;
+  --radius-lg: 18px 18px 8px 8px;
+  --radius-xl: 22px 22px 9px 9px;
+  --radius-2xl: 28px 28px 12px 12px;
+  --radius-3xl: 40px 40px 16px 16px;
 }
 
-html {
-  scroll-behavior: smooth;
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-charcoal-900);
+  font-family: var(--font-sans);
+  line-height: 1.6;
 }
+
+/* Paytone One has one weight; font-synthesis stops browsers faking a bolder one while Japanese still gets its real bold. */
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-synthesis: none;
+  letter-spacing: -0.012em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h3 { font-weight: 700; }
+p { text-wrap: pretty; }
+
+::selection { background: var(--color-indigo-700); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--color-indigo-700);
+  outline-offset: 2px;
+}
+.bg-night :focus-visible, footer :focus-visible { outline-color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-html,
-body {
-  overflow-x: clip;
-}
-
-body {
-  background: var(--color-bg);
-  color: var(--color-charcoal-900);
-  font-family: var(--font-sans);
-}
-
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
-  font-weight: 700;
-}
-h1 { letter-spacing: -0.015em; line-height: 1.12; }
-body { letter-spacing: 0.01em; line-height: 1.7; }
-p { text-wrap: pretty; }
-
-::selection {
-  background: var(--color-sun-400);
-  color: white;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-sun-400);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
 @keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: fade-up 0.4s ease-out both; }
+
+@keyframes grow-bar { from { width: 0%; } }
+.animate-grow-bar { animation: grow-bar 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.pop-in { animation: pop-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Section headings, shared by every page */
+.h-section { font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.04; color: var(--heading); }
+
+/* Text link beside a main button */
+.link-strong {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.link-strong:hover { text-decoration-thickness: 3px; }
+
+.card-modern {
+  background: var(--color-surface);
+  border: 1px solid var(--color-charcoal-100);
+  border-radius: 28px 28px 12px 12px;
+  transition: border-color 0.15s ease;
+}
+a.card-modern:hover, .card-modern:has(> a:hover) { border-color: var(--color-indigo-700); }
+
+/* A kana, kanji or word you can press */
+.kana-tile {
+  border: 1px solid var(--color-charcoal-100);
+  border-radius: 26px 26px 10px 10px;
+  background: var(--color-surface);
+  color: var(--heading);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+:is(a, button).kana-tile:hover { border-color: var(--color-indigo-700); background: var(--color-sun-100); }
+.kana-tile.is-active { background: var(--color-indigo-700); border-color: var(--color-indigo-700); color: #fff; }
+
+/* The hero daruma: 22 rendered frames in one sheet, 6 across. Without script or with reduced motion it rests on the last one. */
+.daruma-paint {
+  aspect-ratio: 780 / 845;
+  background: url(/brand/daruma-frames.webp) 60% 100% / 600% 400% no-repeat;
 }
 
-.animate-fade-up {
-  animation: fade-up 0.6s ease-out both;
-}
-
-@keyframes grow-bar {
-  from {
-    width: 0%;
-  }
-}
-
-.animate-grow-bar {
-  animation: grow-bar 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+.arch-photo { border-radius: 50% 50% 18px 18px / 40% 40% 18px 18px; }
+.road-crest { filter: drop-shadow(0 3px 4px rgb(16 28 77 / 0.25)); }
 
 .prose-article h2 {
   font-size: 1.5rem;
@@ -221,220 +253,25 @@ p { text-wrap: pretty; }
   text-underline-offset: 3px;
 }
 
-/* ── Japanese touches ── */
-.petal {
-  position: absolute;
-  top: -24px;
-  border-radius: 150% 0 150% 0;
-  background: linear-gradient(135deg, #ffd1dc, #ff9fb5);
-  opacity: 0.85;
-  animation-name: petal-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-@keyframes petal-fall {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  25% { transform: translate3d(28px, 25vh, 0) rotate(90deg); }
-  50% { transform: translate3d(-18px, 50vh, 0) rotate(180deg); }
-  75% { transform: translate3d(22px, 75vh, 0) rotate(270deg); }
-  100% { transform: translate3d(-10px, 105vh, 0) rotate(360deg); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sakura { display: none; }
-}
-
-/* Subtle washi-paper grain */
-.washi {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 html[data-furigana="off"] rt {
   visibility: hidden;
 }
 
-/* Faint repeated Natsugo mark, as on the brand sheet */
-.brand-pattern {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.brush-kanji {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: brush-paint 2.4s ease-out forwards;
 }
-.brand-pattern::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  z-index: -1;
-  background-image: url("/brand/pattern-tile.png");
-  background-size: 150px 150px;
-  opacity: 0.06;
-  transform: rotate(-12deg);
-  mask-image: radial-gradient(ellipse at 75% 30%, #000 25%, transparent 70%);
-  pointer-events: none;
-}
-.brand-pattern-light::before {
-  opacity: 0.09;
-  filter: grayscale(1) brightness(3);
-}
-
-/* Large faint kanji behind a section heading */
-.jp-watermark {
-  display: none;
-  font-family: var(--font-jp);
-  font-weight: 900;
-  font-size: 5rem;
-  line-height: 1;
-  color: var(--color-sun-400);
-  opacity: 0.06;
-  translate: 0 var(--py, 0px);
-  white-space: nowrap;
-  z-index: 0;
-}
-
-/* Outlined kanji for dark hero banners */
-.jp-outline {
-  font-family: var(--font-jp);
-  font-weight: 900;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
-  writing-mode: vertical-rl;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-/* Rising-sun glow: a soft hanko-red disc */
-.rising-sun {
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(194, 59, 59, 0.55) 0%, rgba(194, 59, 59, 0.18) 45%, transparent 70%);
-  filter: blur(2px);
-}
-
-/* ── Background motion ── */
-@keyframes kanji-float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(-3deg); }
-}
-@keyframes sun-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(1.12); opacity: 1; }
-}
-@keyframes outline-shimmer {
-  0%, 100% { -webkit-text-stroke-color: rgba(255, 255, 255, 0.16); transform: translateY(0); }
-  50% { -webkit-text-stroke-color: rgba(255, 255, 255, 0.34); transform: translateY(-10px); }
-}
-@keyframes blob-drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(40px, -20px) scale(1.1); }
-  66% { transform: translate(-30px, 25px) scale(0.95); }
-}
-.jp-watermark { animation: wm-drift var(--wd, 14s) ease-in-out var(--wdl, 0s) infinite alternate; }
-.rising-sun { animation: sun-pulse 7s ease-in-out infinite; }
-.jp-outline { animation: outline-shimmer 8s ease-in-out infinite; }
-.section-blob {
-  width: 22rem;
-  height: 22rem;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(12, 136, 255, 0.14) 0%, rgba(194, 59, 59, 0.07) 45%, transparent 70%);
-  filter: blur(30px);
-  animation: blob-drift 16s ease-in-out infinite;
-  z-index: -1;
-}
-
-/* Scroll reveal — only hides content once the script has marked the page */
-html.js-reveal .reveal {
-  opacity: 0;
-  transform: translateY(48px) scale(0.97);
-  filter: blur(4px);
-  transition: filter 1.1s ease-out, opacity 1.1s ease-out, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-html.js-reveal .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-html.js-reveal .reveal-item {
-  opacity: 0;
-  transform: translateY(40px) scale(0.95);
-  transition: opacity 1s ease-out, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-html.js-reveal .reveal.is-visible .reveal-item {
-  opacity: 1;
-  transform: none;
+@keyframes brush-paint {
+  60% { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.js-reveal .reveal, html.js-reveal .reveal-item { opacity: 1; transform: none; transition: none; }
-}
-
-/* ── Aurora: slowly flowing colour light for dark sections ── */
-@keyframes aurora-flow {
-  0%, 100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
-  50% { background-position: 60% 40%, 30% 70%, 90% 20%, 0 0; }
-}
-.aurora {
-  background-color: #0b1b3a;
-}
-.aurora-overlay {
-  display: none;
-}
-
-/* Moving gradient strip */
-@keyframes gradient-slide {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-.gradient-strip {
-  background-color: var(--color-indigo-700);
-}
-.text-gradient-anim {
-  color: var(--color-indigo-700);
-}
-
-/* Shine sweep across primary buttons on hover */
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.btn-shine::after {
-  content: none;
-}
-.btn-shine:hover::after { transform: translateX(120%); }
-
-/* Hero illustration + floating level chips + roadmap walker */
-@keyframes cloud-drift {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(26px); }
-}
-@keyframes chip-float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-12px) rotate(2deg); }
-}
-@keyframes walker {
-  0% { left: 10%; }
-  100% { left: 90%; }
-}
-.scene-sun {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sun-pulse 7s ease-in-out infinite;
-}
-.scene-cloud { animation: cloud-drift 12s ease-in-out infinite; }
-.scene-cloud-b { animation-duration: 16s; animation-direction: reverse; }
-.chip-float { animation: chip-float 6s ease-in-out infinite; }
-.road-walker {
-  transform: translate(-50%, -50%);
-  animation: walker 9s ease-in-out infinite alternate;
-}
-@media (prefers-reduced-motion: reduce) {
-  .scene-sun, .scene-cloud, .chip-float, .road-walker { animation: none; }
-}
-
-/* Bento tiles lift on hover */
-.bento-tile {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.bento-tile:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 48px -20px rgba(12, 136, 255, 0.35);
+  .brush-kanji { animation: none; fill-opacity: 1; stroke-dashoffset: 0; }
 }
 
 /* Phones: rows become swipeable carousels with the next card peeking in */
@@ -454,19 +291,15 @@ html.js-reveal .reveal.is-visible .reveal-item {
   .swipe-row > * { flex: 0 0 82%; scroll-snap-align: center; }
 }
 
-/* Modern card: soft shadow that deepens and lifts on hover */
-.card-modern {
-  background: var(--color-surface);
-  border-radius: 0.75rem;
-  border: 1px solid var(--color-charcoal-100);
-  box-shadow: 0 2px 8px rgba(40, 40, 40, 0.06);
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+/* Mobile menu drawer */
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.drawer-panel { animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.drawer-backdrop { animation: backdrop-in 0.25s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel, .drawer-backdrop { animation: none; }
 }
-.card-modern:hover {
-  border-color: var(--color-sun-300);
-  box-shadow: 0 16px 32px -10px rgba(12, 136, 255, 0.28), 0 0 0 1px rgba(34, 211, 238, 0.25);
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
-}
+
 
 @media print {
   body > header,
@@ -483,350 +316,12 @@ html.js-reveal .reveal.is-visible .reveal-item {
 }
 
 
-/* ── Midnight Tokyo: dark-mode text, spotlight glow, pop-in ── */
-:root[data-theme="dark"] .text-indigo-950,
-:root[data-theme="dark"] .text-indigo-900 {
-  color: var(--heading);
-}
-.card-modern:not([class*="sticky"]),
-.bento-tile {
-  position: relative;
-}
-.card-modern::after,
-.bento-tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.15), transparent 60%);
-}
-.card-modern:hover::after,
-.bento-tile:hover::after {
-  opacity: 1;
-}
-@keyframes pop-in {
-  from { opacity: 0; transform: scale(0.92) translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-.pop-in { animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-
-/* ── Wooden blocks and paper scrolls (resources) ── */
-.wood-block,
-.wood-tray,
-.paper-scroll {
-  --heading: #2b1d10;
-  --color-charcoal-900: #2b1d10;
-  --color-charcoal-700: #4b3a27;
-  --color-charcoal-500: #6f5b43;
-  --color-charcoal-300: #a89579;
-  --color-charcoal-100: #d8c6a2;
-  --color-indigo-950: #2b1d10;
-  --color-indigo-900: #2b1d10;
-  --color-indigo-800: #8a2a2a;
-  --color-sun-500: #9a3324;
-  --color-sun-400: #b8362a;
-  --color-sun-100: #ecdcb8;
-  --color-bg-alt: #e9d9b6;
-  --color-surface: #f5ead2;
-}
-.wood-block {
-  border: 0;
-  border-radius: 10px;
-  color: var(--wood-ink);
-  cursor: pointer;
-  background:
-    repeating-linear-gradient(92deg, rgba(60, 34, 12, 0) 0 9px, var(--wood-grain) 9px 10px, rgba(255, 236, 200, 0.05) 10px 15px),
-    linear-gradient(160deg, var(--wood-1) 0%, var(--wood-2) 55%, var(--wood-3) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 238, 205, 0.6),
-    inset 0 -3px 0 rgba(70, 38, 12, 0.3),
-    0 5px 0 var(--wood-edge),
-    0 12px 16px -4px rgba(0, 0, 0, 0.45);
-  text-shadow: var(--wood-engrave);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
-}
-button.wood-block:hover,
-a.wood-block:hover { transform: translateY(-2px); filter: brightness(1.06); }
-button.wood-block:active { transform: translateY(2px); }
-button.wood-block.is-active {
-  transform: translateY(2px);
-  box-shadow: 0 0 0 3px rgba(12, 136, 255, 0.4), 0 8px 18px -10px rgba(15, 42, 92, 0.6);
-}
-/* The selected card: Japanese indigo (ai-iro) with white text, so it's clear which one you picked. */
-.wood-block.is-active {
-  color: #ffffff;
-  text-shadow: none;
-  background:
-    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0) 0 9px, rgba(255, 255, 255, 0.05) 9px 10px),
-    linear-gradient(160deg, #1f4e9c 0%, #17397a 60%, #0f2a5c 100%);
-}
-.wood-tray {
-  border-radius: 18px;
-  padding: 14px;
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 12px, rgba(0, 0, 0, 0.12) 12px 13px),
-    linear-gradient(160deg, var(--tray-1), var(--tray-2));
-  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 220, 170, 0.15);
-}
-.paper-scroll {
-  position: relative;
-  margin-block: 18px;
-  padding: 2.25rem 1.25rem;
-  border-radius: 3px;
-  color: #2b1d10;
-  background:
-    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.4), transparent 65%),
-    repeating-linear-gradient(90deg, rgba(120, 90, 50, 0.035) 0 1px, transparent 1px 6px),
-    linear-gradient(#f8f0dc, #eee0c0);
-  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(150, 110, 60, 0.18);
-}
-.paper-scroll::before,
-.paper-scroll::after {
-  content: "";
-  position: absolute;
-  left: -10px;
-  right: -10px;
-  height: 16px;
-  border-radius: 8px;
-  background: linear-gradient(#8a5528, #4d2b10 55%, #7b4a22);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 220, 170, 0.35);
-}
-.paper-scroll::before { top: -9px; }
-.paper-scroll::after { bottom: -9px; }
-@media (min-width: 640px) {
-  .paper-scroll { padding: 2.75rem 2rem; }
-}
-.wood-block {
-  --color-charcoal-700: #33200f;
-  --color-charcoal-500: #3f2d1a;
-}
-
-@keyframes enso-turn { to { transform: rotate(360deg); } }
-.enso-ring {
-  transform-box: view-box;
-  transform-origin: 300px 300px;
-  animation: enso-turn linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .enso-ring { animation: none; }
-}
-
-
-/* ── Japanese cultural layer: mincho type, hanko seals ── */
-.font-mincho {
-  font-family: var(--font-zen-mincho), "Hiragino Mincho ProN", "Yu Mincho", var(--font-jp), serif;
-}
-.jp-watermark,
-.jp-outline {
-  font-family: var(--font-zen-mincho), var(--font-jp), serif;
-}
-.hanko-seal {
-  border-radius: 5px;
-  background: linear-gradient(145deg, #ea3a52, #c22740);
-  box-shadow: 0 2px 6px rgba(194, 39, 64, 0.35), inset 0 0 0 1px rgba(255, 243, 224, 0.25);
-  transform: rotate(-5deg);
-}
-
-
-/* Mobile menu drawer */
-@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
-@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-.drawer-panel { animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.drawer-backdrop { animation: backdrop-in 0.25s ease-out both; }
-@media (prefers-reduced-motion: reduce) {
-  .drawer-panel, .drawer-backdrop { animation: none; }
-}
-
-
-/* Wood colours: honey oak by day, dark walnut with cream engraving at night */
-.wood-block,
-.wood-tray {
-  --wood-1: #dcaa68;
-  --wood-2: #bb8546;
-  --wood-3: #a26b34;
-  --wood-edge: #7a4a20;
-  --wood-grain: rgba(60, 34, 12, 0.09);
-  --wood-ink: #33200f;
-  --wood-engrave: 0 1px 0 rgba(255, 238, 205, 0.55), 0 -1px 0 rgba(60, 34, 12, 0.3);
-  --tray-1: #4a2e17;
-  --tray-2: #2e1b0d;
-}
-:root[data-theme="dark"] .wood-block,
-:root[data-theme="dark"] .wood-tray {
-  --wood-1: #7d5433;
-  --wood-2: #5d3d22;
-  --wood-3: #432915;
-  --wood-edge: #23130a;
-  --wood-grain: rgba(0, 0, 0, 0.32);
-  --wood-ink: #f6e3bc;
-  --wood-engrave: 0 -1px 0 rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 224, 170, 0.14);
-  --tray-1: #1b1008;
-  --tray-2: #0d0703;
-}
-:root[data-theme="dark"] .wood-block {
-  --color-charcoal-900: #f6e3bc;
-  --color-charcoal-700: #ebd4a4;
-  --color-charcoal-500: #d3b98a;
-  --color-sun-500: #ffb38a;
-  --heading: #f6e3bc;
-}
-
-
-@keyframes wm-drift {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(var(--wx1, 10px), var(--wy1, -8px)) rotate(var(--wr1, -2deg)); }
-  66% { transform: translate(var(--wx2, -8px), var(--wy2, 6px)) rotate(var(--wr2, 2deg)); }
-  100% { transform: translate(var(--wx3, 6px), var(--wy3, -4px)) rotate(0deg); }
-}
-
-/* Vertical Japanese text (tategaki) */
-.tategaki {
-  writing-mode: vertical-rl;
-  font-family: var(--font-zen-mincho), var(--font-jp), serif;
-  letter-spacing: 0.35em;
-}
-
-[data-parallax] {
-  transform: translateY(var(--py, 0px));
-  will-change: transform;
-}
-
-@keyframes hero-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -12px; }
-}
-.hero-float { animation: hero-float 5s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .hero-float { animation: none; } }
-
-html.js-reveal .reveal-item.from-left { transform: translateX(-40px); }
-html.js-reveal .reveal-item.from-fade { transform: translateY(12px); }
-html.js-reveal .reveal-item.from-zoom { transform: scale(0.9); }
-html.js-reveal .reveal.is-visible .reveal-item.from-left,
-html.js-reveal .reveal.is-visible .reveal-item.from-fade,
-html.js-reveal .reveal.is-visible .reveal-item.from-zoom { transform: none; }
-
-/* Faint kanji drifting in the empty space of every section */
-.kanji-layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
-}
-.kanji-layer span {
-  position: absolute;
-  font-family: var(--font-zen-mincho), var(--font-jp), serif;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-indigo-950);
-  opacity: 0.05;
-  user-select: none;
-  white-space: nowrap;
-  transform: translate(-50%, -50%) rotate(var(--kr, 0deg));
-  transition: left 9s ease-in-out, top 9s ease-in-out, transform 9s ease-in-out, opacity 1.2s ease;
-}
-.kanji-layer span:nth-child(3n) { color: var(--color-hanko); opacity: 0.055; }
-:root[data-theme="dark"] .kanji-layer span { color: #a9c8ff; opacity: 0.14; text-shadow: 0 0 18px rgba(34, 211, 238, 0.35); }
-:root[data-theme="dark"] .kanji-layer span:nth-child(3n) { color: #ff7a8e; opacity: 0.13; text-shadow: 0 0 18px rgba(255, 77, 99, 0.35); }
-
-
-/* Ema (shrine wish plaque) card */
-.ema-card {
-  background:
-    repeating-linear-gradient(92deg, rgba(60, 34, 12, 0) 0 10px, rgba(60, 34, 12, 0.05) 10px 11px),
-    linear-gradient(170deg, #fbf1dd, #f1dfbd);
-  box-shadow: 0 30px 60px -30px rgba(90, 55, 20, 0.45);
-  --heading: #2b1d10;
-  --color-indigo-950: #2b1d10;
-  --color-charcoal-700: #4b3a27;
-}
-:root[data-theme="dark"] .ema-card {
-  background:
-    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0) 0 10px, rgba(0, 0, 0, 0.18) 10px 11px),
-    linear-gradient(170deg, #6b4629, #4a2f19);
-  --heading: #f6e3bc;
-  --color-indigo-950: #f6e3bc;
-  --color-charcoal-700: #e5cfa3;
-}
-@keyframes wave-sway { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-28px); } }
-.wave-sway { animation: wave-sway 9s ease-in-out infinite; }
-.wave-sway-b { animation-duration: 12s; animation-direction: reverse; }
-@media (prefers-reduced-motion: reduce) { .wave-sway { animation: none; } }
-
-/* Teacher cards: raised and highlighted */
-.card-modern.teacher-card {
-  border-color: var(--color-sun-300);
-  box-shadow: 0 18px 40px -18px rgba(12, 136, 255, 0.45), 0 4px 10px -4px rgba(11, 27, 58, 0.12);
-  transform: translateY(-6px);
-}
-.card-modern.teacher-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  z-index: 2;
-  background: linear-gradient(90deg, var(--color-sun-400), var(--color-cyan-400), var(--color-hanko));
-}
-.card-modern.teacher-card:hover {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-14px) scale(1.02);
-  box-shadow: 0 34px 60px -24px rgba(12, 136, 255, 0.55), 0 0 0 1px rgba(34, 211, 238, 0.45);
-}
-
-
-/* Noren curtain panels sway gently from the top edge */
-.noren-panel {
-  transform-origin: top center;
-  animation: noren-sway 5s ease-in-out infinite;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 40%);
-}
-@keyframes noren-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.6deg); } }
-@media (prefers-reduced-motion: reduce) { .noren-panel { animation: none; } }
-:root[data-theme="dark"] .noren-panel { background-color: #1e3a6b; }
-
-@keyframes brush-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.brush-draw { animation: brush-draw 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
-@media (prefers-reduced-motion: reduce) { .brush-draw { animation: none; } }
-
-/* JLPT roadmap: glowing dot that rides the filling line, with a short comet tail */
-.road-sakura { box-shadow: 0 2px 6px rgb(11 27 58 / 0.18); }
-.road-sakura svg { transition: transform 0.15s linear; }
-
-/* Hero: the headline opens like a gate, each line sliding down from behind the top edge. */
-.gate-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
-.gate-line > span { display: inline-block; transform: translateY(-105%); animation: gate-drop 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) forwards; }
-.gate-in { opacity: 0; transform: translateY(-10px); animation: gate-fade 0.7s ease-out var(--d, 0ms) forwards; }
-@keyframes gate-drop { to { transform: translateY(0); } }
-@keyframes gate-fade { to { opacity: 1; transform: translateY(0); } }
-@keyframes hero-kenburns { from { transform: scale(1.04); } to { transform: scale(1.14); } }
-.hero-kenburns { animation: hero-kenburns 9s ease-out forwards; }
-.brush-kanji {
-  fill: currentColor;
-  fill-opacity: 0;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  animation: brush-paint 2.4s ease-out forwards;
-}
-@keyframes brush-paint {
-  60% { stroke-dashoffset: 0; fill-opacity: 0; }
-  100% { stroke-dashoffset: 0; fill-opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gate-line > span, .gate-in { animation: none; transform: none; opacity: 1; }
-  .hero-kenburns { animation: none; }
-  .brush-kanji { animation: none; fill-opacity: 1; stroke-dashoffset: 0; }
-}
 
 /* Writing boards use a pencil cursor. */
 .pencil-cursor {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%230b1b3a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z' fill='%23fff3c4'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E") 2 26, crosshair;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23101c4d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z' fill='%23fff3c4'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E") 2 26, crosshair;
 }
 
 .eraser-cursor {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='white' fill-opacity='0.6' stroke='%230b1b3a' stroke-width='2' stroke-dasharray='3 3'/%3E%3C/svg%3E") 15 15, cell;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='white' fill-opacity='0.6' stroke='%23101c4d' stroke-width='2' stroke-dasharray='3 3'/%3E%3C/svg%3E") 15 15, cell;
 }

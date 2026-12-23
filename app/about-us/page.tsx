@@ -20,33 +20,33 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="Learn Japanese. Know your level. Follow your path." eyebrow="About Us" intro="We're building a complete Japanese learning journey for Indian learners, from first hiragana to confident professional Japanese." image={images.groupStudy} crumbs={[{ label: "About", href: "/about-us" }]} />
+      <PageHero title="Learn Japanese. Know your level. Follow your path." intro="We're building a complete Japanese learning journey for Indian learners, from first hiragana to confident professional Japanese." image={images.groupStudy} crumbs={[{ label: "About", href: "/about-us" }]} />
 
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-indigo-950">Why we started</h2>
+            <h2 className="h-section">Why we started</h2>
             <div className="mt-5 space-y-4 text-charcoal-700 leading-relaxed">
               <p>Most Japanese learners in India face the same problem: they don&apos;t know their real level, which course to choose, or how their progress is measured. Many end up with exam knowledge but little confidence speaking.</p>
               <p>Natsugo combines live classes with a structured learning system, a level test, clear course paths, regular practice, mock tests and progress tracking, so every learner knows exactly where they stand and what comes next.</p>
               <p className="text-sm text-charcoal-500">[Placeholder: add founding story, founders and institute details here.]</p>
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[72px_72px_18px_18px] bg-sun-100">
             <Image src={`${images.classroom}?w=1000&q=70&auto=format&fit=crop`} alt="Students in a Japanese class" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
 
-      <section className="bg-indigo-950 py-14 sm:py-20 text-white">
+      <section className="bg-night py-14 sm:py-20 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold">How we teach</h2>
+          <h2 className="text-3xl sm:text-5xl">How we teach</h2>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
             {principles.map((p) => (
-              <div key={p.title} className="border-t border-white/20 pt-5">
-                <p className="font-jp text-4xl text-sun-300">{p.jp}</p>
-                <h3 className="mt-3 text-lg font-bold">{p.title}</h3>
-                <p className="mt-2 text-white/75">{p.body}</p>
+              <div key={p.title} className="border-t-2 border-white pt-5">
+                <p className="font-jp text-4xl font-bold">{p.jp}</p>
+                <h3 className="mt-3 font-display text-xl">{p.title}</h3>
+                <p className="mt-2 text-night-text">{p.body}</p>
               </div>
             ))}
           </div>

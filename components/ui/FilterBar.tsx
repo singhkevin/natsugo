@@ -21,7 +21,7 @@ export function FilterBar({
         <div key={filter.key} className="flex flex-col gap-1.5">
           <label
             htmlFor={`filter-${filter.key}`}
-            className="text-xs font-semibold uppercase tracking-wide text-charcoal-500"
+            className="text-sm font-semibold text-charcoal-700"
           >
             {filter.label}
           </label>
@@ -29,7 +29,7 @@ export function FilterBar({
             id={`filter-${filter.key}`}
             value={active[filter.key]}
             onChange={(e) => onChange(filter.key, e.target.value)}
-            className="min-h-[44px] rounded-xl border border-charcoal-100 bg-surface px-3 text-sm font-medium text-charcoal-800 focus:border-indigo-600"
+            className="min-h-[44px] rounded-[12px] border border-charcoal-300 bg-surface px-3 font-medium text-charcoal-800 focus:border-indigo-600"
           >
             {filter.options.map((opt) => (
               <option key={opt} value={opt}>

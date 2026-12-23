@@ -1,6 +1,6 @@
 "use client";
 
-const COLORS = ["#0c88ff", "#22d3ee", "#ff8fa8", "#e0344b", "#ffd166", "#ffffff"];
+const COLORS = ["#0f62ee", "#5c94f8", "#dfe8ff", "#101c4d", "#f3e9d2", "#ffffff"];
 
 export function fireConfetti(opts: { x?: number; y?: number; count?: number; spread?: number } = {}) {
   if (typeof document === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

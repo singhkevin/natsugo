@@ -9,7 +9,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Talk to Admissions on WhatsApp"
       title="Talk to Admissions"
-      className="hidden lg:grid fixed bottom-6 right-6 z-40 h-12 w-12 place-items-center rounded-full bg-[#15803d] text-white shadow-lg shadow-[#25D366]/30 transition hover:scale-105 hover:brightness-95"
+      className="hidden lg:grid fixed bottom-6 right-6 z-40 h-12 w-12 place-items-center rounded-[24px_24px_9px_9px] bg-[#15803d] text-white transition hover:brightness-95"
     >
       <MessageCircle size={22} />
     </a>

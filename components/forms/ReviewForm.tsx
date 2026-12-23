@@ -58,7 +58,7 @@ export function ReviewForm() {
         {err("quote")}
       </label>
       {state === "error" ? <p role="alert" className="text-sm text-red-600">{msg}</p> : null}
-      <button disabled={state === "sending"} className="justify-self-start rounded-md bg-sun-400 hover:bg-sun-500 px-6 min-h-[48px] font-bold text-white disabled:opacity-60">
+      <button disabled={state === "sending"} className="justify-self-start rounded-md bg-sun-400 hover:bg-press-hover px-6 min-h-[48px] font-bold text-white disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Submit review"}
       </button>
     </form>

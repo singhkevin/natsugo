@@ -5,17 +5,16 @@ export function Badge({
   tone = "indigo",
 }: {
   children: ReactNode;
-  tone?: "indigo" | "red" | "sakura" | "neutral";
+  tone?: "indigo" | "red" | "neutral";
 }) {
   const tones: Record<string, string> = {
-    indigo: "bg-gradient-to-r from-indigo-700/10 to-sun-400/15 text-indigo-800",
+    indigo: "bg-sun-100 text-indigo-800",
     red: "bg-red-600/10 text-red-600",
-    sakura: "bg-sakura-100 text-charcoal-700",
-    neutral: "bg-charcoal-100 text-charcoal-700",
+    neutral: "bg-bg-alt text-charcoal-700",
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${tones[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-[10px_10px_4px_4px] px-2.5 py-0.5 text-[13px] font-semibold ${tones[tone]}`}
     >
       {children}
     </span>

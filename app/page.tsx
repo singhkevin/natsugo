@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { Bento } from "@/components/home/Bento";
-import { ToriiDivider } from "@/components/japan/ToriiDivider";
+import { StartHere } from "@/components/home/StartHere";
 import { CoursesShowcase } from "@/components/home/CoursesShowcase";
-import { TeachingRows } from "@/components/home/TeachingRows";
+import { HowClassesWork } from "@/components/home/HowClassesWork";
 import { JLPTRoadmap } from "@/components/home/JLPTRoadmap";
 import { BatchesSection } from "@/components/home/BatchesSection";
 import { TeachersSection } from "@/components/home/TeachersSection";
@@ -23,17 +22,14 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      <Bento />
-      <ToriiDivider />
+      <StartHere />
       <CoursesShowcase />
-      <TeachingRows />
-      <ToriiDivider />
+      <HowClassesWork />
       <JLPTRoadmap />
       <BatchesSection batches={batches} />
       <TeachersSection />
       <Testimonials />
       <FreeResources />
-      <ToriiDivider />
       <FAQSection />
       <FinalCTA />
       <JsonLd

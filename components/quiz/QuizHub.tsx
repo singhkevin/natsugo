@@ -43,7 +43,7 @@ export function QuizHub({ initial = "N5" }: { initial?: QuizLevel }) {
               }`}
             >
               <span className="block text-base sm:text-lg font-semibold">{l}</span>
-              <span className={`block font-jp text-[10px] sm:text-xs leading-tight ${level === l ? "text-sun-300" : "text-charcoal-500"}`}>
+              <span className={`block font-jp text-[10px] sm:text-xs leading-tight ${level === l ? "text-white" : "text-charcoal-500"}`}>
                 <span className="hidden sm:inline">{levelInfo[l].jp} · </span>{done}/6 ✓
               </span>
             </button>

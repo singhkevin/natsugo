@@ -17,7 +17,7 @@ export default async function TeachersPage() {
   const [teachers, batches] = await Promise.all([getTeachers(), getBatches()]);
   return (
     <>
-      <PageHero title="Meet your Japanese teachers" eyebrow="Teachers" intro="Every batch is taught live. Teacher profiles will be published here with verified qualifications." image={images.lecture} crumbs={[{ label: "Teachers", href: "/teachers" }]} />
+      <PageHero title="Meet your Japanese teachers" intro="Every batch is taught live. Teacher profiles will be published here with verified qualifications." image={images.lecture} crumbs={[{ label: "Teachers", href: "/teachers" }]} />
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
