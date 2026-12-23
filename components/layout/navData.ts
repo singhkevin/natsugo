@@ -11,32 +11,12 @@ export interface NavGroup {
 
 export const navGroups: NavGroup[] = [
   {
-    label: "Learn",
+    label: "Courses",
     href: "/learn-japanese-language-course",
     items: [
-      { label: "Japanese Courses", href: "/learn-japanese-language-course" },
-      { label: "Japanese for Beginners", href: "/japanese-for-beginners" },
-      { label: "Japanese Speaking", href: "/speak-japanese" },
-      { label: "Japanese Grammar", href: "/japanese-grammar-course" },
-      { label: "Japanese Vocabulary", href: "/japanese-vocabulary-course" },
-      { label: "Reading & Writing", href: "/japanese-reading-writing-course" },
-      { label: "Business Japanese", href: "/business-japanese" },
-      { label: "Work in Japan", href: "/work-in-japan" },
-      { label: "Study in Japan", href: "/study-in-japan" },
-    ],
-  },
-  {
-    label: "JLPT",
-    href: "/jlpt-japanese-preparation-course",
-    items: [
-      { label: "JLPT N5", href: "/jlpt-n5" },
-      { label: "JLPT N4", href: "/jlpt-n4" },
-      { label: "JLPT N3", href: "/jlpt-n3" },
-      { label: "JLPT N2", href: "/jlpt-n2" },
-      { label: "JLPT N1", href: "/jlpt-n1" },
-      { label: "JLPT Preparation", href: "/jlpt-japanese-preparation-course" },
-      { label: "JLPT Quiz (N5–N1)", href: "/jlpt-quiz" },
-      { label: "Exam Dates & Fees", href: "/jlpt-exam-info" },
+      { label: "All Courses", href: "/learn-japanese-language-course" },
+      { label: "JLPT N5 Recorded Course", href: "/jlpt-n5" },
+      { label: "JLPT N4 Recorded Course", href: "/jlpt-n4" },
     ],
   },
   {
@@ -44,11 +24,18 @@ export const navGroups: NavGroup[] = [
     href: "/online-classroom",
     items: [
       { label: "Online Classroom", href: "/online-classroom" },
-      { label: "N5 lessons & live classes", href: "/online-classroom/n5" },
-      { label: "N4 lessons & live classes", href: "/online-classroom/n4" },
-      { label: "N3 lessons & live classes", href: "/online-classroom/n3" },
-      { label: "N2 lessons & live classes", href: "/online-classroom/n2" },
-      { label: "N1 lessons & live classes", href: "/online-classroom/n1" },
+      { label: "N5 lessons", href: "/online-classroom/n5" },
+      { label: "N4 lessons", href: "/online-classroom/n4" },
+    ],
+  },
+  {
+    label: "JLPT",
+    href: "/jlpt-quiz",
+    items: [
+      { label: "JLPT Quiz (N5–N1)", href: "/jlpt-quiz" },
+      { label: "Exam Dates & Fees", href: "/jlpt-exam-info" },
+      { label: "Work in Japan", href: "/work-in-japan" },
+      { label: "Study in Japan", href: "/study-in-japan" },
     ],
   },
   {
@@ -77,8 +64,5 @@ export const navGroups: NavGroup[] = [
   },
 ];
 
-export const simpleLinks: NavLink[] = [
-  { label: "AI Teacher", href: "/ai-teacher" },
-  { label: "Batches", href: "/batches" },
-];
+export const simpleLinks: NavLink[] = [{ label: "AI Teacher", href: "/ai-teacher" }];
 

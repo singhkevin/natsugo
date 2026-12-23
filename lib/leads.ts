@@ -14,21 +14,13 @@ export interface LeadInput {
 }
 
 export const interests = [
-  "JLPT N5",
-  "JLPT N4",
-  "JLPT N3",
-  "JLPT N2",
-  "JLPT N1",
-  "Japanese for Beginners",
-  "Speaking Japanese",
-  "Business Japanese",
-  "Work / Study in Japan",
-  "Corporate Training",
+  "JLPT N5 recorded course",
+  "JLPT N4 recorded course",
   "Not sure yet",
 ];
 
 export const levelsKnown = ["Complete beginner", "Know hiragana/katakana", "Around N5", "Around N4", "N3 or above"];
-export const preferredTimes = ["Weekday morning", "Weekday evening", "Weekend morning", "Weekend afternoon", "Flexible"];
+export const preferredTimes = ["Weekday morning", "Weekday evening", "Weekend", "Any time"];
 
 export function validateLead(input: Partial<LeadInput>) {
   const errors: Partial<Record<keyof LeadInput, string>> = {};

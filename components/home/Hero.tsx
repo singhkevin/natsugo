@@ -11,15 +11,15 @@ export function Hero() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center pt-10 md:min-h-[620px] md:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] md:pt-4">
           <div className="relative z-10 md:pb-14">
-            <h1 className="text-[clamp(2.9rem,5.9vw,5.4rem)] leading-[0.97] text-indigo-950">Learn Japanese the structured way.</h1>
-            <p className="mt-6 max-w-[33rem] text-lg text-charcoal-700 sm:text-xl">
-              Live classes with real teachers, a clear path from N5 to N1, and practice you can measure. Join from anywhere in India.
+            <h1 className="text-[clamp(2.9rem,5.9vw,5.4rem)] leading-[0.97] text-indigo-950">Learn Japanese with an AI teacher.</h1>
+            <p className="mt-6 max-w-[34rem] text-lg text-charcoal-700 sm:text-xl">
+              Recorded JLPT N5 and N4 courses, with a teacher in every lesson that explains, talks with you and corrects your Japanese. Start any time, from anywhere in India.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Button href="/level-test" size="lg" className="w-full sm:w-auto">
-                Take Free Level Test <ArrowRight size={20} strokeWidth={2.5} />
+              <Button href="/ai-teacher" size="lg" className="w-full sm:w-auto">
+                Try the AI Teacher <ArrowRight size={20} strokeWidth={2.5} />
               </Button>
-              <Link href="/free-japanese-demo-class" className="link-strong inline-block py-2 text-lg text-indigo-950">Book a free demo</Link>
+              <Link href="/level-test" className="link-strong inline-block py-2 text-lg text-indigo-950">Take the free level test</Link>
             </div>
             <p className="mt-6 max-w-[27rem] text-charcoal-600">
               In Japan you paint one eye of a daruma when you set a goal, and the other when you reach it.

@@ -63,7 +63,10 @@ export async function getPublicAssets(lessons: Lesson[]): Promise<Map<string, Fr
     return m;
   }
   const { data } = await sb.from("lesson_assets").select("*").in("lesson_id", lessonIds);
-  return new Map((data ?? []).map((a) => [a.lesson_id, a as FreeAsset]));
+  // Notes saved before live classes were retired end by sending students to the next live class.
+  const clean = (notes: string | null) =>
+    notes?.replace("then check them with your teacher in the next live class or the Speaking Lab.", "then read them aloud and compare them with the examples in this lesson.") ?? null;
+  return new Map((data ?? []).map((a) => [a.lesson_id, { ...a, notes: clean(a.notes) } as FreeAsset]));
 }
 
 export interface LiveLink {

@@ -4,14 +4,14 @@ import { images } from "@/lib/site";
 
 const rows = [
   {
-    title: "Live classes, 100% online",
-    body: "Every batch is taught live by a teacher on Zoom or Google Meet, no pre-recorded videos. Join from anywhere in India. Weekday evening and weekend options suit students and working professionals.",
-    link: { href: "/batches", label: "See batch timings" },
+    title: "Learn from recorded lessons",
+    body: "Each N5 and N4 lesson covers one topic, with study notes to read or print. There are no fixed timings, so you can pause and come back whenever you like.",
+    link: { href: "/online-classroom", label: "Open the classroom" },
   },
   {
-    title: "Speak from the first class",
-    body: "The JLPT doesn't test speaking, but real life does. Every class includes conversation, roleplay and pronunciation practice, and our Speaking Lab adds focused sessions for interviews and the workplace.",
-    link: { href: "/speak-japanese", label: "Explore the Speaking Lab" },
+    title: "Ask and talk with the AI teacher",
+    body: "It sits inside every lesson and knows what that lesson teaches. Ask what you didn't follow, then practise a real conversation, because the JLPT doesn't test speaking but real life does.",
+    link: { href: "/ai-teacher", label: "Talk to the AI teacher" },
   },
   {
     title: "Progress you can see",
@@ -25,9 +25,9 @@ export function HowClassesWork() {
     <section className="bg-night py-16 text-white sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20 lg:px-8">
         <div>
-          <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04]">A real teacher, every class.</h2>
+          <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04]">Learn it, ask about it, use it.</h2>
           <div className="relative mt-10 aspect-[5/4] overflow-hidden rounded-[72px_72px_18px_18px] bg-night-2 lg:aspect-[4/5] lg:max-h-[34rem]">
-            <Image src={`${images.online}?w=1100&q=75&auto=format&fit=crop`} alt="Student in a live online Japanese class" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+            <Image src={`${images.online}?w=1100&q=75&auto=format&fit=crop`} alt="Student learning Japanese online" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
         <ul className="self-end">

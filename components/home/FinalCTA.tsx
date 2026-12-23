@@ -12,11 +12,11 @@ export function FinalCTA() {
         <div className="md:pb-24">
           <h2 className="text-[clamp(2.6rem,6vw,5.25rem)] leading-[0.98]">Ready to start your Japanese journey?</h2>
           <p className="mt-6 max-w-lg text-lg text-[#c3cbea]">
-            Find your level in about ten minutes, then join a live batch that fits your schedule. You paint the second eye when you get there.
+            Find your level in about ten minutes, then start the recorded N5 or N4 course today. You paint the second eye when you get there.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button href="/level-test" size="lg" className="w-full sm:w-auto">Take Free Level Test <ArrowRight size={20} strokeWidth={2.5} /></Button>
-            <Link href="/batches" className="link-strong inline-block py-2 text-lg">View upcoming batches</Link>
+            <Link href="/learn-japanese-language-course" className="link-strong inline-block py-2 text-lg">See the N5 and N4 courses</Link>
           </div>
           <p className="mt-6 text-[#c3cbea]">
             Or <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4">talk to us on WhatsApp</a>.

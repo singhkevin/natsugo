@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, FileText, MonitorPlay, Radio, Video } from "lucide-react";
-import { quizLevels } from "@/lib/quizBank";
+import { ArrowRight, BookOpen, FileText, ListChecks, MonitorPlay, RotateCcw } from "lucide-react";
+import { recordedLevels } from "@/lib/courses";
 import { levelInfo, lessonSeeds } from "@/lib/curriculum";
 import { images } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Online Classroom | Learn Japanese Live Online",
-  description: "Join Natsugo's online classroom to learn Japanese with live lessons, interactive practice and expert guidance. Build your Japanese skills from anywhere.",
-  keywords: ["Online Classroom", "Japanese Online Classroom", "Online Japanese Classes", "Live Japanese Classes Online", "Japanese Learning Online", "Interactive Japanese Classes", "Japanese Language Classroom Online"],
+  title: "Online Classroom | Recorded Japanese Lessons",
+  description: "Learn Japanese at your own pace in Natsugo's online classroom: recorded JLPT N5 and N4 lessons with study notes, handouts and quizzes.",
+  keywords: ["Online Classroom", "Japanese Online Classroom", "Online Japanese Classes", "Recorded Japanese Lessons", "Japanese Learning Online", "Interactive Japanese Classes", "Japanese Language Classroom Online"],
   alternates: { canonical: "/online-classroom" },
 };
 
 const features = [
-  { icon: Radio, title: "Live online classes", body: "Teacher-led classes on Zoom or Google Meet, on weekday evenings and weekends." },
-  { icon: Video, title: "Class recordings", body: "Every live class is recorded, so you can rewatch anything you missed." },
-  { icon: MonitorPlay, title: "Video lessons", body: "Short, focused lectures for every lesson in the syllabus." },
+  { icon: MonitorPlay, title: "Recorded lessons", body: "Short, focused lessons for everything in the N5 and N4 syllabus." },
+  { icon: RotateCcw, title: "At your own pace", body: "No batches or timings. Pause, replay and come back any time." },
   { icon: FileText, title: "Notes & handouts", body: "Clear study notes and printable worksheets for each lesson." },
+  { icon: ListChecks, title: "Quizzes", body: "Topic quizzes and a full practice test for each level." },
 ];
 
 export default function LearnPage() {
@@ -26,7 +26,7 @@ export default function LearnPage() {
     <>
       <PageHero
         title="Your Japanese classroom, online"
-        intro="Live classes with real teachers, recordings of every session, and a structured library of video lessons and study materials, from your first hiragana to JLPT N1."
+        intro="Recorded lessons, study notes, quizzes and an AI teacher for JLPT N5 and N4, from your first hiragana to everyday Japanese. Start whenever you like."
         image={images.online}
         crumbs={[{ label: "Online Classroom", href: "/online-classroom" }]}
       >
@@ -53,7 +53,7 @@ export default function LearnPage() {
           <h2 className="h-section">Choose your level</h2>
           <p className="mt-1 text-charcoal-700">Not sure? <Link href="/level-test" className="font-semibold text-indigo-800 underline">Take the free level test</Link>.</p>
           <div className="mt-8 grid gap-4">
-            {quizLevels.map((lvl, i) => {
+            {recordedLevels.map((lvl, i) => {
               const info = levelInfo[lvl];
               const count = lessonSeeds.filter((l) => l.level === lvl).length;
               return (

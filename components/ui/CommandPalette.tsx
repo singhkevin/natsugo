@@ -16,11 +16,11 @@ interface Item {
 const levels = ["N5", "N4", "N3", "N2", "N1"];
 const topics = ["vocabulary", "grammar", "kanji", "reading", "listening"];
 const tests: [string, string][] = [
-  ["/free-test/japanese/starter", "Japanese test (Japanese Courses)"],
+  ["/free-test/japanese/starter", "Japanese test"],
   ["/free-test/beginner/words", "Beginner test"],
   ["/free-test/speaking/n5", "Speaking test"],
-  ["/free-test/grammar/basic", "Grammar course test"],
-  ["/free-test/vocabulary/basic", "Vocabulary course test"],
+  ["/free-test/grammar/basic", "Grammar test"],
+  ["/free-test/vocabulary/basic", "Vocabulary test"],
   ["/free-test/reading/basic", "Reading & writing test"],
   ["/free-test/business/keigo", "Business Japanese test"],
   ["/free-test/work/workplace", "Work in Japan test"],
@@ -32,7 +32,6 @@ const tests: [string, string][] = [
 
 const extras: Item[] = [
   { label: "Take the free level test", href: "/level-test", group: "Quick" },
-  { label: "Book a free demo class", href: "/free-japanese-demo-class", group: "Quick" },
   { label: "Contact admissions", href: "/contact", group: "Quick" },
   { label: "Success stories", href: "/success-stories", group: "Quick" },
   { label: "Blog", href: "/blog", group: "Quick" },
@@ -141,7 +140,7 @@ export function CommandPalette() {
                 setSel((s) => Math.max(0, s - 1));
               } else if (e.key === "Enter" && results[sel]) go(results[sel].href);
             }}
-            placeholder="Search pages: N5 quiz, batches, hiragana"
+            placeholder="Search pages: N5 quiz, N4 course, hiragana"
             className="h-14 flex-1 bg-transparent text-charcoal-900 placeholder:text-charcoal-500 focus:outline-none"
           />
           <kbd className="rounded border border-charcoal-100 px-1.5 text-[11px] font-semibold text-charcoal-500">Esc</kbd>

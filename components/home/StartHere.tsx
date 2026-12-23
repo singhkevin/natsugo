@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/Button";
 import { WordOfDay } from "@/components/home/WordOfDay";
 
 const goals = [
-  { label: "Pass the JLPT", href: "/jlpt-japanese-preparation-course" },
-  { label: "Speak Japanese", href: "/speak-japanese" },
+  { label: "Start from zero (N5)", href: "/jlpt-n5" },
+  { label: "Reach N4", href: "/jlpt-n4" },
   { label: "Work in Japan", href: "/work-in-japan" },
   { label: "Study in Japan", href: "/study-in-japan" },
 ];
@@ -22,9 +22,9 @@ export function StartHere() {
     <section className="bg-surface py-16 sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:gap-5 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:px-8">
         <div className="flex flex-col rounded-[44px_44px_16px_16px] bg-[#0f62ee] p-6 pt-10 text-white sm:rounded-[72px_72px_18px_18px] sm:p-12 sm:pt-14">
-          <h2 className="text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.02]">Japanese classes built around where you want to go</h2>
+          <h2 className="text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.02]">Japanese courses built around where you want to go</h2>
           <p className="mt-5 max-w-xl text-lg">
-            Whether you&apos;re preparing for the JLPT, joining a Japanese client project, planning to study in Japan or just love the language, we start by finding your level, then give you a clear path, live teachers and regular practice to get there.
+            Whether you&apos;re preparing for the JLPT, joining a Japanese client project, planning to study in Japan or just love the language, we start by finding your level, then give you a clear path, recorded lessons and an AI teacher to practise with.
           </p>
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:mt-auto lg:pt-12">
             {goals.map((g) => (

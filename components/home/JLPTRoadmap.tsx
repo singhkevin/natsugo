@@ -20,8 +20,8 @@ export function JLPTRoadmap() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading title="Your JLPT Journey" description="Scroll to walk from N5 to N1, or tap a level." />
-          <Button href="/jlpt-japanese-preparation-course" variant="outline" size="sm">
-            Explore JLPT Courses
+          <Button href="/learn-japanese-language-course" variant="outline" size="sm">
+            See N5 and N4 Courses
           </Button>
         </div>
         <RoadmapTabs levels={levels} />

@@ -9,20 +9,17 @@ const columns = [
   {
     title: "Courses",
     links: [
-      { label: "Japanese for Beginners", href: "/japanese-for-beginners" },
-      { label: "Japanese Language Course", href: "/learn-japanese-language-course" },
-      { label: "Speaking Japanese", href: "/speak-japanese" },
-      { label: "Business Japanese", href: "/business-japanese" },
+      { label: "All Courses", href: "/learn-japanese-language-course" },
+      { label: "JLPT N5 Recorded", href: "/jlpt-n5" },
+      { label: "JLPT N4 Recorded", href: "/jlpt-n4" },
+      { label: "Online Classroom", href: "/online-classroom" },
     ],
   },
   {
     title: "JLPT",
     links: [
-      { label: "JLPT N5", href: "/jlpt-n5" },
-      { label: "JLPT N4", href: "/jlpt-n4" },
-      { label: "JLPT N3", href: "/jlpt-n3" },
-      { label: "JLPT N2", href: "/jlpt-n2" },
-      { label: "JLPT N1", href: "/jlpt-n1" },
+      { label: "JLPT Quiz", href: "/jlpt-quiz" },
+      { label: "Level Test", href: "/level-test" },
       { label: "Exam Dates & Fees", href: "/jlpt-exam-info" },
     ],
   },
@@ -32,7 +29,6 @@ const columns = [
       { label: "Hiragana", href: "/resources/hiragana" },
       { label: "Katakana", href: "/resources/katakana" },
       { label: "Kanji", href: "/resources/kanji" },
-      { label: "JLPT Quiz", href: "/jlpt-quiz" },
       { label: "Flashcards", href: "/resources/flashcards" },
       { label: "Blog", href: "/blog" },
     ],
@@ -55,10 +51,7 @@ const columns = [
   {
     title: "Support",
     links: [
-      { label: "Online Classroom", href: "/online-classroom" },
       { label: "Contact", href: "/contact" },
-      { label: "Free Demo", href: "/free-japanese-demo-class" },
-      { label: "Batches", href: "/batches" },
     ],
   },
 ];
@@ -71,7 +64,7 @@ export function Footer() {
           <div className="min-w-0">
             <Logo light />
             <p className="mt-4 max-w-xs">
-              Structured Japanese for students and professionals across India. Live online classes, N5 to N1.
+              Recorded JLPT N5 and N4 courses with an AI teacher, for students and professionals across India.
             </p>
             <ul className="mt-5 space-y-2 text-sm">
               <li className="flex items-center gap-2"><Phone size={15} className="text-[#8db0ff]" /><a href={`tel:+${site.whatsappNumber}`} className="hover:text-white">{site.phoneDisplay}</a></li>

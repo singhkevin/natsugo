@@ -144,7 +144,7 @@ export function LeadForm({
         <Field id="lead-email" label="Email" optional error={errors.email}>
           <input id="lead-email" type="email" className={inputCls} autoComplete="email" value={values.email} onChange={set("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? "lead-email-error" : undefined} />
         </Field>
-        <Field id="lead-interest" label="I want to learn" error={errors.interest}>
+        <Field id="lead-interest" label="I'm interested in" error={errors.interest}>
           <select id="lead-interest" className={inputCls} value={values.interest} onChange={set("interest")} aria-invalid={!!errors.interest} aria-describedby={errors.interest ? "lead-interest-error" : undefined}>
             <option value="">Select…</option>
             {interests.map((i) => (
@@ -162,7 +162,7 @@ export function LeadForm({
                 ))}
               </select>
             </Field>
-            <Field id="lead-preferredTime" label="Preferred class time" optional>
+            <Field id="lead-preferredTime" label="Best time to contact you" optional>
               <select id="lead-preferredTime" className={inputCls} value={values.preferredTime} onChange={set("preferredTime")}>
                 <option value="">Select…</option>
                 {preferredTimes.map((i) => (

@@ -3,24 +3,22 @@ import { levelSets } from "@/lib/pageQuiz";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen, CheckCircle2, Clock, FileText, PlayCircle, Radio, Video } from "lucide-react";
-import { quizLevels, levelQuizSets, type QuizLevel } from "@/lib/quizBank";
+import { BookOpen, CheckCircle2, FileText, PlayCircle, Video } from "lucide-react";
+import { levelQuizSets } from "@/lib/quizBank";
+import { isRecordedLevel, recordedLevels, type RecordedLevel } from "@/lib/courses";
 import { levelInfo } from "@/lib/curriculum";
 import { fmtIST, getLessons, getLiveLinks, getLiveSessions, groupByUnit } from "@/lib/portalRepo";
-import { getBatches, getTeachers } from "@/lib/repo";
 import { images } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/Button";
-import { BatchCard } from "@/components/ui/BatchCard";
-import { LiveAction, LiveBadge } from "@/components/learn/LiveStatus";
 
-const heroImg: Record<QuizLevel, string> = { N5: images.writing, N4: images.onlinePair, N3: images.online, N2: images.office, N1: images.lecture };
+const heroImg: Record<RecordedLevel, string> = { N5: images.writing, N4: images.onlinePair };
 
-export const generateStaticParams = () => quizLevels.map((l) => ({ level: l.toLowerCase() }));
+export const generateStaticParams = () => recordedLevels.map((l) => ({ level: l.toLowerCase() }));
 
 const parseLevel = async (p: Promise<{ level: string }>) => {
-  const l = (await p).level.toUpperCase() as QuizLevel;
-  return quizLevels.includes(l) ? l : null;
+  const l = (await p).level.toUpperCase();
+  return isRecordedLevel(l) ? l : null;
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ level: string }> }): Promise<Metadata> {
@@ -28,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ level: st
   if (!level) return {};
   const info = levelInfo[level];
   return {
-    title: `JLPT ${level} Online Classroom: Lessons, Live Classes & Recordings`,
-    description: `${info.tagline}. Full JLPT ${level} syllabus with video lessons, study notes, live online classes, recordings, exam format and practice quizzes.`,
+    title: `JLPT ${level} Online Classroom: Recorded Lessons & Notes`,
+    description: `${info.tagline}. Full JLPT ${level} syllabus with recorded lessons, study notes, handouts, exam format and practice quizzes.`,
     alternates: { canonical: `/online-classroom/${level.toLowerCase()}` },
   };
 }
@@ -38,22 +36,17 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
   const level = await parseLevel(params);
   if (!level) notFound();
   const info = levelInfo[level];
-  // eslint-disable-next-line react-hooks/purity -- request-time split of upcoming vs past classes
+  // eslint-disable-next-line react-hooks/purity -- only classes that have already finished
   const nowIso = new Date(Date.now() - 3 * 3600_000).toISOString();
 
-  const [lessons, upcoming, past, batches, teachers] = await Promise.all([
+  const [lessons, past] = await Promise.all([
     getLessons(level),
-    getLiveSessions({ level, from: nowIso, limit: 8 }),
     getLiveSessions({ level, to: nowIso, limit: 12 }),
-    getBatches(),
-    getTeachers(),
   ]);
-  const links = await getLiveLinks([...upcoming, ...past].map((s) => s.id));
+  const links = await getLiveLinks(past.map((s) => s.id));
   const units = groupByUnit(lessons);
   const totalMin = lessons.reduce((a, l) => a + l.duration_min, 0);
-  const recordings = past.filter((s) => s.has_recording);
-  const levelBatches = batches.filter((b) => b.level === level);
-  const teacherName = (id: string | null) => teachers.find((t) => t.id === id)?.name;
+  const recordings = past.filter((s) => s.has_recording && links.get(s.id)?.recording_url);
   const firstLesson = lessons[0];
 
   return (
@@ -73,7 +66,7 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
         <dl className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-5 divide-x divide-y md:divide-y-0 divide-charcoal-100">
           {[
             ["Lessons", `${lessons.length} in ${units.length} units`],
-            ["Video content", `${Math.round(totalMin / 6) / 10} hours`],
+            ["Lesson time", `${Math.round(totalMin / 6) / 10} hours`],
             ["Vocabulary", info.vocab],
             ["Kanji", info.kanji],
             ["Study time", info.studyHours],
@@ -91,7 +84,7 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
           {/* Syllabus */}
           <div>
             <h2 className="h-section">Syllabus</h2>
-            <p className="mt-1 text-charcoal-700">Every lesson is free, video, study notes, audio lecture and handout. No sign-in needed.</p>
+            <p className="mt-1 text-charcoal-700">Every lesson is free, with study notes to read or print. No sign-in needed.</p>
             <div className="mt-6 space-y-4">
               {units.map((u) => (
                 <details key={u.n} open={u.n === 1} className="group card-modern overflow-hidden">
@@ -155,50 +148,12 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
         </div>
       </section>
 
-      {/* Live classes */}
-      <section className="bg-indigo-950 py-16 sm:py-24 text-white overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-sm font-bold text-white"><Radio size={14} className="inline -mt-0.5" /> Live online classes</p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold">Upcoming {level} live classes</h2>
-            </div>
-          </div>
-          {upcoming.length ? (
-            <ul className="mt-6 grid md:grid-cols-2 gap-4">
-              {upcoming.map((s) => {
-                const link = links.get(s.id);
-                return (
-                  <li key={s.id} className="rounded-lg bg-surface p-5 text-charcoal-900">
-                    <div className="flex items-center justify-between gap-2">
-                      <LiveBadge startsAt={s.starts_at} durationMin={s.duration_min} />
-                      <span className="text-xs text-charcoal-500">{s.platform} · {s.duration_min} min</span>
-                    </div>
-                    <h3 className="mt-2 font-display font-bold text-indigo-950">{s.title}</h3>
-                    <p className="text-sm text-charcoal-700">{fmtIST(s.starts_at)} IST{teacherName(s.teacher_id) ? ` · ${teacherName(s.teacher_id)}` : ""}</p>
-                    {s.description ? <p className="mt-1 text-sm text-charcoal-500">{s.description}</p> : null}
-                    <div className="mt-4">
-                      <LiveAction startsAt={s.starts_at} durationMin={s.duration_min} joinUrl={link?.join_url} recordingUrl={link?.recording_url} platform={s.platform} />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="mt-6 rounded-lg bg-white/10 p-5 text-white/80">
-              The live class timetable is published when the next {level} batch starts. <Link href={`/batches?level=${level}`} className="underline text-white">See upcoming batches</Link>.
-            </p>
-          )}
-        </div>
-      </section>
-
       {/* Recordings + materials */}
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10">
-          <div>
+        <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-10 ${recordings.length ? "lg:grid-cols-2" : ""}`}>
+          {recordings.length ? <div>
             <h2 className="text-2xl font-bold text-indigo-950"><Video size={22} className="inline -mt-1 text-sun-400" /> Class recordings</h2>
-            <p className="mt-1 text-charcoal-700">Missed a class? Every live class is recorded and free to watch.</p>
-            {recordings.length ? (
+            <p className="mt-1 text-charcoal-700">Extra recordings from past classes, free to watch.</p>
               <ul className="mt-5 divide-y divide-charcoal-100 card-modern">
                 {recordings.map((s) => {
                   const link = links.get(s.id);
@@ -208,19 +163,12 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
                         <span className="block font-semibold text-charcoal-900 truncate">{s.title}</span>
                         <span className="block text-xs text-charcoal-500">{fmtIST(s.starts_at)} · {s.duration_min} min</span>
                       </span>
-                      {link?.recording_url ? (
-                        <a href={link.recording_url} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1 rounded-md bg-indigo-900 px-3 min-h-[40px] text-sm font-bold text-white"><PlayCircle size={15} /> Watch</a>
-                      ) : (
-                        <span className="shrink-0 text-sm text-charcoal-500">Coming soon</span>
-                      )}
+                      <a href={link!.recording_url!} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1 rounded-md bg-indigo-900 px-3 min-h-[40px] text-sm font-bold text-white"><PlayCircle size={15} /> Watch</a>
                     </li>
                   );
                 })}
               </ul>
-            ) : (
-              <p className="mt-5 rounded-lg border border-dashed border-charcoal-300 p-5 text-sm text-charcoal-500">Recordings appear here after each live class.</p>
-            )}
-          </div>
+          </div> : null}
           <div>
             <h2 className="text-2xl font-bold text-indigo-950"><BookOpen size={22} className="inline -mt-1 text-sun-400" /> Study materials</h2>
             <p className="mt-1 text-charcoal-700">Free tools and handouts for everyone.</p>
@@ -250,21 +198,7 @@ export default async function LevelPage({ params }: { params: Promise<{ level: s
         </div>
       </section>
 
-      {/* Batches */}
-      <section className="bg-bg-alt py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="h-section">Join a {level} batch</h2>
-            <span className="inline-flex items-center gap-1.5 text-sm text-charcoal-700"><Clock size={15} /> Live teacher-led classes, 100% online</span>
-          </div>
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {levelBatches.length ? levelBatches.map((b) => <BatchCard key={b.id} batch={b} />) : (
-              <p className="text-charcoal-700">New {level} batches are being scheduled. <Link href="/contact" className="underline">Join the waitlist</Link>.</p>
-            )}
-          </div>
-        </div>
-      </section>
-      <PageQuiz title={`Practise ${level} by topic`} intro={`Pick a topic and answer 10 ${level}-level questions, each with an explanation.`} sets={levelSets(level as QuizLevel)} />
+      <PageQuiz title={`Practise ${level} by topic`} intro={`Pick a topic and answer 10 ${level}-level questions, each with an explanation.`} sets={levelSets(level)} />
     </>
   );
 }

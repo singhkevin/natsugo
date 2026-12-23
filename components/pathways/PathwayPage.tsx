@@ -26,7 +26,7 @@ export function PathwayPage({ c }: { c: PathwayContent }) {
   return (
     <>
       <PageHero title={c.title} intro={c.intro} image={c.image} crumbs={[{ label: c.eyebrow, href: `/${c.slug}` }]}>
-        {quiz ? <Button href={quiz.sets[0].href} size="lg">{`Take Free ${quiz.name} Test`}</Button> : <Button href="/free-japanese-demo-class" size="lg">Book a Free Demo</Button>}
+        {quiz ? <Button href={quiz.sets[0].href} size="lg">{`Take Free ${quiz.name} Test`}</Button> : <Button href="/level-test" size="lg">Take Free Level Test</Button>}
         <Button href="/contact" variant="outline" size="lg">Talk to an Advisor</Button>
       </PageHero>
 

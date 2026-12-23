@@ -4,18 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarClock, Check, Clock, MonitorPlay } from "lucide-react";
 import { courseDetails, getCourse } from "@/lib/courses";
-import { getBatches } from "@/lib/repo";
 import { site } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/Button";
-import { BatchCard } from "@/components/ui/BatchCard";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { PageQuiz } from "@/components/quiz/PageQuiz";
 import { courseQuiz, levelSets } from "@/lib/pageQuiz";
 import type { QuizLevel } from "@/lib/quizBank";
-import { ViewerCount } from "@/components/live/ViewerCount";
 
 export const dynamicParams = false;
 
@@ -41,13 +38,11 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const c = getCourse(course);
   if (!c) notFound();
 
-  const isJlpt = c.slug.startsWith("jlpt-");
-  const crumbs = isJlpt && c.slug !== "jlpt-japanese-preparation-course"
-    ? [{ label: "JLPT", href: "/jlpt-japanese-preparation-course" }, { label: c.navLabel, href: `/${c.slug}` }]
-    : [{ label: "Courses", href: "/learn-japanese-language-course" }, { label: c.navLabel, href: `/${c.slug}` }];
+  const classroom = c.level ? `/online-classroom/${c.level.toLowerCase()}` : "/online-classroom";
+  const crumbs = c.level
+    ? [{ label: "Courses", href: "/learn-japanese-language-course" }, { label: c.navLabel, href: `/${c.slug}` }]
+    : [{ label: c.navLabel, href: `/${c.slug}` }];
 
-  const batches = await getBatches();
-  const courseBatches = batches.filter((b) => b.courseSlug === c.slug || (c.level && b.level === c.level));
   const related = c.related.map(getCourse).filter(Boolean);
   // JLPT level pages get that level's topics; other courses use their own test from courseQuiz.
   const pick = courseQuiz[c.slug];
@@ -69,19 +64,15 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   return (
     <>
       <PageHero title={c.title} intro={c.intro} image={c.image} crumbs={crumbs}>
-        {quiz ? (
-          <Button href={quiz.sets[0].href} size="lg">{`Take Free ${quiz.name} Test`}</Button>
-        ) : (
-          <Button href="/free-japanese-demo-class" size="lg">Book a Free Demo</Button>
-        )}
-        <Button href="#batches" variant="outline" size="lg">See Upcoming Batches</Button>
+        <Button href={classroom} size="lg">{c.level ? `Start ${c.level} Lessons` : "Open the Classroom"}</Button>
+        {quiz ? <Button href={quiz.sets[0].href} variant="outline" size="lg">{`Take Free ${quiz.name} Test`}</Button> : null}
       </PageHero>
 
       {c.level ? (
         <div className="bg-indigo-950 text-white">
           <p className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 text-sm flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="font-bold text-white">Online classroom:</span>
-            <span className="text-white/80">{c.level} video lessons, study notes, live classes and recordings.</span>
+            <span className="text-white/80">{c.level} recorded lessons, study notes and handouts.</span>
             <Link href={`/online-classroom/${c.level.toLowerCase()}`} className="font-bold underline underline-offset-4">Open {c.level} classroom →</Link>
           </p>
         </div>
@@ -129,7 +120,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
 
           <aside className="lg:sticky lg:top-28 self-start space-y-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sun-100">
-              <Image src={`${c.image}?w=900&q=70&auto=format&fit=crop`} alt={`${c.navLabel} class`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+              <Image src={`${c.image}?w=900&q=70&auto=format&fit=crop`} alt={c.navLabel} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
             </div>
             <div className="card-modern p-6">
               <h2 className="font-bold text-indigo-950">Skills covered</h2>
@@ -145,9 +136,9 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
               <ul className="mt-2 space-y-1 text-sm text-charcoal-700">{c.materials.map((m) => <li key={m}>• {m}</li>)}</ul>
               <h3 className="mt-5 font-bold text-indigo-950">Practice & tests</h3>
               <ul className="mt-2 space-y-1 text-sm text-charcoal-700">{c.practice.map((m) => <li key={m}>• {m}</li>)}</ul>
-              <p className="mt-5 text-xs text-charcoal-500">Fee: shared on request, contact admissions for the current fee.</p>
+              <p className="mt-5 text-xs text-charcoal-500">No batches or start dates. Questions about the course? Ask us any time.</p>
               <div className="mt-5 grid gap-2">
-                <Button href={`/free-japanese-demo-class?course=${c.slug}`}>Book Free Demo</Button>
+                <Button href={classroom}>Start Learning</Button>
                 <Button href="/contact" variant="outline">Ask a Question</Button>
               </div>
             </div>
@@ -155,24 +146,23 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         </div>
       </section>
 
-      <section id="batches" className="bg-bg-alt py-14 sm:py-20 scroll-mt-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h2 className="h-section">Upcoming batches</h2>
-              <ViewerCount room={`course-${c.slug}`} className="mt-1 text-sun-500" />
+      {c.level ? null : (
+        <section className="bg-bg-alt py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="h-section">Choose your course</h2>
+            <div className="mt-8 grid sm:grid-cols-2 gap-5">
+              {related.map((r) => (
+                <Link key={r!.slug} href={`/${r!.slug}`} className="card-modern p-6 transition-colors hover:border-sun-400">
+                  <p className="font-display text-4xl text-sun-500">{r!.level}</p>
+                  <h3 className="mt-2 text-xl font-bold text-indigo-950">{r!.title}</h3>
+                  <p className="mt-2 text-charcoal-700">{r!.intro}</p>
+                  <p className="mt-4 font-bold text-indigo-800">View the {r!.level} course →</p>
+                </Link>
+              ))}
             </div>
-            <Link href="/batches" className="inline-block py-2 font-semibold text-indigo-700 underline underline-offset-4">All batches →</Link>
           </div>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {courseBatches.length ? (
-              courseBatches.map((b) => <BatchCard key={b.id} batch={b} />)
-            ) : (
-              <p className="text-charcoal-700">New batches are being scheduled. <Link href="/contact" className="underline">Contact us</Link> to join the waitlist.</p>
-            )}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {quiz ? <PageQuiz {...quiz} /> : null}
 
@@ -181,7 +171,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           <h2 className="h-section">Frequently asked questions</h2>
           <div className="mt-8"><FAQAccordion items={c.faqs} /></div>
 
-          {related.length ? (
+          {c.level && related.length ? (
             <>
               <h2 className="mt-14 text-xl font-bold text-indigo-950">Related courses</h2>
               <div className="mt-4 flex flex-wrap gap-3">

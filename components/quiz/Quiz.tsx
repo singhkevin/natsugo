@@ -175,17 +175,17 @@ export function Quiz({ questions: source, mode, set }: { questions: Question[]; 
         </div>
 
         <p className="mt-6 text-sm text-charcoal-500 max-w-xl">
-          This is a quick indicative check, not an official JLPT score. A teacher can confirm your level in a free demo class.
+          This is a quick indicative check, not an official JLPT score. Use it as a guide to where to start.
         </p>
 
         <div className="mt-7 flex flex-col sm:flex-row gap-3">
           {mode === "level-test" ? (
             <Link href={`/${result.rec.slug}`} className="inline-flex items-center justify-center rounded-md bg-sun-400 hover:bg-press-hover px-6 min-h-[48px] font-bold text-white">
-              View {result.rec.level} course
+              {result.rec.hasCourse ? `View ${result.rec.level} course` : `Practise ${result.rec.level} for free`}
             </Link>
           ) : null}
-          <Link href="/free-japanese-demo-class" className="inline-flex items-center justify-center rounded-md border-2 border-charcoal-300 px-6 min-h-[48px] font-bold text-indigo-950 hover:border-sun-400 hover:text-sun-500">
-            Book a free demo
+          <Link href="/online-classroom" className="inline-flex items-center justify-center rounded-md border-2 border-charcoal-300 px-6 min-h-[48px] font-bold text-indigo-950 hover:border-sun-400 hover:text-sun-500">
+            Try a lesson
           </Link>
           {set?.next ? (
             <Link href={set.next.href} className="inline-flex items-center justify-center rounded-md bg-sun-400 hover:bg-press-hover px-6 min-h-[48px] font-bold text-white">

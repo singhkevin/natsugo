@@ -1,65 +1,11 @@
 import type {
   Batch,
   BlogPost,
-  Course,
   FAQItem,
-  GoalCardData,
   ResourceItem,
   Teacher,
   Testimonial,
 } from "@/lib/types";
-
-export const goalCards: GoalCardData[] = [
-  {
-    id: "jlpt",
-    title: "JLPT",
-    description: "Prepare for your target JLPT level with structured practice.",
-    href: "/jlpt-japanese-preparation-course",
-    icon: "target",
-  },
-  {
-    id: "speaking",
-    title: "Speaking",
-    description: "Build confidence in real conversations with guided practice.",
-    href: "/speak-japanese",
-    icon: "mic",
-  },
-  {
-    id: "career",
-    title: "Career",
-    description: "Develop Japanese skills for professional situations.",
-    href: "/blog/japanese-language-career-opportunities",
-    icon: "briefcase",
-  },
-  {
-    id: "work-in-japan",
-    title: "Work in Japan",
-    description: "Understand language pathways and requirements.",
-    href: "/work-in-japan",
-    icon: "map-pin",
-  },
-  {
-    id: "study-in-japan",
-    title: "Study in Japan",
-    description: "Prepare for Japanese-language academic goals.",
-    href: "/study-in-japan",
-    icon: "graduation-cap",
-  },
-  {
-    id: "business",
-    title: "Business",
-    description: "Japanese for workplace communication.",
-    href: "/business-japanese",
-    icon: "building",
-  },
-  {
-    id: "travel",
-    title: "Travel",
-    description: "Learn useful everyday Japanese for your trip.",
-    href: "/resources/phrases",
-    icon: "plane",
-  },
-];
 
 export const jlptLevels = [
   {
@@ -86,65 +32,6 @@ export const jlptLevels = [
     level: "N1" as const,
     focus: "Broad and nuanced comprehension in most situations",
     areas: ["Vocabulary (~10000+)", "Complex grammar", "Abstract reading", "Natural, fast listening"],
-  },
-];
-
-export const courses: Course[] = [
-  {
-    id: "c-n5",
-    slug: "jlpt-n5",
-    title: "JLPT N5 Foundation Course",
-    level: "N5",
-    summary: "Start from zero: hiragana, katakana, and your first everyday conversations.",
-    outcomes: [
-      "Read and write hiragana and katakana",
-      "Use basic greetings and self-introductions",
-      "Understand simple sentence structures",
-    ],
-    durationHours: 60,
-    format: "Live Online",
-  },
-  {
-    id: "c-n4",
-    slug: "jlpt-n4",
-    title: "JLPT N4 Course",
-    level: "N4",
-    summary: "Build on N5 fundamentals toward everyday conversational fluency.",
-    outcomes: [
-      "Hold everyday conversations with confidence",
-      "Read short passages and notices",
-      "Expand core grammar patterns",
-    ],
-    durationHours: 70,
-    format: "Live Online",
-  },
-  {
-    id: "c-n3",
-    slug: "jlpt-n3",
-    title: "JLPT N3 Course",
-    level: "N3",
-    summary: "Bridge basic and intermediate Japanese for work and study contexts.",
-    outcomes: [
-      "Understand newspaper headlines and notices",
-      "Communicate on familiar topics in more detail",
-      "Prepare for intermediate JLPT sections",
-    ],
-    durationHours: 80,
-    format: "Live Online",
-  },
-  {
-    id: "c-speaking",
-    slug: "speak-japanese",
-    title: "Japanese Speaking Lab",
-    level: "Beginner",
-    summary: "Focused conversation and pronunciation practice with live teachers.",
-    outcomes: [
-      "Practice roleplay and daily situations",
-      "Improve pronunciation and listening",
-      "Prepare for workplace conversations",
-    ],
-    durationHours: 40,
-    format: "Live Online",
   },
 ];
 
@@ -193,6 +80,7 @@ const seed: BatchSeed[] = [
   { id: "b10", courseSlug: "jlpt-n1", startISO: "2026-12-05", courseTitle: "JLPT N1 Course", level: "N1", mode: "Online", days: "Weekend", time: "Morning", goal: "JLPT", schedule: "Sat • Sun, 9:00 – 11:00 AM", durationHours: 150, teacherId: "t3" },
 ];
 
+// Only the seed script and old enquiry emails still read these; nothing public shows batches.
 // Seat counts are placeholders until connected to the enrolment system.
 export const batches: Batch[] = seed.map((b, i) => ({
   ...b,
@@ -223,7 +111,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "test3",
     name: "Student name pending",
-    course: "Speaking Lab",
+    course: "N5 Recorded Course",
     level: "Beginner",
     quote: "Student testimonial will appear here.",
     verified: false,
@@ -256,15 +144,15 @@ export const resources: ResourceItem[] = [
 ];
 
 export const faqs: FAQItem[] = [
-  { question: "Is the course suitable for beginners?", answer: "Yes. Our N5 Foundation course is designed for complete beginners with no prior Japanese knowledge." },
-  { question: "Can I learn Japanese online?", answer: "Yes: every Natsugo course is taught as live online classes, so you can join from anywhere." },
+  { question: "Is the course suitable for beginners?", answer: "Yes. Our recorded N5 course is designed for complete beginners with no prior Japanese knowledge." },
+  { question: "Can I learn Japanese online?", answer: "Yes. Our N5 and N4 courses are fully recorded, so you can study from anywhere, at any time." },
   { question: "Which JLPT level should I start with?", answer: "Take our free level test, or start at N5 if you're completely new to Japanese." },
-  { question: "Do you provide speaking practice?", answer: "Yes, speaking practice is part of our courses, and we also run a dedicated Speaking Lab." },
-  { question: "What are the class timings?", answer: "We offer morning, afternoon, and evening batches on weekdays and weekends. See the Batches page for current schedules." },
-  { question: "How long is each course?", answer: "Course duration varies by level, typically ranging from 40 to 80 hours. Check individual course pages for details." },
-  { question: "Do you provide study material?", answer: "Study materials are provided as part of enrolled courses." },
-  { question: "Are mock tests included?", answer: "Mock tests are part of our JLPT preparation tracks." },
-  { question: "Can working professionals join?", answer: "Yes, we offer evening and weekend batches designed for working professionals." },
-  { question: "Do you offer a free demo?", answer: "Yes, you can book a free demo class before enrolling." },
+  { question: "Which courses do you offer?", answer: "Two recorded courses: JLPT N5 for beginners and JLPT N4 for learners who have finished N5." },
+  { question: "Are there live classes or fixed timings?", answer: "No. There are no live batches. Every lesson is recorded, so you choose when to study." },
+  { question: "How long is each course?", answer: "As a guide, plan around 60 hours for N5 and 70 hours for N4, at your own pace." },
+  { question: "Do you provide study material?", answer: "Yes. Every lesson comes with study notes, and there are free kana, kanji and vocabulary resources." },
+  { question: "Are mock tests included?", answer: "Yes. There is a full practice test and topic quizzes for each level." },
+  { question: "Can working professionals join?", answer: "Yes. The courses are recorded, so you can fit lessons around your work." },
+  { question: "Can I try a lesson first?", answer: "Yes. Open the online classroom and start the first N5 or N4 lesson. No sign-in is needed." },
   { question: "How does the level test work?", answer: "The free level test has 25 questions, 5 for each level from N5 to N1. If you pass a level you move on to the next, and you are asked to start at the first level you do not pass." },
 ];
