@@ -16,7 +16,7 @@ function Fields({ s }: { s?: Student }) {
         <Field label="Access until (optional)"><input name="access_until" type="date" defaultValue={s?.access_until ?? ""} className={fieldCls} /></Field>
       </div>
       <fieldset>
-        <legend className="text-xs font-bold uppercase tracking-wide text-charcoal-500">Levels unlocked</legend>
+        <legend className="text-xs font-bold text-charcoal-500">Levels unlocked</legend>
         <div className="mt-1.5 flex flex-wrap gap-4">
           {levels.map((l) => (
             <label key={l} className="flex items-center gap-2 text-sm font-semibold">

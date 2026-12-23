@@ -27,7 +27,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-sun-500">Admin</p>
+          <p className="text-xs font-bold text-sun-500">Admin</p>
           <p className="text-sm text-charcoal-500">
             {user.email} · Images: {storageProvider() === "vercel-blob" ? "Vercel Blob" : "Supabase Storage"}
           </p>

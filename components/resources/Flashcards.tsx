@@ -244,10 +244,10 @@ export function Flashcards({ cards }: { cards: Card[] }) {
               <button
                 type="button"
                 onClick={flip}
-                className="washi group relative flex h-80 w-full flex-col items-center justify-center overflow-y-auto rounded-xl border-2 border-charcoal-100 bg-surface p-6 text-center transition-colors hover:border-sun-400 sm:h-96"
+                className="group relative flex h-80 w-full flex-col items-center justify-center overflow-y-auto rounded-xl border-2 border-charcoal-100 bg-surface p-6 text-center transition-colors hover:border-sun-400 sm:h-96"
                 aria-label={flipped ? `Answer: ${showReverse ? card.front : back}. Tap to flip back.` : `Card: ${front}. Tap to reveal the answer.`}
               >
-                <span className="absolute left-4 top-3 text-xs font-bold uppercase tracking-wider text-charcoal-500">{card.deck}</span>
+                <span className="absolute left-4 top-3 text-xs font-bold text-charcoal-500">{card.deck}</span>
                 <span className={`${frontIsJapanese ? "font-jp text-6xl sm:text-7xl" : "text-3xl sm:text-4xl"} max-w-full break-words font-bold text-indigo-950`}>{front}</span>
                 {flipped ? (
                   <span className="mt-4 block animate-fade-up">
@@ -285,18 +285,18 @@ export function Flashcards({ cards }: { cards: Card[] }) {
             <button
               type="button"
               onClick={() => grade(false)}
-              className="group flex min-h-[60px] flex-col items-center justify-center rounded-xl border border-[#e6d3ae] bg-[#fbf4e6] px-3 py-2 text-[#7a4f17] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d6b77d] hover:shadow-sm"
+              className="group flex min-h-[60px] flex-col items-center justify-center rounded-xl bg-sand px-3 py-2 text-indigo-950 transition-colors hover:bg-sun-100"
             >
               <span className="flex items-center gap-2 font-bold">
                 <RotateCcw size={16} className="transition-transform duration-300 group-hover:-rotate-90" aria-hidden />
                 <span className="font-jp">もう一度</span> · Not yet
               </span>
-              <span className="text-xs font-medium text-[#9a7038]">I&apos;ll see it again soon</span>
+              <span className="text-xs font-medium text-charcoal-700">I&apos;ll see it again soon</span>
             </button>
             <button
               type="button"
               onClick={() => grade(true)}
-              className="flex min-h-[60px] flex-col items-center justify-center rounded-xl bg-indigo-900 px-3 py-2 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-800 hover:shadow-md"
+              className="flex min-h-[60px] flex-col items-center justify-center rounded-xl bg-indigo-900 px-3 py-2 text-white transition-colors hover:bg-press-hover"
             >
               <span className="flex items-center gap-2 font-bold">
                 <Check size={17} strokeWidth={2.5} aria-hidden />

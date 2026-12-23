@@ -1,3 +1,4 @@
+import { isRecordedLevel } from "@/lib/courses";
 import { PageQuiz } from "@/components/quiz/PageQuiz";
 import { topicSets } from "@/lib/pageQuiz";
 import type { Metadata } from "next";
@@ -47,13 +48,12 @@ export default async function KanjiLevelPage({ params }: { params: Promise<{ lev
     <>
       <PageHero
         title={`JLPT ${level} Kanji List`}
-        eyebrow="Kanji by Level"
         intro={`All ${kanji.length} kanji commonly studied for JLPT ${level}, ordered by frequency of use. Tap any kanji to hear it read aloud.`}
         image={images.books}
         crumbs={[{ label: "Resources", href: "/resources" }, { label: "Kanji", href: "/resources/kanji" }, { label: level, href: `/resources/kanji/${levelParam(level)}` }]}
       >
-        <Button href={`/jlpt-${levelParam(level)}`} size="lg">{level} Course & Batches</Button>
-        <Button href="/jlpt-quiz" variant="outline-light" size="lg">Practice with a Quiz</Button>
+        {isRecordedLevel(level) ? <Button href={`/jlpt-${levelParam(level)}`} size="lg">{level} Recorded Course</Button> : null}
+        <Button href="/jlpt-quiz" variant="outline" size="lg">Practice with a Quiz</Button>
       </PageHero>
 
       <section className="py-14 sm:py-20">
@@ -81,11 +81,10 @@ export default async function KanjiLevelPage({ params }: { params: Promise<{ lev
 
           <p className="mt-8 text-sm text-charcoal-500 max-w-2xl">
             This list follows the commonly used JLPT {level} kanji grouping. Readings and meanings come
-            from a live dictionary lookup, so occasionally an uncommon reading may differ from what&apos;s
-            taught in class: the {level} course and classroom material cover every kanji properly, in
-            context —{" "}
-            <Link href={`/jlpt-${levelParam(level)}`} className="font-semibold text-indigo-800 hover:underline">
-              see the {level} course
+            from a live dictionary lookup, so occasionally an uncommon reading may differ from
+            what you see in lessons. To practise these kanji, try{" "}
+            <Link href={isRecordedLevel(level) ? `/jlpt-${levelParam(level)}` : `/jlpt-quiz/${levelParam(level)}/full`} className="font-semibold text-indigo-800 hover:underline">
+              {isRecordedLevel(level) ? `the ${level} course` : `the free ${level} test`}
             </Link>
             . Audio uses your device&apos;s built-in Japanese voice, using
             <SpeakButton text="日本語" className="inline-flex mx-1 align-middle" /> as a quick test.

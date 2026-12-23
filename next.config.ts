@@ -27,7 +27,7 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
@@ -42,7 +42,24 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
+    // Live batches and every course except recorded N5 and N4 are off. These are temporary redirects (307) on
+    // purpose, so search engines keep the old addresses in case any of them come back.
+    const retired: [string, string][] = [
+      ["/batches", "/learn-japanese-language-course"],
+      ["/enrol", "/learn-japanese-language-course"],
+      ["/free-japanese-demo-class", "/online-classroom"],
+      ["/japanese-for-beginners", "/jlpt-n5"],
+      ["/speak-japanese", "/learn-japanese-language-course"],
+      ["/business-japanese", "/learn-japanese-language-course"],
+      ["/japanese-grammar-course", "/learn-japanese-language-course"],
+      ["/japanese-vocabulary-course", "/learn-japanese-language-course"],
+      ["/japanese-reading-writing-course", "/learn-japanese-language-course"],
+      ["/jlpt-japanese-preparation-course", "/learn-japanese-language-course"],
+      ["/jlpt-:level(n3|n2|n1)", "/learn-japanese-language-course"],
+      ["/online-classroom/:level(n3|n2|n1)/:path*", "/online-classroom"],
+    ];
     return [
+      ...retired.map(([source, destination]) => ({ source, destination, permanent: false })),
       { source: "/japanese-course-for-beginners", destination: "/japanese-for-beginners", permanent: true },
       { source: "/japanese-language-classes", destination: "/learn-japanese-language-course", permanent: true },
       { source: "/japanese-speaking-course", destination: "/speak-japanese", permanent: true },

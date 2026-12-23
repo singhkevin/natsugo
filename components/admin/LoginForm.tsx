@@ -37,7 +37,7 @@ export function LoginForm() {
         <input className={input} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
       </label>
       {error ? <p role="alert" className="text-sm text-red-600">{error}</p> : null}
-      <button disabled={busy} className="min-h-[48px] rounded-md bg-indigo-900 font-bold text-white hover:bg-indigo-800 disabled:opacity-60">
+      <button disabled={busy} className="min-h-[48px] rounded-md bg-indigo-900 font-bold text-white hover:bg-press-hover disabled:opacity-60">
         {busy ? "Signing in…" : "Sign in"}
       </button>
     </form>

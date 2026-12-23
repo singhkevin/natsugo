@@ -135,8 +135,6 @@ export const levelTestQuestions: Question[] = [
 export const levelOrder = ["N5", "N4", "N3", "N2", "N1"] as const;
 export const PASS_MARK = 3; // right answers out of 5 needed to count a level as known
 
-const courseFor = (level: string) => ({ level, slug: `jlpt-${level.toLowerCase()}` });
-
 // You start at the first level you did not pass: pass N5 and N4 but miss N3, and you start at N3.
 // Passing all five levels means N1 (advanced practice).
 export const recommendStart = (byLevel: Record<string, { right: number; total: number }>) => {
@@ -147,5 +145,7 @@ export const recommendStart = (byLevel: Record<string, { right: number; total: n
     : failed === "N5"
       ? "JLPT N5, start from the beginning"
       : `JLPT ${failed}, you've got ${levelOrder[levelOrder.indexOf(failed) - 1]} covered`;
-  return { ...courseFor(level), label };
+  // Only N5 and N4 have a course. Higher results go to that level's free practice test instead.
+  const hasCourse = level === "N5" || level === "N4";
+  return { level, slug: hasCourse ? `jlpt-${level.toLowerCase()}` : `jlpt-quiz/${level.toLowerCase()}/full`, hasCourse, label };
 };

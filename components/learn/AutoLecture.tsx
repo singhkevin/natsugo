@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Gauge, GraduationCap, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from "lucide-react";
 import { notesToSlides } from "@/lib/slides";
+import { useHydrated } from "@/lib/useBrowserStore";
 import { tune } from "@/lib/voices";
 
 const RATES = [0.85, 1, 1.25];
@@ -16,7 +17,8 @@ export function AutoLecture({ title, notes }: { title: string; notes: string }) 
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const stopRef = useRef(false);
-  const ready = typeof window !== "undefined" && "speechSynthesis" in window;
+  const hydrated = useHydrated();
+  const ready = hydrated && "speechSynthesis" in window;
 
   useEffect(() => {
     return () => {
@@ -77,9 +79,9 @@ export function AutoLecture({ title, notes }: { title: string; notes: string }) 
     );
 
   return (
-    <div className="brand-pattern overflow-hidden rounded-lg border-2 border-charcoal-100 bg-surface">
+    <div className="overflow-hidden rounded-lg border-2 border-charcoal-100 bg-surface">
       <div className="flex items-center justify-between gap-3 border-b border-charcoal-100 bg-bg-alt px-4 py-2.5">
-        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-charcoal-500">
+        <p className="flex items-center gap-1.5 text-xs font-bold text-charcoal-500">
           <GraduationCap size={14} className="text-sun-400" /> Auto-narrated lecture · slide {i + 1}/{slides.length}
         </p>
         <label className="flex items-center gap-1.5 text-xs font-semibold text-charcoal-700">
@@ -112,7 +114,7 @@ export function AutoLecture({ title, notes }: { title: string; notes: string }) 
         <button
           type="button"
           onClick={() => (playing ? stop() : playFrom(i, line))}
-          className="inline-flex items-center gap-2 rounded-md bg-sun-400 hover:bg-sun-500 px-5 min-h-[44px] font-bold text-white"
+          className="inline-flex items-center gap-2 rounded-md bg-sun-400 hover:bg-press-hover px-5 min-h-[44px] font-bold text-white"
         >
           {playing ? <Pause size={18} /> : <Play size={18} />} {playing ? "Pause" : i === 0 && line === 0 ? "Play lecture" : "Resume"}
         </button>

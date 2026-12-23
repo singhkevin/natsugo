@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Download, PlayCircle } from "lucide-react";
-import { quizLevels, type QuizLevel } from "@/lib/quizBank";
+import { isRecordedLevel } from "@/lib/courses";
 import { getPublicAssets, getLessons } from "@/lib/portalRepo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { VideoPlayer } from "@/components/learn/VideoPlayer";
 import { AutoLecture } from "@/components/learn/AutoLecture";
+import { TeacherChat } from "@/components/teacher/TeacherChat";
 import { Notes } from "@/components/learn/Notes";
 import { PrintButton } from "@/components/learn/PrintButton";
 
@@ -15,8 +16,8 @@ type P = { params: Promise<{ level: string; lesson: string }> };
 
 async function load(params: P["params"]) {
   const p = await params;
-  const level = p.level.toUpperCase() as QuizLevel;
-  if (!quizLevels.includes(level)) return null;
+  const level = p.level.toUpperCase();
+  if (!isRecordedLevel(level)) return null;
   const lessons = await getLessons(level);
   const i = lessons.findIndex((l) => l.id === p.lesson);
   if (i < 0) return null;
@@ -48,8 +49,8 @@ export default async function LessonPage({ params }: P) {
 
         <div className="mt-5 grid lg:grid-cols-[1fr_320px] gap-8 items-start">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-sun-500">JLPT {level} · Unit {lesson.unit}: {lesson.unit_title}</p>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold text-indigo-950 font-jp">{lesson.title}</h1>
+            <p className="text-xs font-bold text-sun-500">JLPT {level} · Unit {lesson.unit}: {lesson.unit_title}</p>
+            <h1 className="mt-1 h-section font-jp">{lesson.title}</h1>
             <p className="mt-2 text-charcoal-700">{lesson.summary} · {lesson.duration_min} min</p>
 
             <div className="mt-6">
@@ -75,11 +76,15 @@ export default async function LessonPage({ params }: P) {
                 </div>
               </div>
               <div className="mt-4 card-modern p-5 sm:p-8">
-                {asset?.notes ? <Notes text={asset.notes} /> : <p className="text-charcoal-500">Notes for this lesson will be added by your teacher.</p>}
+                {asset?.notes ? <Notes text={asset.notes} /> : <p className="text-charcoal-500">Notes for this lesson are coming soon.</p>}
+              </div>
+              <div className="mt-8 print:hidden">
+                <h2 className="text-xl font-bold text-indigo-950">Ask the AI teacher about this lesson</h2>
+                <div className="mt-4"><TeacherChat key={lesson.id} lesson={{ id: lesson.id, level }} /></div>
               </div>
               <div className="mt-6 rounded-lg bg-sun-100 p-5 sm:flex sm:items-center sm:justify-between gap-4 print:hidden">
-                <p className="text-charcoal-800"><strong>Every lesson is free.</strong> Want a teacher to guide you? Join a live {level} batch.</p>
-                <div className="mt-3 sm:mt-0 shrink-0"><Button href={`/batches?level=${level}`}>See {level} batches</Button></div>
+                <p className="text-charcoal-800"><strong>Every lesson is free.</strong> See everything the recorded {level} course covers.</p>
+                <div className="mt-3 sm:mt-0 shrink-0"><Button href={`/jlpt-${level.toLowerCase()}`}>About the {level} course</Button></div>
               </div>
             </div>
 
@@ -88,7 +93,7 @@ export default async function LessonPage({ params }: P) {
                 <Link href={`${base}/${prev.id}`} className="inline-flex items-center gap-1.5 rounded-md border border-charcoal-100 bg-surface px-4 min-h-[44px] text-sm font-semibold text-charcoal-800 hover:border-indigo-800"><ArrowLeft size={15} /> Previous</Link>
               ) : <span />}
               {next ? (
-                <Link href={`${base}/${next.id}`} className="inline-flex items-center gap-1.5 rounded-md bg-sun-400 px-4 min-h-[44px] text-sm font-bold text-white hover:bg-sun-500">Next lesson <ArrowRight size={15} /></Link>
+                <Link href={`${base}/${next.id}`} className="inline-flex items-center gap-1.5 rounded-md bg-sun-400 px-4 min-h-[44px] text-sm font-bold text-white hover:bg-press-hover">Next lesson <ArrowRight size={15} /></Link>
               ) : (
                 <Link href={`/jlpt-quiz/${level.toLowerCase()}/full`} className="inline-flex items-center gap-1.5 rounded-md bg-sun-400 px-4 min-h-[44px] text-sm font-bold text-white">Take the {level} quiz <ArrowRight size={15} /></Link>
               )}
@@ -97,7 +102,7 @@ export default async function LessonPage({ params }: P) {
 
           <aside className="lg:sticky lg:top-24 card-modern print:hidden">
             <p className="border-b border-charcoal-100 px-4 py-3 font-display font-bold text-indigo-950">{level} lessons</p>
-            <p className="border-b border-charcoal-100 px-4 py-2 text-xs text-charcoal-500">All lessons are free, video, notes and handouts.</p>
+            <p className="border-b border-charcoal-100 px-4 py-2 text-xs text-charcoal-500">All lessons are free, with study notes.</p>
             <ol className="max-h-[60vh] overflow-y-auto divide-y divide-charcoal-100">
               {lessons.map((l, i) => {
                 const current = l.id === lesson.id;

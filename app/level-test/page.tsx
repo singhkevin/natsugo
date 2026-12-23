@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function LevelTestPage() {
   return (
     <>
-      <PageHero title="Free Japanese level test" eyebrow="Know Your Level" intro="25 questions, 5 for each level from N5 to N1. Your answers decide where you start learning." image={images.writing} crumbs={[{ label: "Level Test", href: "/level-test" }]} />
+      <PageHero title="Free Japanese level test" intro="25 questions, 5 for each level from N5 to N1. Your answers decide where you start learning." image={images.writing} crumbs={[{ label: "Level Test", href: "/level-test" }]} />
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <LastResult />

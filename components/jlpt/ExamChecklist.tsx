@@ -41,7 +41,7 @@ export function ExamChecklist({ items }: { items: string[] }) {
     <div className="card-modern p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-sun-500">Pack your bag</p>
+          <p className="text-xs font-bold text-sun-500">Pack your bag</p>
           <h3 className="font-display text-xl font-bold text-indigo-950">Exam day checklist</h3>
         </div>
         <div className="flex items-center gap-3">

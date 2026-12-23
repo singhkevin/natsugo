@@ -4,7 +4,7 @@ import { Volume2 } from "lucide-react";
 import { speakJapanese } from "@/components/ui/SpeakButton";
 import { useSelectedCard } from "@/lib/selectedCard";
 
-// A wooden block for a word or phrase. Tap it to hear it; the one you picked stays highlighted in indigo.
+// A tile for a word or phrase. Tap it to hear it; the one you picked stays highlighted in blue.
 export function WoodTile({ jp, sub, en, speak, className = "" }: { jp: string; sub?: string; en: string; speak?: string; className?: string }) {
   const [selected, select] = useSelectedCard(`word-${jp}-${en}`);
   return (
@@ -16,7 +16,7 @@ export function WoodTile({ jp, sub, en, speak, className = "" }: { jp: string; s
         select();
         speakJapanese(speak ?? jp);
       }}
-      className={`wood-block flex flex-col items-center justify-center gap-1 px-3 py-4 text-center ${selected ? "is-active" : ""} ${className}`}
+      className={`kana-tile flex flex-col items-center justify-center gap-1 px-3 py-4 text-center ${selected ? "is-active" : ""} ${className}`}
     >
       <span className="font-jp text-2xl font-bold leading-tight break-words">{jp}</span>
       {sub ? <span className={`text-xs ${selected ? "text-white/80" : "text-charcoal-700"}`}>{sub}</span> : null}

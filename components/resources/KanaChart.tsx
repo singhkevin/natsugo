@@ -39,7 +39,7 @@ export function KanaChart({ rows }: { rows: KanaCell[][] }) {
                 else speakJapanese(c.kana);
               }}
               aria-label={`${c.kana} (${c.romaji})`}
-              className={`wood-block flex w-full flex-col items-center justify-center gap-0.5 px-1 py-3 sm:gap-1 sm:px-3 sm:py-6 ${active === c.kana ? "is-active" : ""}`}
+              className={`kana-tile flex w-full flex-col items-center justify-center gap-0.5 px-1 py-3 sm:gap-1 sm:px-3 sm:py-6 ${active === c.kana ? "is-active" : ""}`}
             >
               <span className="font-jp text-3xl leading-none sm:text-5xl">{c.kana}</span>
               {showRomaji ? <span className={`mt-1 text-[11px] sm:text-sm ${active === c.kana ? "text-white/80" : "text-charcoal-700"}`}>{c.romaji}</span> : null}

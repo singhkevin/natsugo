@@ -16,7 +16,7 @@ import { whatsappLink } from "@/lib/site";
 type Errors = Partial<Record<keyof LeadInput, string>>;
 
 const inputCls =
-  "w-full min-h-[48px] rounded-md border border-charcoal-300/70 bg-surface px-3.5 text-[15px] text-charcoal-900 placeholder:text-charcoal-300 focus:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-700/15 aria-[invalid=true]:border-red-600";
+  "w-full min-h-[48px] rounded-md border border-charcoal-300/70 bg-surface px-3.5 text-[15px] text-charcoal-900 placeholder:text-charcoal-500 focus:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-700/15 aria-[invalid=true]:border-red-600";
 
 function Field({
   id,
@@ -144,7 +144,7 @@ export function LeadForm({
         <Field id="lead-email" label="Email" optional error={errors.email}>
           <input id="lead-email" type="email" className={inputCls} autoComplete="email" value={values.email} onChange={set("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? "lead-email-error" : undefined} />
         </Field>
-        <Field id="lead-interest" label="I want to learn" error={errors.interest}>
+        <Field id="lead-interest" label="I'm interested in" error={errors.interest}>
           <select id="lead-interest" className={inputCls} value={values.interest} onChange={set("interest")} aria-invalid={!!errors.interest} aria-describedby={errors.interest ? "lead-interest-error" : undefined}>
             <option value="">Select…</option>
             {interests.map((i) => (
@@ -162,7 +162,7 @@ export function LeadForm({
                 ))}
               </select>
             </Field>
-            <Field id="lead-preferredTime" label="Preferred class time" optional>
+            <Field id="lead-preferredTime" label="Best time to contact you" optional>
               <select id="lead-preferredTime" className={inputCls} value={values.preferredTime} onChange={set("preferredTime")}>
                 <option value="">Select…</option>
                 {preferredTimes.map((i) => (
@@ -189,7 +189,7 @@ export function LeadForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center justify-center gap-2 rounded-md bg-sun-400 hover:bg-sun-500 text-white font-bold min-h-[52px] px-6 disabled:opacity-60 shadow-[0_2px_0_rgba(15,19,41,0.18)]"
+        className="inline-flex items-center justify-center gap-2 rounded-md bg-sun-400 hover:bg-press-hover text-white font-bold min-h-[52px] px-6 disabled:opacity-60"
       >
         {status === "sending" ? <Loader2 className="animate-spin" size={18} /> : null}
         {status === "sending" ? "Sending…" : submitLabel}

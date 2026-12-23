@@ -22,6 +22,22 @@ interface Result {
   matches: Match[];
 }
 
+interface Row {
+  id: string;
+  jp: string;
+  en: string;
+  value: string | null;
+  note?: string;
+  hear: string;
+  say?: string;
+}
+
+const blank: Row[] = [
+  { id: "hira", jp: "ひらがな", en: "Hiragana", value: null, hear: "" },
+  { id: "kanji", jp: "漢字", en: "Kanji", value: null, hear: "" },
+  { id: "kata", jp: "カタカナ", en: "Katakana", value: null, hear: "" },
+];
+
 const examples = ["water", "Priya", "thank you", "friend"];
 
 // Type a name or an English word and see it in hiragana, kanji and katakana.
@@ -78,7 +94,7 @@ export function TranslateCard() {
     } catch {}
   };
 
-  const rows: { id: string; jp: string; en: string; value: string | null; note?: string; hear: string; say?: string }[] = m
+  const rows: Row[] = m
     ? [
         { id: "hira", jp: "ひらがな", en: "Hiragana", value: m.hiragana, hear: m.hiragana, say: toRomaji(m.hiragana) },
         {
@@ -103,80 +119,74 @@ export function TranslateCard() {
       ]
     : [];
 
+  const shown = rows.length ? rows : blank;
+
   return (
-    <div role="tabpanel" className="pop-in mt-4">
-      <label htmlFor="hero-name" className="text-sm font-bold text-indigo-950">Type a name or an English word</label>
+    <div>
+      <label htmlFor="hero-name" className="font-bold text-indigo-950">Type a name or an English word</label>
       <div className="relative mt-2">
         <input
           id="hero-name"
           value={text}
           onChange={(e) => setText(e.target.value.slice(0, 40))}
-          placeholder="e.g. Priya, water, thank you"
+          placeholder="Priya, water, thank you"
           autoComplete="off"
-          className="w-full rounded-xl border-2 border-charcoal-100 bg-surface px-3.5 py-2.5 pr-10 text-base text-indigo-950 outline-none transition-colors focus:border-indigo-700"
+          className="h-14 w-full rounded-[12px] border border-charcoal-300 bg-surface px-4 pr-12 text-lg text-indigo-950 outline-none placeholder:text-charcoal-500 focus:border-indigo-700"
         />
-        {busy ? <Loader2 size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 animate-spin text-charcoal-500" aria-label="Looking up" /> : null}
+        {busy ? <Loader2 size={18} className="absolute right-4 top-1/2 -translate-y-1/2 animate-spin text-charcoal-500" aria-label="Looking up" /> : null}
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1">
+        <span className="mr-1 text-charcoal-600">Try</span>
+        {examples.map((x) => (
+          <button key={x} type="button" onClick={() => setText(x)} className="min-h-[36px] rounded-[10px] px-2.5 font-semibold text-indigo-800 hover:bg-sun-100">{x}</button>
+        ))}
       </div>
 
-      {!text.trim() ? (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-bold text-charcoal-500">Try</span>
-          {examples.map((x) => (
-            <button key={x} type="button" onClick={() => setText(x)} className="min-h-[32px] rounded-full bg-bg-alt px-3 text-xs font-bold text-indigo-950 transition-colors hover:bg-sun-100">{x}</button>
-          ))}
-        </div>
-      ) : null}
-
-      <div className="mt-3 divide-y divide-charcoal-100 overflow-hidden rounded-2xl border border-charcoal-100 bg-bg-alt">
-        {(rows.length ? rows : [
-          { id: "hira", jp: "ひらがな", en: "Hiragana", value: null, hear: "" },
-          { id: "kanji", jp: "漢字", en: "Kanji", value: null, hear: "" },
-          { id: "kata", jp: "カタカナ", en: "Katakana", value: null, hear: "" },
-        ] as typeof rows).map((r) => (
-          <div key={r.id} className="flex items-center gap-3 px-3 py-2.5">
-            <div className="w-[4.2rem] shrink-0">
-              <p className="font-jp text-[13px] font-bold leading-tight text-indigo-950">{r.jp}</p>
-              <p className="text-[11px] text-charcoal-500">{r.en}</p>
-            </div>
-            <div className="min-w-0 flex-1">
-              {r.value ? (
-                <button type="button" onClick={() => speakJapanese(r.hear)} aria-label={`Hear ${r.value}`} className="pop-in max-w-full break-all text-left font-jp text-2xl font-bold leading-tight text-indigo-950 transition-colors hover:text-indigo-700" key={r.value}>{r.value}</button>
-              ) : (
-                <p className="font-jp text-2xl font-bold leading-tight text-charcoal-300">{rows.length ? "—" : r.id === "hira" ? "ひらがな" : r.id === "kanji" ? "漢字" : "カタカナ"}</p>
-              )}
-              {r.say && rows.length ? <p className="mt-0.5 text-[13px] font-semibold tracking-wide text-indigo-700">{r.say}</p> : null}
-              {r.note && rows.length ? <p className="mt-0.5 text-[11px] leading-snug text-charcoal-500">{r.note}</p> : null}
-            </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3" aria-live="polite">
+        {shown.map((r) => (
+          <div key={r.id} className="flex min-w-0 flex-col rounded-[24px_24px_10px_10px] bg-bg-alt p-4 sm:min-h-[11rem] sm:rounded-[44px_44px_14px_14px] sm:p-5">
+            <p className="font-semibold text-charcoal-700 sm:text-center">{r.en} <span className="font-jp text-charcoal-500">{r.jp}</span></p>
             {r.value ? (
-              <div className="flex shrink-0 gap-1">
-                <button type="button" onClick={() => speakJapanese(r.hear)} aria-label={`Hear ${r.value}`} className="grid h-8 w-8 place-items-center rounded-md text-indigo-700 transition-colors hover:bg-surface"><Volume2 size={15} /></button>
-                <button type="button" onClick={() => copy(r.value!)} aria-label={`Copy ${r.value}`} className="grid h-8 w-8 place-items-center rounded-md text-indigo-700 transition-colors hover:bg-surface">{copied === r.value ? <Check size={15} className="text-success" /> : <Copy size={15} />}</button>
+              <button type="button" onClick={() => speakJapanese(r.hear)} aria-label={`Hear ${r.value}`} key={r.value} className="pop-in mt-2 max-w-full break-all text-left font-jp text-3xl font-bold leading-tight text-indigo-950 hover:text-indigo-700 sm:text-center lg:text-4xl">{r.value}</button>
+            ) : (
+              <p className={`mt-2 font-jp text-3xl font-bold leading-tight sm:text-center lg:text-4xl ${rows.length ? "text-charcoal-500" : "text-charcoal-300"}`}>{rows.length ? "なし" : r.jp}</p>
+            )}
+            {r.say ? <p className="mt-1 font-semibold text-indigo-800 sm:text-center">{r.say}</p> : null}
+            {r.note ? <p className="mt-1 text-sm leading-snug text-charcoal-600 sm:text-center">{r.note}</p> : null}
+            {r.value ? (
+              <div className="mt-auto flex gap-1 pt-2 sm:justify-center">
+                <button type="button" onClick={() => speakJapanese(r.hear)} aria-label={`Hear ${r.value}`} className="grid h-10 w-10 place-items-center rounded-[10px] text-indigo-700 hover:bg-surface"><Volume2 size={18} /></button>
+                <button type="button" onClick={() => copy(r.value!)} aria-label={`Copy ${r.value}`} className="grid h-10 w-10 place-items-center rounded-[10px] text-indigo-700 hover:bg-surface">{copied === r.value ? <Check size={18} className="text-success" /> : <Copy size={18} />}</button>
               </div>
             ) : null}
           </div>
         ))}
       </div>
 
-      {result?.mode === "word" && result.matches.length > 1 ? (
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-bold text-charcoal-500">Other meanings</span>
-          {result.matches.map((x, i) => (
-            <button key={`${x.kanji}-${x.hiragana}`} type="button" onClick={() => setPick(i)} aria-pressed={i === pick} className={`min-h-[30px] rounded-full px-2.5 font-jp text-xs font-bold transition-colors ${i === pick ? "bg-indigo-900 text-white" : "bg-bg-alt text-indigo-950 hover:bg-sun-100"}`}>{x.kanji ? `${x.kanji} ${x.hiragana}` : x.hiragana}</button>
-          ))}
+      {m ? (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            {result?.mode === "word" && result.matches.length > 1 ? (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-sm text-charcoal-600">Other meanings</span>
+                {result.matches.map((x, i) => (
+                  <button key={`${x.kanji}-${x.hiragana}`} type="button" onClick={() => setPick(i)} aria-pressed={i === pick} className={`min-h-[34px] rounded-[10px] px-2.5 font-jp text-sm font-bold ${i === pick ? "bg-indigo-700 text-white" : "bg-bg-alt text-indigo-950 hover:bg-sun-100"}`}>{x.kanji ? `${x.kanji} ${x.hiragana}` : x.hiragana}</button>
+                ))}
+              </div>
+            ) : null}
+            {m.meaning ? <p className="mt-1 text-sm text-charcoal-600">Meaning: {m.meaning}</p> : null}
+            {result?.mode === "offline" ? <p className="mt-1 text-sm text-charcoal-600">The dictionary could not be reached, so this is a sound-based spelling only.</p> : null}
+          </div>
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(`${result?.q} in Japanese: ${m.kanji ? `${m.kanji} / ` : ""}${m.hiragana} / ${m.katakana}. Try yours at ${site.url}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#15803d] px-5 font-bold text-white hover:brightness-95"
+          >
+            <Share2 size={16} /> Share on WhatsApp
+          </a>
         </div>
       ) : null}
-      {m?.meaning ? <p className="mt-2 text-xs text-charcoal-500">Meaning: {m.meaning}</p> : null}
-      {result?.mode === "offline" ? <p className="mt-2 text-xs text-charcoal-500">The dictionary could not be reached, so this is a sound-based spelling only.</p> : null}
-
-      <a
-        href={m ? `https://wa.me/?text=${encodeURIComponent(`${result?.q} in Japanese: ${m.kanji ? `${m.kanji} / ` : ""}${m.hiragana} / ${m.katakana}. Try yours at ${site.url}`)}` : undefined}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-disabled={!m}
-        className={`mt-3 flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#15803d] text-sm font-bold text-white ${m ? "" : "pointer-events-none opacity-40"}`}
-      >
-        <Share2 size={15} /> Share on WhatsApp
-      </a>
     </div>
   );
 }

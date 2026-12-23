@@ -142,12 +142,14 @@ export async function getWordOfDay(): Promise<Word> {
 }
 
 export async function getAnnouncement(): Promise<{ text: string; enabled: boolean }> {
-  const fallback = { text: "New Japanese batches starting soon • Take your free level test", enabled: true };
+  const fallback = { text: "Recorded JLPT N5 and N4 courses • Start any time", enabled: true };
   const sb = getPublicClient();
   if (!sb) return fallback;
   return safe(async () => {
     const { data } = await sb.from("settings").select("value").eq("key", "announcement").maybeSingle();
-    return (data?.value as typeof fallback) ?? fallback;
+    const saved = (data?.value as typeof fallback) ?? fallback;
+    // The line saved before live batches were retired still advertises them; ignore it until it is edited in admin.
+    return /\bbatch|live class/i.test(saved.text ?? "") ? { ...fallback, enabled: saved.enabled } : saved;
   }, fallback);
 }
 

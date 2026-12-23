@@ -5,8 +5,8 @@ import { PageHero } from "@/components/ui/PageHero";
 import { LeadForm } from "@/components/forms/LeadForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us: Online Japanese Classes",
-  description: "Talk to our admissions team about Japanese courses, JLPT batches, fees and schedules. Call, WhatsApp or send us a message.",
+  title: "Contact Us: Online Japanese Courses",
+  description: "Talk to our admissions team about our recorded JLPT N5 and N4 courses. Call, WhatsApp or send us a message.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,12 +15,12 @@ export default function ContactPage() {
     { icon: MessageCircle, label: "WhatsApp", value: "Chat with admissions", href: whatsappLink() },
     { icon: Phone, label: "Phone", value: site.phoneDisplay, href: `tel:+${site.whatsappNumber}` },
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { icon: Globe, label: "Classes", value: "100% live online: join from anywhere in India" },
+    { icon: Globe, label: "Courses", value: "Recorded N5 and N4: study from anywhere" },
     { icon: Clock, label: "Hours", value: site.hours },
   ];
   return (
     <>
-      <PageHero title="Contact us" eyebrow="Admissions" intro="Questions about levels, batches or fees? We usually reply within one working day." image={images.office} crumbs={[{ label: "Contact", href: "/contact" }]} />
+      <PageHero title="Contact us" intro="Questions about levels, courses or fees? We usually reply within one working day." image={images.office} crumbs={[{ label: "Contact", href: "/contact" }]} />
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.4fr] gap-10 items-start">
           <ul className="divide-y divide-charcoal-100 card-modern">
@@ -28,7 +28,7 @@ export default function ContactPage() {
               <li key={label} className="flex items-start gap-4 p-5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-sun-100 text-indigo-900"><Icon size={18} /></span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-wider text-charcoal-500">{label}</p>
+                  <p className="text-xs font-bold text-charcoal-500">{label}</p>
                   {href ? (
                     <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="font-semibold text-indigo-800 break-words hover:underline">{value}</a>
                   ) : (

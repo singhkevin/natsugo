@@ -19,7 +19,6 @@ export default async function JlptQuizPage({ searchParams }: { searchParams: Pro
     <>
       <PageHero
         title="JLPT quiz: N5 to N1"
-        eyebrow="練習クイズ · Free practice"
         intro="Pick your level, then take the full test or a single topic: vocabulary, grammar, kanji, reading or listening. Every quiz has its own 10 questions, with an explanation for each answer."
         image={images.writing}
         crumbs={[{ label: "Resources", href: "/resources" }, { label: "JLPT Quiz", href: "/jlpt-quiz" }]}
@@ -30,7 +29,7 @@ export default async function JlptQuizPage({ searchParams }: { searchParams: Pro
           <div className="mt-12 rounded-lg bg-sun-100 p-6 sm:flex sm:items-center sm:justify-between gap-6">
             <div>
               <h2 className="text-lg font-bold text-indigo-950">Not sure which level to pick?</h2>
-              <p className="text-charcoal-700">Take the 5-minute level test first.</p>
+              <p className="text-charcoal-700">Take the free level test first. It takes about ten minutes.</p>
             </div>
             <div className="mt-4 sm:mt-0 shrink-0"><Button href="/level-test">Take Level Test</Button></div>
           </div>
